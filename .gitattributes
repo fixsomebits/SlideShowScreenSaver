@@ -1,0 +1,10 @@
+* text=auto
+*.au3 text eol=crlf
+*.ini text eol=crlf
+*.txt text eol=crlf
+*.md text eol=lf
+LICENSE text eol=lf
+NOTICE text eol=lf
+*.jpg binary
+*.png binary
+*.ico binary

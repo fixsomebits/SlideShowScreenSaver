@@ -1,0 +1,299 @@
+# CCScreenSaver
+
+A slideshow screensaver for Windows, written in [AutoIt](https://www.autoitscript.com/).
+It shows up to 20 slides, each with a background image, a picture, a two-line headline and a text.
+Everything is embedded into a single `.scr` file. The slides are kept in exchangeable slide sets
+(folders `data_<name>`, see [docs/VARIANTS.md](docs/VARIANTS.md)).
+
+- Soft fades or a crossfade between the slides. The fades are time based and take the same time on every computer.
+- Sharp text and pictures at every resolution (Full HD, 4K, ...).
+- Screens that are not 16:9 (16:10, 4:3, 21:9) get borders in a selectable color, or the slide is stretched.
+- Five modes for several monitors, including a slide that moves slowly across all monitors.
+- A settings dialog in 7 languages, with tooltips. User settings are saved per Windows user.
+- Slides are found automatically. To add a slide, create a folder and compile. The code stays unchanged.
+
+License: **GPL-3.0-or-later** with an attribution term, see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+---
+
+## Contents
+
+1. [Origin](#1-origin)
+2. [Requirements](#2-requirements)
+3. [Project structure](#3-project-structure)
+4. [Building](#4-building)
+5. [Installation](#5-installation)
+6. [Command line](#6-command-line)
+7. [Settings](#7-settings)
+8. [Slides](#8-slides)
+9. [Display, several monitors, transitions](#9-display-several-monitors-transitions)
+10. [Testing and troubleshooting](#10-testing-and-troubleshooting)
+11. [Technical notes](#11-technical-notes)
+12. [License, trademarks, credits](#12-license-trademarks-credits)
+
+---
+
+## 1. Origin
+
+CCScreenSaver was written by Markus Debus in 2021 and revised and extended in 2026, partly with AI assistance.
+All changes are listed in the changelog at the beginning of `CCScreenSaver.au3`.
+
+## 2. Requirements
+
+**Running**
+- Windows 10 or 11 is recommended. Windows 8/8.1 should work.
+- Windows 7 also works, but its preview in the screensaver dialog has no fades.
+- The `.scr` is a 32 bit program. It runs on 32 and 64 bit Windows.
+
+**Building**
+- AutoIt 3.3.18 with [SciTE4AutoIt3](https://www.autoitscript.com/site/autoit-script-editor/). This provides
+  AutoIt3Wrapper, Au3Check, Au3Stripper and Tidy.
+- No other libraries are needed.
+
+## 3. Project structure
+
+```
+CCScreenSaver.au3            source code
+CCScreenSaver.ico            program icon
+data_<name>/                 slide variants (see docs/VARIANTS.md)
+data/                        the ACTIVE slide set that is compiled - a renamed or copied variant (not in the repository)
+    default/                 default slide (also the fallback for every missing part of a slide)
+        background.jpg       default background - MANDATORY
+        picture.jpg          default picture
+        lines.txt            default text
+        settings.ini         global settings [Global] and default slide settings [Slide]
+    slide1/ ... slide20/     the slides (see 8.)
+        background.jpg       own background
+        picture.jpg          picture
+        lines.txt            headline and text
+        settings.ini         slide settings [Slide] (only the values that differ from the default)
+docs/                        VARIANTS.md (slide variants)
+LICENSE, NOTICE              license (GPL-3.0-or-later) and additional terms
+```
+
+**Choose a slide variant before the first build:** the screensaver always embeds the folder `data`. Rename or copy one
+of the variant folders to `data`, e.g. `xcopy /e /i data_<name> data`. Without a `data` folder the screensaver has no
+default background and shows nothing. More about the variants and how to add your own: [docs/VARIANTS.md](docs/VARIANTS.md).
+
+## 4. Building
+
+Open `CCScreenSaver.au3` in SciTE and compile it with **Ctrl+F7**. The `#AutoIt3Wrapper` directives at the beginning
+of the file handle the rest:
+
+| Directive | Purpose |
+|---|---|
+| `UseX64=n` | Compiles as 32 bit. A 32 bit `.scr` runs everywhere, and only 32 bit has been tested. |
+| `Res_File_Add=...` | Embeds the slide files as `RT_RCDATA` resources. Missing files are skipped ("Skipping ..." in the build log, harmless). |
+| `Res_Fileversion_AutoIncrement=y` | Increases the file version with every build. |
+| `Au3Check_Parameters=-d -w 1 ... -w 7` | Runs a strict syntax check. |
+| `Run_Tidy`, `Run_Au3Stripper` | Formats the code and removes unused code. |
+| `Run_After=...` | Deletes the temporary stripper file and renames `CCScreenSaver.exe` to `CCScreenSaver.scr`. An optional, commented line runs your own code signing tool. |
+
+The default slide's `settings.ini` is embedded too. Set `Log=0` there before you build a release.
+
+## 5. Installation
+
+- Copy `CCScreenSaver.scr` to `C:\Windows\System32` (needs administrator rights). Then choose it in the Windows
+  screensaver settings ("Change screen saver").
+- Or right-click `CCScreenSaver.scr` and choose **Install**.
+
+Right-click menu of a `.scr` file:
+
+| Entry | Does |
+|---|---|
+| **Test** | Runs the screensaver (`/s`). A double click does the same. |
+| **Configure** | Opens the settings dialog (`/c`). |
+| **Install** | Sets it as the screensaver. |
+
+## 6. Command line
+
+| Parameter | Mode |
+|---|---|
+| (none), `/c` | Settings dialog |
+| `/c:hwnd`, `/c hwnd` | Settings dialog, modal to the Windows screensaver dialog |
+| `/s` | Runs the screensaver |
+| `/p hwnd` | Preview in the small monitor picture of the Windows screensaver dialog |
+
+Only one instance per command line runs at a time. Upper/lower case and extra spaces do not matter.
+
+## 7. Settings
+
+### 7.1 Priority
+
+1. **User settings from the settings dialog.** They are stored per Windows user in the registry under
+   `HKCU\Software\CITRO Computer\CCScreenSaver`. Only values that differ from `settings.ini` are stored.
+2. **Section `[Global]`** of `data/default/settings.ini`.
+3. **Hard coded default values.**
+
+Invalid values are ignored and replaced by the value of the next level. With `Log=1` they are written to the log.
+
+### 7.2 Settings dialog
+
+The settings dialog shows the name, the version, the copyright and the project page (a click opens it), plus these settings:
+
+- **Slides**
+  - display time, 5–60 s
+  - random order
+- **Transition**
+  - fade in/out
+  - crossfade
+  - fade-in speed and fade-out speed: sliders from *slow* to *fast*, with the resulting duration in seconds
+- **Displays**
+  - several monitors (see 9.)
+  - stretch slides on screens that are not 16:9
+  - border color (Windows color picker)
+
+The buttons:
+- **Defaults** shows the values of `settings.ini` again. When you then click OK, the user settings are removed.
+- **OK** saves.
+- **Cancel** discards the changes.
+
+A setting that has no effect in the current combination is shown in gray. Its label keeps a tooltip that explains why.
+
+### 7.3 Format of settings.ini
+
+- Write one `key=value` per line. Spaces around the key, the `=` and the value are allowed.
+- Key and section names are not case sensitive.
+- Comments start with `;` and must be on their own line. A comment behind a value becomes part of the value.
+- Colors are written as `0xAARRGGBB`, e.g. `0xFF000000` for black.
+- The file can be UTF-8 (with or without BOM). Line endings can be CRLF, LF or CR.
+
+### 7.4 Section [Global] (only in data/default/settings.ini)
+
+| Key | Range | Default | Meaning |
+|---|---|---|---|
+| NextSpeed | 5–60 | 15 | Display time of each slide in seconds. Not used with MultiMonitor=4. |
+| Animate | 0–1 | 0 | 1 = fade in/out, 0 = change instantly |
+| SpeedIn | 5–30 | 5 | Fade-in speed, higher = faster: 5 = 2 s ... 30 = 0.5 s |
+| SpeedOut | 5–30 | 5 | Fade-out speed, same scale |
+| Random | 0–1 | 0 | 1 = random order (every slide once per round, never the same twice in a row) |
+| Crossfade | 0–1 | 0 | 1 = fade the new slide in over the old one (needs Animate=1). Takes as long as fade-out plus fade-in. |
+| BorderColor | color | 0xFF000000 | Color of the borders on screens that are not 16:9 |
+| MultiMonitor | 0–4 | 2 | Several monitors, see 9. |
+| Stretch | 0–1 | 0 | 1 = stretch the slide on screens that are not 16:9 instead of borders |
+| Log | 0–1 | 0 | 1 = write a log file next to the `.scr` (development only) |
+
+### 7.5 Section [Slide] (default slide and every slide)
+
+All positions and sizes refer to the **1920x1080 design canvas** (pixels, 0/0 = top left corner).
+
+| Key | Range | Default | Meaning |
+|---|---|---|---|
+| headlineposx / headlineposy | 0–1920 / 0–1080 | 120 / 230 | Top left corner of the first headline line |
+| headlinesize | 6–200 | 45 | Font size of the headline in points |
+| headlinefont | name | Verdana | Font name (Arial is used if the font is missing) |
+| headlinespace | 0–1080 | 70 | Distance between the two headline lines |
+| headlinecolor | color | 0xFFF38315 | Color of the headline |
+| headlinestyle | 0–15 | 1 | 0 = regular, 1 = bold, 2 = italic, 4 = underline, 8 = strikeout (add the values) |
+| textposx / textposy | 0–1920 / 0–1080 | 120 / 436 | Top left corner of the first text line (line 3 of lines.txt) |
+| textsize | 6–200 | 28 | Font size of the text in points |
+| textfont | name | Verdana | Font name |
+| textspace | 0–1080 | 52 | Distance between two text lines |
+| textcolor | color | 0xFF000000 | Color of the text |
+| textstyle | 0–15 | 0 | See headlinestyle |
+| picturecenterx / picturecentery | 0–1920 / 0–1080 | 1450 / 450 | Center of the picture |
+| maxpicturewidth / maxpictureheight | 1–1920 / 1–1080 | 700 / 700 | Frame the picture is fitted into, keeping its aspect ratio |
+
+A slide's `settings.ini` only needs the values that differ. Each key is looked up in this order:
+the slide's `settings.ini`, then `data/default/settings.ini`, then the hard coded default.
+
+## 8. Slides
+
+**Which slides are shown** is found out automatically:
+- Every folder `data/slide1` ... `data/slide20` is a slide if it contains at least **one** of these files:
+  - `background.jpg`
+  - `picture.jpg`
+  - `lines.txt`
+- Anything the slide does not contain is taken from the default slide.
+- A folder that only contains a `settings.ini`, or an empty folder, is ignored.
+- Gaps are allowed: `slide1`, `slide2` and `slide5` give 3 slides.
+- If there is no slide folder at all, the default slide is shown.
+
+**How it works:** The `Res_File_Add` lines contain fixed slots for slide1 ... slide20. At startup the screensaver checks
+which resources are in the `.scr` (`_DetectSlides`). For more than 20 slides, add the lines for slide21 ... and increase
+`$MAX_SLIDES`.
+
+**Content**
+- Backgrounds should be 1920x1080, the size of the 16:9 design canvas.
+- `lines.txt`: lines 1 and 2 are the headline, line 3 and the following lines are the text.
+  - An empty file (0 bytes) uses the default text.
+  - A file with only empty lines shows no text.
+- Encoding of `lines.txt`: UTF-8 (with or without BOM) is preferred. UTF-16 with BOM works too. ANSI works only with a
+  matching code page.
+- To hide the default picture on one slide, set `maxpicturewidth=1` and `maxpictureheight=1` in that slide's
+  `settings.ini`.
+- Font sizes are in points. The size in pixels depends on the DPI stored in the background image
+  (pixels = points × dpi / 72).
+
+## 9. Display, several monitors, transitions
+
+**Scaling**
+- Every slide is drawn once per distinct monitor resolution, directly in that resolution.
+- `Stretch=0` scales the canvas uniformly and centers it. The free area gets the `BorderColor`.
+- `Stretch=1` stretches the slide to the whole screen.
+- The program is DPI aware (per monitor v2).
+
+**MultiMonitor**
+
+| Value | Mode |
+|---|---|
+| 0 | Primary monitor only; the other monitors stay black |
+| 1 | The same slide on all monitors |
+| 2 | Different slides on the monitors at the same time (default) |
+| 3 | One monitor at a time: with every change the slide moves to the next monitor, from left to right. With crossfade, the old slide fades out while the new one fades in. |
+| 4 | The slide moves slowly across all monitors and back, at 120 pixels per second on every computer, regardless of the refresh rate. The next slide appears at every turning point. NextSpeed is not used. |
+
+- **Mode 4, where the slide moves:** The slide stays inside the vertical band that all monitors cover, so it is never
+  cut off. Where that band lies depends on the monitor arrangement in the Windows display settings. If monitors of
+  different height should show the slide in their middle, align the monitors' **centers** there.
+- **Mode 4, fallback to mode 3:** In these cases mode 3 is used instead:
+  - the monitors are not side by side
+  - their common height is too small
+  - their resolutions differ a lot (e.g. 4K next to Full HD)
+- **Single monitor:** With only one monitor, and in the preview, modes 3 and 4 work like mode 0.
+
+**Transitions**
+- `Animate=1`: the old slide fades out to black, then the new slide fades in.
+- With `Crossfade=1`, the new slide is faded in directly over the old one.
+- The fades follow a soft curve (smoothstep: slow start, fastest in the middle, slow end).
+- Any input ends the screensaver at once.
+
+**Languages:** The settings dialog uses the Windows display language if it is English, German, Spanish, French,
+Portuguese, Chinese (Simplified) or Russian. Otherwise it uses English.
+
+## 10. Testing and troubleshooting
+
+- Set `Log=1` in `data/default/settings.ini` and compile. Every start then writes a log file `CCScreenSaver<time>.log`
+  next to the `.scr`.
+- Run the `.scr` **from the build folder**: `CCScreenSaver.scr /c` or `CCScreenSaver.scr /s`. From
+  `C:\Windows\System32` no log can be written, because the folder is protected and Windows redirects a 32 bit
+  program to SysWOW64.
+- To reset the user settings, click **Defaults** and then **OK** in the dialog, or delete the registry key
+  `HKCU\Software\CITRO Computer\CCScreenSaver`.
+
+## 11. Technical notes
+
+- **Rendering:** GDI+ renders each slide once per resolution into an HBITMAP. The slide windows are layered windows
+  (`UpdateLayeredWindow`), so a fade only changes the alpha value.
+- **Shared memory DC:** Monitors that show the same bitmap share one memory DC, because a bitmap can only be
+  selected into one DC at a time.
+- **Moving slide:** Each frame waits for the next screen refresh (`DwmFlush`). The position is calculated from the
+  time. Only the window position changes, and there is no mouse-move event on the moving window.
+- **Preview** (`/p`, Windows 8+): layered popup windows are attached with `SetParent` on purpose. Real child windows
+  made the Windows screensaver dialog very slow.
+- **Input:** Any key, mouse move or click ends the screensaver. Input in the first second after the start is ignored.
+
+## 12. License, trademarks, credits
+
+- **License:** GPL-3.0-or-later. See [LICENSE](LICENSE), plus the additional terms under section 7(b) in
+  [NOTICE](NOTICE):
+  - keep the author attribution
+  - mark modified versions as changed
+- **Source code:** Markus Debus (see 1.).
+- **Third party code:** none. Earlier versions used code from the AutoIt forum by SmOke_N, Zedna/guinness and
+  ResNullius/MrCreatoR. It was replaced by own code before publication. Thanks to these authors for the ideas.
+- **Icon:** created for this project, under the same license.
+- **Slide variants:** each `data_<name>` folder states its origin and license in `variant.txt`.
+- **Trademarks:** Amstrad, Commodore, Amiga, Nintendo, NES, SNES, Sinclair and ZX Spectrum are trademarks of their
+  respective owners. They are only used to describe the historic devices. This project is not affiliated with or
+  endorsed by them.

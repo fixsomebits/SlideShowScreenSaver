@@ -1,0 +1,15 @@
+# build output
+*.exe
+*.scr
+*_stripped.au3
+# log files (Log=1)
+*.log
+# SciTE / Tidy backups
+BackUp/
+*.bak
+*.au3.tbl
+# local files that must not be published
+/private/
+/data_citro/
+# the active slide set is a renamed or copied variant folder (data_<name>) - see README.md, chapter 3
+/data/
