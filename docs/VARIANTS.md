@@ -29,7 +29,7 @@ data_<name>/
         picture.jpg           default picture
         lines.txt             default text
         settings.ini          global settings [Global] and default slide settings [Slide]
-        name.ini              name in the Windows screensaver dialog (optional), e.g. "1=CCScreenSaver Retro"
+        name.ini              name in the Windows screensaver dialog (optional), e.g. "1=CCScreenSaver"
     slide1/ ... slide20/      the slides: picture.jpg, lines.txt, optionally background.jpg and settings.ini
 ```
 
