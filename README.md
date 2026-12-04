@@ -62,6 +62,7 @@ data/                        the ACTIVE slide set that is compiled - a renamed o
         picture.jpg          default picture
         lines.txt            default text
         settings.ini         global settings [Global] and default slide settings [Slide]
+        name.ini             name in the Windows screensaver dialog (optional, otherwise the file name)
     slide1/ ... slide20/     the slides (see 8.)
         background.jpg       own background
         picture.jpg          picture

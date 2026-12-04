@@ -11,11 +11,11 @@
 ;  - the program has only been tested as 32 bit (the DllCall types and structures are written 64 bit safe, but a 64 bit
 ;    build has not been tested)
 #AutoIt3Wrapper_UseX64=n
-#AutoIt3Wrapper_Res_Comment=ScreenSaver 2026
+#AutoIt3Wrapper_Res_Comment=https://github.com/citrocom/CCScreenSaver
 #AutoIt3Wrapper_Res_Description=CCScreenSaver - slideshow screensaver for Windows
-#AutoIt3Wrapper_Res_Fileversion=1.0.0.275
+#AutoIt3Wrapper_Res_Fileversion=1.0.0.276
 #AutoIt3Wrapper_Res_Fileversion_AutoIncrement=y
-#AutoIt3Wrapper_Res_ProductVersion=1.0.0.275
+#AutoIt3Wrapper_Res_ProductVersion=1.0.0.276
 #AutoIt3Wrapper_Res_ProductName=CCScreenSaver 2026
 #AutoIt3Wrapper_Res_CompanyName=CITRO Computer
 #AutoIt3Wrapper_Res_LegalCopyright=(c) 2021-2026 Markus Debus, CITRO Computer
@@ -24,6 +24,9 @@
 ;--- slide resources: the default slide and the slots slide1..slide20 ($MAX_SLIDES) - do NOT edit for new slides:
 ;    missing files are skipped by AutoIt3Wrapper, the screensaver finds out at startup which slides exist (_DetectSlides)
 ;    (more than 20 slides: add lines for slide21.. here and increase $MAX_SLIDES)
+;--- display name in the Windows screensaver dialog (string IDS_DESCRIPTION = 1), see data\default\name.ini - without this
+;    file Windows shows the file name of the .scr
+#AutoIt3Wrapper_Res_File_Add=data\default\name.ini, RT_STRING
 #AutoIt3Wrapper_Res_File_Add=data\default\background.jpg, RT_RCDATA, JPG_0-BG, 0
 #AutoIt3Wrapper_Res_File_Add=data\default\picture.jpg, RT_RCDATA, JPG_0, 0
 #AutoIt3Wrapper_Res_File_Add=data\default\lines.txt, RT_RCDATA, TXT_0, 0
@@ -376,6 +379,10 @@
 ;   needed; only the functions used here are kept (no log levels, no mail buffer, no other log files)
 ; - Version directives: Res_ProductVersion (= Res_Fileversion), Res_Description, Res_CompanyName and
 ;   Res_LegalCopyright completed
+; - Display name in the Windows screensaver dialog independent of the file name: data\default\name.ini is embedded as
+;   string table (RT_STRING, string 1 = IDS_DESCRIPTION, e.g. "CITROScreenSaver"); the settings dialog shows the same
+;   name (_GetDisplayName). Registry key, mutex and window titles keep the internal name $s_guiname
+; - Res_Comment contains the project page https://github.com/citrocom/CCScreenSaver (shown in the file properties)
 
 ;===============================================================================================================================
 ; SLIDE RESOURCES (not part of the changelog)
@@ -440,8 +447,12 @@ Opt("MustDeclareVars", 1)
 ;===============================================================================================================================
 ; INITIALIZATION
 ;===============================================================================================================================
-;name of the screensaver - used for window titles and in the settings dialog
+;internal name of the screensaver - used for window titles, the mutex and the registry key (do not change, otherwise
+;saved user settings are no longer found)
 Global Const $s_guiname = "CCScreenSaver"
+;display name - shown in the settings dialog. It is the string IDS_DESCRIPTION (1) from data\default\name.ini, the same
+;name the Windows screensaver dialog shows; without name.ini (or when not compiled) $s_guiname is used
+Global $s_DisplayName = _GetDisplayName($s_guiname)
 ;project page (shown in the settings dialog, a click opens it)
 Global Const $PROJECT_URL = "https://github.com/citrocom/CCScreenSaver"
 
@@ -866,10 +877,10 @@ Func Settings($h_ParentHwnd = 0)
 		;modal: disable the parent window while the settings dialog is open
 		WinSetState($h_ParentHwndParent, "", @SW_DISABLE)
 		$bParentDisabled = True
-		$h_GUI = GUICreate($s_guiname, $settingsguiwidth, $settingsguiheight, $middle_x, $middle_y, BitOR($WS_CAPTION, $WS_SYSMENU), _
+		$h_GUI = GUICreate($s_DisplayName, $settingsguiwidth, $settingsguiheight, $middle_x, $middle_y, BitOR($WS_CAPTION, $WS_SYSMENU), _
 				BitOR($WS_EX_TOPMOST, $WS_EX_TOOLWINDOW), $h_ParentHwndParent)
 	Else
-		$h_GUI = GUICreate($s_guiname, $settingsguiwidth, $settingsguiheight, -1, -1, BitOR($WS_CAPTION, $WS_SYSMENU), _
+		$h_GUI = GUICreate($s_DisplayName, $settingsguiwidth, $settingsguiheight, -1, -1, BitOR($WS_CAPTION, $WS_SYSMENU), _
 				BitOR($WS_EX_TOPMOST, $WS_EX_TOOLWINDOW))
 	EndIf
 	GUISetFont(9, 400, 0, "Segoe UI", $h_GUI)
@@ -880,7 +891,7 @@ Func Settings($h_ParentHwnd = 0)
 	GUICtrlSetBkColor(-1, $COLOR_CITRO)
 	GUICtrlSetState(-1, $GUI_DISABLE)
 	;label height 36 for the 18 pt font (about 32 px incl. descenders at 96 DPI)
-	GUICtrlCreateLabel($s_guiname, _DPI(16), _DPI(10), _DPI($iW - 32), _DPI(36))
+	GUICtrlCreateLabel($s_DisplayName, _DPI(16), _DPI(10), _DPI($iW - 32), _DPI(36))
 	GUICtrlSetFont(-1, 18, 700, 0, "Segoe UI")
 	GUICtrlSetColor(-1, 0xFFFFFF)
 	GUICtrlSetBkColor(-1, $COLOR_CITRO)
@@ -2294,7 +2305,7 @@ Func _Lng($sKey)
 	Next
 	If $sText = "" Then $sText = $sKey ;unknown key - show the key itself instead of nothing
 	$sText = StringReplace($sText, "\n", @CRLF) ;line breaks in tooltips
-	Return StringReplace($sText, "%s", $s_guiname)
+	Return StringReplace($sText, "%s", $s_DisplayName)
 EndFunc   ;==>_Lng
 
 ; #FUNCTION# ====================================================================================================================
@@ -2990,3 +3001,21 @@ Func _Log_Flush()
 	If Not $bOK Then Return SetError(1, 0, False)
 	Return True
 EndFunc   ;==>_Log_Flush
+
+; #FUNCTION# ====================================================================================================================
+; Name ..........: _GetDisplayName
+; Description ...: Returns the display name of the screensaver: string 1 (IDS_DESCRIPTION) of the string table of the exe,
+;                  embedded from data\default\name.ini. Windows shows this string in the screensaver dialog.
+; Parameters ....: $sDefault - name to use when the string does not exist (not compiled, or no name.ini)
+; Return values .: the display name
+; ===============================================================================================================================
+Func _GetDisplayName($sDefault)
+	If Not @Compiled Then Return $sDefault
+	Local $hModule = DllCall("kernel32.dll", "handle", "GetModuleHandleW", "ptr", 0)
+	If @error Or Not $hModule[0] Then Return $sDefault
+	Local $aRet = DllCall("user32.dll", "int", "LoadStringW", "handle", $hModule[0], "uint", 1, "wstr", "", "int", 256)
+	If @error Or $aRet[0] < 1 Then Return $sDefault
+	Local $sName = StringStripWS($aRet[3], 3)
+	If $sName = "" Then Return $sDefault
+	Return $sName
+EndFunc   ;==>_GetDisplayName
