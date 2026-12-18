@@ -1,4 +1,4 @@
-# CCScreenSaver
+# CCCITROScreenSaver
 
 A slideshow screensaver for Windows, written in [AutoIt](https://www.autoitscript.com/).
 It shows up to 20 slides, each with a background image, a picture, a two-line headline and a text.
@@ -35,8 +35,8 @@ License: **GPL-3.0-or-later** with an attribution term, see [LICENSE](LICENSE) a
 
 ## 1. Origin
 
-CCScreenSaver was written by Markus Debus in 2021 and revised and extended in 2026, partly with AI assistance.
-All changes are listed in the changelog at the beginning of `CCScreenSaver.au3`.
+CCCITROScreenSaver was written by Markus Debus in 2021 and revised and extended in 2026, partly with AI assistance.
+All changes are listed in the changelog at the beginning of `CCCITROScreenSaver.au3`.
 
 ## 2. Requirements
 
@@ -53,8 +53,8 @@ All changes are listed in the changelog at the beginning of `CCScreenSaver.au3`.
 ## 3. Project structure
 
 ```
-CCScreenSaver.au3            source code
-CCScreenSaver.ico            program icon
+CCCITROScreenSaver.au3       source code
+CCCITROScreenSaver.ico       program icon
 data_<name>/                 slide variants (see docs/VARIANTS.md)
 data/                        the ACTIVE slide set that is compiled - a renamed or copied variant (not in the repository)
     default/                 default slide (also the fallback for every missing part of a slide)
@@ -78,7 +78,7 @@ default background and shows nothing. More about the variants and how to add you
 
 ## 4. Building
 
-Open `CCScreenSaver.au3` in SciTE and compile it with **Ctrl+F7**. The `#AutoIt3Wrapper` directives at the beginning
+Open `CCCITROScreenSaver.au3` in SciTE and compile it with **Ctrl+F7**. The `#AutoIt3Wrapper` directives at the beginning
 of the file handle the rest:
 
 | Directive | Purpose |
@@ -88,15 +88,15 @@ of the file handle the rest:
 | `Res_Fileversion_AutoIncrement=y` | Increases the file version with every build. |
 | `Au3Check_Parameters=-d -w 1 ... -w 7` | Runs a strict syntax check. |
 | `Run_Tidy`, `Run_Au3Stripper` | Formats the code and removes unused code. |
-| `Run_After=...` | Deletes the temporary stripper file and renames `CCScreenSaver.exe` to `CCScreenSaver.scr`. An optional, commented line runs your own code signing tool. |
+| `Run_After=...` | Deletes the temporary stripper file and renames `CCCITROScreenSaver.exe` to `CCCITROScreenSaver.scr`. An optional, commented line runs your own code signing tool. |
 
 The default slide's `settings.ini` is embedded too. Set `Log=0` there before you build a release.
 
 ## 5. Installation
 
-- Copy `CCScreenSaver.scr` to `C:\Windows\System32` (needs administrator rights). Then choose it in the Windows
+- Copy `CCCITROScreenSaver.scr` to `C:\Windows\System32` (needs administrator rights). Then choose it in the Windows
   screensaver settings ("Change screen saver").
-- Or right-click `CCScreenSaver.scr` and choose **Install**.
+- Or right-click `CCCITROScreenSaver.scr` and choose **Install**.
 
 Right-click menu of a `.scr` file:
 
@@ -122,7 +122,7 @@ Only one instance per command line runs at a time. Upper/lower case and extra sp
 ### 7.1 Priority
 
 1. **User settings from the settings dialog.** They are stored per Windows user in the registry under
-   `HKCU\Software\CITRO Computer\CCScreenSaver`. Only values that differ from `settings.ini` are stored.
+   `HKCU\Software\CITRO Computer\CCCITROScreenSaver`. Only values that differ from `settings.ini` are stored.
 2. **Section `[Global]`** of `data/default/settings.ini`.
 3. **Hard coded default values.**
 
@@ -264,13 +264,13 @@ Portuguese, Chinese (Simplified) or Russian. Otherwise it uses English.
 
 ## 10. Testing and troubleshooting
 
-- Set `Log=1` in `data/default/settings.ini` and compile. Every start then writes a log file `CCScreenSaver<time>.log`
+- Set `Log=1` in `data/default/settings.ini` and compile. Every start then writes a log file `CCCITROScreenSaver<time>.log`
   next to the `.scr`.
-- Run the `.scr` **from the build folder**: `CCScreenSaver.scr /c` or `CCScreenSaver.scr /s`. From
+- Run the `.scr` **from the build folder**: `CCCITROScreenSaver.scr /c` or `CCCITROScreenSaver.scr /s`. From
   `C:\Windows\System32` no log can be written, because the folder is protected and Windows redirects a 32 bit
   program to SysWOW64.
 - To reset the user settings, click **Defaults** and then **OK** in the dialog, or delete the registry key
-  `HKCU\Software\CITRO Computer\CCScreenSaver`.
+  `HKCU\Software\CITRO Computer\CCCITROScreenSaver`.
 
 ## 11. Technical notes
 

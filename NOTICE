@@ -1,6 +1,6 @@
-CCScreenSaver
+CCCITROScreenSaver
 Copyright (C) 2021-2026 Markus Debus
-https://github.com/citrocom/CCScreenSaver
+https://github.com/citrocom/CCCITROScreenSaver
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
 License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -17,9 +17,9 @@ works based on it:
 1. The author attribution must be preserved. Every copy and every modified version must keep
      - the copyright and license notices at the beginning of the source files (SPDX header) and this NOTICE file, and
      - the copyright notice "(c) 2021-2026 Markus Debus" (in any usual form, e.g. with the sign "©") together with the
-       project address
-       https://github.com/citrocom/CCScreenSaver in the settings dialog of the program (or, if a modified version has
-       no settings dialog, in another place of its user interface or documentation that users can easily see).
+       project address https://github.com/citrocom/CCCITROScreenSaver in the settings dialog of the program (or, if
+       a modified version has no settings dialog, in another place of its user interface or documentation that users
+       can easily see).
 
 2. Modified versions must be marked as changed, in a reasonable way, so that they are not mistaken for the original
    version - e.g. by a different program name or version information and a short note about the changes.
@@ -29,8 +29,8 @@ These additional terms do not restrict any other right granted by the GNU GPL.
 
 CONTENTS OF THIS REPOSITORY
 -------------------------------------------------------------------------------------------------------------------------
-  - The source code (CCScreenSaver.au3) was written by Markus Debus and contains no third party code.
-  - The icon CCScreenSaver.ico was created for this project and is part of it under the same license.
+  - The source code (CCCITROScreenSaver.au3) was written by Markus Debus and contains no third party code.
+  - The icon CCCITROScreenSaver.ico was created for this project and is part of it under the same license.
   - Slide variants (folders data_<name>) state their origin and license in their file variant.txt; without such a
     statement they are part of the project under the same license.
   - Product names such as Amstrad, Commodore, Amiga, Nintendo, NES, SNES, Sinclair and ZX Spectrum are trademarks of
