@@ -1,21 +1,21 @@
 ﻿; SPDX-License-Identifier: GPL-3.0-or-later
-; CCCITROScreenSaver - Copyright (C) 2021-2026 Markus Debus
+; CITROScreenSaver - Copyright (C) 2021-2026 Markus Debus
 ; This program is free software under the GNU General Public License version 3 or later, with an additional term
 ; under section 7(b) (attribution) - see the files LICENSE and NOTICE.
 #NoTrayIcon
 #Region ;**** Directives created by AutoIt3Wrapper_GUI ****
-#AutoIt3Wrapper_Icon=CCCITROScreenSaver.ico
-#AutoIt3Wrapper_Outfile=CCCITROScreenSaver.exe
+#AutoIt3Wrapper_Icon=CITROScreenSaver.ico
+#AutoIt3Wrapper_Outfile=CITROScreenSaver.exe
 ;UseX64=n - compile as 32 bit:
 ;  - a 32 bit .scr runs on 32 bit and 64 bit Windows, a 64 bit build would bring no advantage for a screensaver
 ;  - the program has only been tested as 32 bit (the DllCall types and structures are written 64 bit safe, but a 64 bit
 ;    build has not been tested)
 #AutoIt3Wrapper_UseX64=n
-#AutoIt3Wrapper_Res_Description=CCCITROScreenSaver - slideshow screensaver for Windows
-#AutoIt3Wrapper_Res_Fileversion=1.0.0.277
+#AutoIt3Wrapper_Res_Description=CITROScreenSaver - slideshow screensaver for Windows
+#AutoIt3Wrapper_Res_Fileversion=1.0.0.278
 #AutoIt3Wrapper_Res_Fileversion_AutoIncrement=y
-#AutoIt3Wrapper_Res_ProductVersion=1.0.0.277
-#AutoIt3Wrapper_Res_ProductName=CCCITROScreenSaver 2026
+#AutoIt3Wrapper_Res_ProductVersion=1.0.0.278
+#AutoIt3Wrapper_Res_ProductName=CITROScreenSaver 2026
 #AutoIt3Wrapper_Res_CompanyName=CITRO Computer
 #AutoIt3Wrapper_Res_LegalCopyright=(c) 2021-2026 Markus Debus, CITRO Computer
 #AutoIt3Wrapper_Res_Language=1031
@@ -114,7 +114,7 @@
 #AutoIt3Wrapper_Run_After=del "%scriptfile%_stripped.au3"
 ;optional code signing of the exe before it is renamed - remove the ";" and set the path of your own signing tool, e.g.
 ;#AutoIt3Wrapper_Run_After="C:\path\to\your\signtool-wrapper.exe" "%out%"
-#AutoIt3Wrapper_Run_After=move /y "%out%" "CCCITROScreenSaver.scr"
+#AutoIt3Wrapper_Run_After=move /y "%out%" "CITROScreenSaver.scr"
 #AutoIt3Wrapper_Run_Tidy=y
 #AutoIt3Wrapper_Run_Au3Stripper=y
 #AutoIt3Wrapper_Au3Check_Parameters=-d -w 1 -w 2 -w 3 -w 4 -w 5 -w 6 -w 7
@@ -124,9 +124,9 @@
 ;has to be set by hand.
 
 ;===============================================================================================================================
-; CCCITROScreenSaver
+; CITROScreenSaver
 ;===============================================================================================================================
-;Windows screensaver (.scr) of CITRO Computer (until 2026 named "CITRO ScreenSaver" / CITROScreenSaver.au3), see also
+;Windows screensaver (.scr) of CITRO Computer (in 2026 temporarily named CCScreenSaver and CCCITROScreenSaver), see also
 ;README.md. It shows a slideshow of slides, each consisting of a background image,
 ;a picture, a two line headline and a text. All slide data (images, texts, settings) is embedded into the exe, see
 ;"SLIDE RESOURCES" below.
@@ -138,7 +138,7 @@
 ;    (Zedna/guinness) and IniString.au3 (ResNullius/MrCreatoR) from the AutoIt forum; for the publication under the
 ;    GPL they were replaced by own code (_ProcessParent, _ProcessChildCount, _ResourceGetBytes, _ResourceGetImage,
 ;    _IniReadString). Thanks to these authors for the ideas.
-;  - Project page: https://github.com/citrocom/CCCITROScreenSaver
+;  - Project page: https://github.com/fixsomebits/CITROScreenSaver
 ;  - License: GPL-3.0-or-later with attribution (section 7(b)), see LICENSE and NOTICE.
 ;  - Developed with AutoIt 3.3.18 / SciTE4AutoIt3, compiled as 32 bit exe and renamed to .scr after compiling.
 ;
@@ -386,6 +386,9 @@
 ;   icon, window title, project URL; the registry key is now HKCU\Software\CITRO Computer\CCCITROScreenSaver - user
 ;   settings of the key CCScreenSaver are moved there once (_MigrateRegKey)
 ; - Res_Comment removed again (Windows Explorer does not show "Comments" of .exe files)
+; - Project renamed to "CITROScreenSaver" (repository https://github.com/fixsomebits/CITROScreenSaver): script, exe/scr, icon,
+;   window title, project URL; the registry key is now HKCU\Software\CITRO Computer\CITROScreenSaver - user settings of the
+;   keys CCCITROScreenSaver and CCScreenSaver are moved there once (_MigrateRegKey)
 
 ;===============================================================================================================================
 ; SLIDE RESOURCES (not part of the changelog)
@@ -452,12 +455,12 @@ Opt("MustDeclareVars", 1)
 ;===============================================================================================================================
 ;internal name of the screensaver - used for window titles, the mutex and the registry key (do not change, otherwise
 ;saved user settings are no longer found)
-Global Const $s_guiname = "CCCITROScreenSaver"
+Global Const $s_guiname = "CITROScreenSaver"
 ;display name - shown in the settings dialog. It is the string IDS_DESCRIPTION (1) from data\default\name.ini, the same
 ;name the Windows screensaver dialog shows; without name.ini (or when not compiled) $s_guiname is used
 Global $s_DisplayName = _GetDisplayName($s_guiname)
 ;project page (shown in the settings dialog, a click opens it)
-Global Const $PROJECT_URL = "https://github.com/citrocom/CCCITROScreenSaver"
+Global Const $PROJECT_URL = "https://github.com/fixsomebits/CITROScreenSaver"
 
 ;log file (see LOGGING at the end of the script)
 ;Logging is switched on/off in settings.ini of the default slide (SET_0): [Global] Log=0|1 (default 0 = off).
@@ -644,7 +647,8 @@ Global $g_iLang = _GetLanguageIndex() ;column in $aLangText for the language of 
 ;registry key of the user settings from the settings dialog (per Windows user, HKCU needs no admin rights)
 Global Const $REG_KEY_COMPANY = "HKCU\Software\CITRO Computer"
 Global Const $REG_KEY = $REG_KEY_COMPANY & "\" & $s_guiname
-;user settings saved under the former name "CCScreenSaver" are moved once to $REG_KEY
+;user settings saved under a former name are moved once to $REG_KEY (newest name first)
+_MigrateRegKey($REG_KEY_COMPANY & "\CCCITROScreenSaver", $REG_KEY)
 _MigrateRegKey($REG_KEY_COMPANY & "\CCScreenSaver", $REG_KEY)
 ;the global settings that can be changed in the settings dialog: index, name (settings.ini key = registry value name)
 ;and value range (BorderColor has no range, see _ValidateColor)
