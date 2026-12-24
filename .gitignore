@@ -13,3 +13,6 @@ BackUp/
 /data_local_*/
 # the active slide set is a renamed or copied variant folder (data_<name>) - see README.md, chapter 3
 /data/
+# release output (installer\SlideShowScreenSaver.iss)
+/dist/
+/signed-uninstaller/

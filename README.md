@@ -65,6 +65,7 @@ All changes are listed in [CHANGELOG.md](CHANGELOG.md).
 SlideShowScreenSaver.au3     source code
 SlideShowScreenSaver.ico     program icon
 install.cmd, uninstall.cmd   installation and removal of the compiled .scr (see 5.)
+installer/                   Inno Setup script of the setup and its texts (see 4.)
 lang/<code>.txt              languages of the settings dialog (embedded, see 9.)
 data_solarsystem/            slide set "The Solar System" (12 slides, see 8.)
 data_<name>/                 further slide variants (see docs/VARIANTS.md)
@@ -109,7 +110,22 @@ of the file handle the rest:
 
 The default slide's `settings.ini` is embedded too. Set `Log=0` there before you build a release.
 
+**Setup:** the release folder `dist\SlideShowScreenSaver-<version>\` (the content of the release ZIP: `.scr`, README,
+CHANGELOG, LICENSE, NOTICE, install.cmd, uninstall.cmd) is packed into a setup with
+[Inno Setup](https://jrsoftware.org/isinfo.php) 6.5 or later:
+`ISCC.exe /DAppVersion=<version> installer\SlideShowScreenSaver.iss` creates
+`dist\SlideShowScreenSaver-<version>-Setup.exe`. The options for code signing are described at the beginning of the
+script.
+
 ## 5. Installation
+
+**With the setup:** download `SlideShowScreenSaver-<version>-Setup.exe` from the
+[latest release](https://github.com/fixsomebits/SlideShowScreenSaver/releases/latest) and run it. It installs the
+screen saver for all users, can select it at the end and adds an uninstaller to *Settings > Apps*. The setup is
+available in 15 European languages. Silent installation: `/VERYSILENT /SUPPRESSMSGBOXES`; the uninstaller keeps your
+settings unless you agree or give `/DELETESETTINGS`.
+
+**With the ZIP file:**
 
 1. Unpack the release ZIP file (or put your own build next to `install.cmd`).
 2. Run `install.cmd`. It asks for administrator rights, copies `SlideShowScreenSaver.scr` to

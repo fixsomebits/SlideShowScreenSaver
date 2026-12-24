@@ -10,3 +10,4 @@ NOTICE text eol=lf
 *.ico binary
 *.cmd text eol=crlf
 *.py text eol=lf
+installer/*.iss text eol=crlf
