@@ -1,4 +1,4 @@
-# CITROScreenSaver
+# FixSomeBits SlideShowScreenSaver
 
 A slideshow screensaver for Windows, written in [AutoIt](https://www.autoitscript.com/).
 It shows up to 20 slides, each with a background image, a picture, a two-line headline and a text.
@@ -12,7 +12,11 @@ Everything is embedded into a single `.scr` file. The slides are kept in exchang
 - A settings dialog in 7 languages, with tooltips. User settings are saved per Windows user.
 - Slides are found automatically. To add a slide, create a folder and compile. The code stays unchanged.
 
-License: **GPL-3.0-or-later** with an attribution term, see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+SlideShowScreenSaver is part of the [FixSomeBits ScreenSaverPack](https://github.com/fixsomebits/ScreenSaverPack),
+which installs all FixSomeBits screen savers with one setup.
+
+License: **GPL-3.0-or-later** with additional terms (attribution), see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+fixsomebits is a private, non-commercial hobby project - [www.fixsomebits.net](https://www.fixsomebits.net).
 
 ---
 
@@ -35,15 +39,16 @@ License: **GPL-3.0-or-later** with an attribution term, see [LICENSE](LICENSE) a
 
 ## 1. Origin
 
-CITROScreenSaver was written by Markus Debus in 2021 and revised and extended in 2026, partly with AI assistance.
-All changes are listed in the changelog at the beginning of `CITROScreenSaver.au3`.
+SlideShowScreenSaver was written by Markus Debus in 2021 and revised and extended in 2026, partly with AI assistance.
+All changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## 2. Requirements
 
 **Running**
 - Windows 10 or 11 is recommended. Windows 8/8.1 should work.
 - Windows 7 also works, but its preview in the screensaver dialog has no fades.
-- The `.scr` is a 32 bit program. It runs on 32 and 64 bit Windows.
+- The released `.scr` is a 64 bit program (64-bit Windows, x64 or ARM64). For own use the script can also be compiled
+  as 32 bit (`UseX64=n`).
 
 **Building**
 - AutoIt 3.3.18 with [SciTE4AutoIt3](https://www.autoitscript.com/site/autoit-script-editor/). This provides
@@ -53,9 +58,11 @@ All changes are listed in the changelog at the beginning of `CITROScreenSaver.au
 ## 3. Project structure
 
 ```
-CITROScreenSaver.au3         source code
-CITROScreenSaver.ico         program icon
+SlideShowScreenSaver.au3     source code
+SlideShowScreenSaver.ico     program icon
+install.cmd, uninstall.cmd   installation and removal of the compiled .scr (see 5.)
 data_<name>/                 slide variants (see docs/VARIANTS.md)
+data_local_<name>/           your own slide sets that must not be published (not in the repository)
 data/                        the ACTIVE slide set that is compiled - a renamed or copied variant (not in the repository)
     default/                 default slide (also the fallback for every missing part of a slide)
         background.jpg       default background - MANDATORY
@@ -69,6 +76,7 @@ data/                        the ACTIVE slide set that is compiled - a renamed o
         lines.txt            headline and text
         settings.ini         slide settings [Slide] (only the values that differ from the default)
 docs/                        VARIANTS.md (slide variants)
+CHANGELOG.md                 changes of every version
 LICENSE, NOTICE              license (GPL-3.0-or-later) and additional terms
 ```
 
@@ -78,25 +86,34 @@ default background and shows nothing. More about the variants and how to add you
 
 ## 4. Building
 
-Open `CITROScreenSaver.au3` in SciTE and compile it with **Ctrl+F7**. The `#AutoIt3Wrapper` directives at the beginning
+Open `SlideShowScreenSaver.au3` in SciTE and compile it with **Ctrl+F7**. The `#AutoIt3Wrapper` directives at the beginning
 of the file handle the rest:
 
 | Directive | Purpose |
 |---|---|
-| `UseX64=n` | Compiles as 32 bit. A 32 bit `.scr` runs everywhere, and only 32 bit has been tested. |
+| `UseX64=y` | Compiles as 64 bit, like all FixSomeBits screen savers. `UseX64=n` gives a 32 bit build for own use. |
 | `Res_File_Add=...` | Embeds the slide files as `RT_RCDATA` resources. Missing files are skipped ("Skipping ..." in the build log, harmless). |
-| `Res_Fileversion_AutoIncrement=y` | Increases the file version with every build. |
+| `Res_Fileversion_AutoIncrement=y` | Increases the file version with every build. `Res_ProductVersion` is not increased automatically - keep it equal to the file version. |
 | `Au3Check_Parameters=-d -w 1 ... -w 7` | Runs a strict syntax check. |
 | `Run_Tidy`, `Run_Au3Stripper` | Formats the code and removes unused code. |
-| `Run_After=...` | Deletes the temporary stripper file and renames `CITROScreenSaver.exe` to `CITROScreenSaver.scr`. An optional, commented line runs your own code signing tool. |
+| `Run_After=...` | Deletes the temporary stripper file and renames `SlideShowScreenSaver.exe` to `SlideShowScreenSaver.scr`. An optional, commented line runs your own code signing tool. |
 
 The default slide's `settings.ini` is embedded too. Set `Log=0` there before you build a release.
 
 ## 5. Installation
 
-- Copy `CITROScreenSaver.scr` to `C:\Windows\System32` (needs administrator rights). Then choose it in the Windows
-  screensaver settings ("Change screen saver").
-- Or right-click `CITROScreenSaver.scr` and choose **Install**.
+1. Unpack the release ZIP file (or put your own build next to `install.cmd`).
+2. Run `install.cmd`. It asks for administrator rights, copies `SlideShowScreenSaver.scr` to
+   `%SystemRoot%\System32` and opens the screen saver settings with SlideShowScreenSaver selected.
+3. Click **Settings...** to adjust it.
+
+Alternatively: right-click `SlideShowScreenSaver.scr` and choose **Install**. Or install it together with the other
+FixSomeBits screen savers with the [ScreenSaverPack](https://github.com/fixsomebits/ScreenSaverPack).
+
+If the Windows screen saver settings or SlideShowScreenSaver are still open, `install.cmd` and `uninstall.cmd` offer to
+close them first. Otherwise the file is in use and the open window would show the old version.
+
+To uninstall, run `uninstall.cmd`. It also offers to delete your settings.
 
 Right-click menu of a `.scr` file:
 
@@ -122,7 +139,7 @@ Only one instance per command line runs at a time. Upper/lower case and extra sp
 ### 7.1 Priority
 
 1. **User settings from the settings dialog.** They are stored per Windows user in the registry under
-   `HKCU\Software\CITRO Computer\CITROScreenSaver`. Only values that differ from `settings.ini` are stored.
+   `HKCU\Software\fixsomebits\SlideShowScreenSaver`. Only values that differ from `settings.ini` are stored.
 2. **Section `[Global]`** of `data/default/settings.ini`.
 3. **Hard coded default values.**
 
@@ -264,13 +281,12 @@ Portuguese, Chinese (Simplified) or Russian. Otherwise it uses English.
 
 ## 10. Testing and troubleshooting
 
-- Set `Log=1` in `data/default/settings.ini` and compile. Every start then writes a log file `CITROScreenSaver<time>.log`
+- Set `Log=1` in `data/default/settings.ini` and compile. Every start then writes a log file `SlideShowScreenSaver<time>.log`
   next to the `.scr`.
-- Run the `.scr` **from the build folder**: `CITROScreenSaver.scr /c` or `CITROScreenSaver.scr /s`. From
-  `C:\Windows\System32` no log can be written, because the folder is protected and Windows redirects a 32 bit
-  program to SysWOW64.
+- Run the `.scr` **from the build folder**: `SlideShowScreenSaver.scr /c` or `SlideShowScreenSaver.scr /s`. From
+  `C:\Windows\System32` no log can be written, because the folder is protected.
 - To reset the user settings, click **Defaults** and then **OK** in the dialog, or delete the registry key
-  `HKCU\Software\CITRO Computer\CITROScreenSaver`.
+  `HKCU\Software\fixsomebits\SlideShowScreenSaver`.
 
 ## 11. Technical notes
 
@@ -286,10 +302,12 @@ Portuguese, Chinese (Simplified) or Russian. Otherwise it uses English.
 
 ## 12. License, trademarks, credits
 
-- **License:** GPL-3.0-or-later. See [LICENSE](LICENSE), plus the additional terms under section 7(b) in
+- **License:** GPL-3.0-or-later. See [LICENSE](LICENSE), plus the additional terms and permissions under section 7 in
   [NOTICE](NOTICE):
-  - keep the author attribution
+  - keep the author attribution ("Based on FixSomeBits SlideShowScreenSaver by Markus Debus")
   - mark modified versions as changed
+  - permission to combine the program with the AutoIt runtime
+- **Contact:** info@fixsomebits.net - [www.fixsomebits.net](https://www.fixsomebits.net)
 - **Source code:** Markus Debus (see 1.).
 - **Third party code:** none. Earlier versions used code from the AutoIt forum by SmOke_N, Zedna/guinness and
   ResNullius/MrCreatoR. It was replaced by own code before publication. Thanks to these authors for the ideas.

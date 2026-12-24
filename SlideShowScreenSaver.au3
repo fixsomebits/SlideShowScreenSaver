@@ -1,24 +1,21 @@
 ﻿; SPDX-License-Identifier: GPL-3.0-or-later
-; CITROScreenSaver - Copyright (C) 2021-2026 Markus Debus
-; This program is free software under the GNU General Public License version 3 or later, with an additional term
-; under section 7(b) (attribution) - see the files LICENSE and NOTICE.
+; SlideShowScreenSaver - Copyright (C) 2021-2026 Markus Debus
+; This program is free software under the GNU General Public License version 3 or later, with additional terms and
+; permissions under section 7 (attribution, AutoIt runtime) - see the files LICENSE and NOTICE.
 #NoTrayIcon
 #Region ;**** Directives created by AutoIt3Wrapper_GUI ****
-#AutoIt3Wrapper_Icon=CITROScreenSaver.ico
-#AutoIt3Wrapper_Outfile=CITROScreenSaver.exe
-;UseX64=n - compile as 32 bit:
-;  - a 32 bit .scr runs on 32 bit and 64 bit Windows, a 64 bit build would bring no advantage for a screensaver
-;  - the program has only been tested as 32 bit (the DllCall types and structures are written 64 bit safe, but a 64 bit
-;    build has not been tested)
-#AutoIt3Wrapper_UseX64=n
-#AutoIt3Wrapper_Res_Description=CITROScreenSaver - slideshow screensaver for Windows
-#AutoIt3Wrapper_Res_Fileversion=1.0.0.278
+#AutoIt3Wrapper_Icon=SlideShowScreenSaver.ico
+#AutoIt3Wrapper_Outfile=SlideShowScreenSaver.exe
+#AutoIt3Wrapper_Outfile_x64=SlideShowScreenSaver.exe
+#AutoIt3Wrapper_UseX64=y
+#AutoIt3Wrapper_Res_Fileversion=1.6.3.0
+#AutoIt3Wrapper_Res_ProductVersion=1.6.3.0
+#AutoIt3Wrapper_Res_Description=FixSomeBits SlideShowScreenSaver - slideshow screensaver for Windows
+#AutoIt3Wrapper_Res_ProductName=FixSomeBits SlideShowScreenSaver
+#AutoIt3Wrapper_Res_CompanyName=fixsomebits
+#AutoIt3Wrapper_Res_LegalCopyright=(c) 2021-2026 Markus Debus
+#AutoIt3Wrapper_Res_Language=1033
 #AutoIt3Wrapper_Res_Fileversion_AutoIncrement=y
-#AutoIt3Wrapper_Res_ProductVersion=1.0.0.278
-#AutoIt3Wrapper_Res_ProductName=CITROScreenSaver 2026
-#AutoIt3Wrapper_Res_CompanyName=CITRO Computer
-#AutoIt3Wrapper_Res_LegalCopyright=(c) 2021-2026 Markus Debus, CITRO Computer
-#AutoIt3Wrapper_Res_Language=1031
 
 ;--- slide resources: the default slide and the slots slide1..slide20 ($MAX_SLIDES) - do NOT edit for new slides:
 ;    missing files are skipped by AutoIt3Wrapper, the screensaver finds out at startup which slides exist (_DetectSlides)
@@ -114,33 +111,35 @@
 #AutoIt3Wrapper_Run_After=del "%scriptfile%_stripped.au3"
 ;optional code signing of the exe before it is renamed - remove the ";" and set the path of your own signing tool, e.g.
 ;#AutoIt3Wrapper_Run_After="C:\path\to\your\signtool-wrapper.exe" "%out%"
-#AutoIt3Wrapper_Run_After=move /y "%out%" "CITROScreenSaver.scr"
+#AutoIt3Wrapper_Run_After=move /y "%out%" "SlideShowScreenSaver.scr"
 #AutoIt3Wrapper_Run_Tidy=y
 #AutoIt3Wrapper_Run_Au3Stripper=y
 #AutoIt3Wrapper_Au3Check_Parameters=-d -w 1 -w 2 -w 3 -w 4 -w 5 -w 6 -w 7
 #EndRegion ;**** Directives created by AutoIt3Wrapper_GUI ****
-;Version directives: Res_ProductVersion must always be the same as Res_Fileversion - raise both together.
-;Res_Fileversion_AutoIncrement=y only raises Res_Fileversion on every build, Res_ProductVersion then stays behind and
-;has to be set by hand.
+;Notes on the directives:
+;  - Res_ProductVersion must always be the same as Res_Fileversion - raise both together.
+;    Res_Fileversion_AutoIncrement=y only raises Res_Fileversion on every build, Res_ProductVersion then stays behind and
+;    has to be set by hand.
+;  - UseX64=y: the release is a 64 bit build, like all FixSomeBits screen savers (64 bit Windows only). The DllCall types
+;    and structures are 64 bit safe, so the script can still be compiled as 32 bit (UseX64=n) for own use.
+;  - Res_Language=1033 (English, like the README); the settings dialog follows the Windows display language.
 
 ;===============================================================================================================================
-; CITROScreenSaver
+; SlideShowScreenSaver
 ;===============================================================================================================================
-;Windows screensaver (.scr) of CITRO Computer (in 2026 temporarily named CCScreenSaver and CCCITROScreenSaver), see also
-;README.md. It shows a slideshow of slides, each consisting of a background image,
+;Windows screensaver (.scr), see also README.md. It shows a slideshow of slides, each consisting of a background image,
 ;a picture, a two line headline and a text. All slide data (images, texts, settings) is embedded into the exe, see
 ;"SLIDE RESOURCES" below.
 ;
 ;ORIGIN / AUTHORSHIP
-;  - Written by Markus Debus, CITRO Computer, in 2021; revised and extended in 2026 (partly AI assisted), see the
-;    changelog below.
+;  - Written by Markus Debus in 2021; revised and extended in 2026 (partly AI assisted).
 ;  - No third party code: earlier versions used _ProcessGetParent/_ProcessGetChildren (SmOke_N), ResourcesEx.au3
 ;    (Zedna/guinness) and IniString.au3 (ResNullius/MrCreatoR) from the AutoIt forum; for the publication under the
 ;    GPL they were replaced by own code (_ProcessParent, _ProcessChildCount, _ResourceGetBytes, _ResourceGetImage,
 ;    _IniReadString). Thanks to these authors for the ideas.
-;  - Project page: https://github.com/fixsomebits/CITROScreenSaver
-;  - License: GPL-3.0-or-later with attribution (section 7(b)), see LICENSE and NOTICE.
-;  - Developed with AutoIt 3.3.18 / SciTE4AutoIt3, compiled as 32 bit exe and renamed to .scr after compiling.
+;  - Project page: https://github.com/fixsomebits/SlideShowScreenSaver
+;  - License: GPL-3.0-or-later with additional terms and permissions (section 7), see LICENSE and NOTICE.
+;  - Developed with AutoIt 3.3.18 / SciTE4AutoIt3, compiled as 64 bit exe and renamed to .scr after compiling.
 ;
 ;COMMAND LINE (the parameters are passed by Windows)
 ;  (none), /c, /c:hwnd, /c hwnd   settings dialog (with /c modal to the Windows screensaver dialog)
@@ -171,224 +170,7 @@
 ;    development and troubleshooting), Log=0 or no Log key = no log file (release version)
 ;===============================================================================================================================
 
-;Changelog Version 2026:
-; - Opt("MustDeclareVars", 1), all variables explicitly declared as Global/Local
-; - Au3Check with strict parameters (-d -w 1..7)
-; - Text output moved to function _DrawLine() (one graphics context per slide instead of one per line)
-; - Fix: GDI/memory leak in UpdateLayeredWindow() (deselect bitmap, ReleaseDC with the correct hWnd)
-; - $b_UseLog / $s_LogFile no longer redeclared (declared in logfile.au3), only their values are overridden
-; - Code signing (SignFile.exe) temporarily commented out
-; - Year in Res_Comment and Res_ProductName updated to 2026, copyright in the info dialog updated to 2021-2026
-; - _ProcessGetParent: result of Process32Next is now evaluated (fixes Au3Check warning $a_pnext and
-;   a possible endless loop if the PID is not found in the process list)
-; - Fade always ends exactly at alpha 0 or 255, regardless of SpeedIn/SpeedOut
-; - _DrawLine falls back to Arial if a font is not installed, no more crash if measuring the text fails
-; - Preview checks IsArray() before access and ends when the preview window no longer exists
-; - OnAutoItExit() registered via OnAutoItExitRegister (cursor + GDI+ shutdown on exit)
-; - lines.txt works with CRLF and LF line endings; a single-line lines.txt without line break is no longer skipped
-; - Optional crossfade, configurable in settings.ini (SET_0), section [Global]: Crossfade=0|1 (default 0),
-;   only takes effect together with Animate=1; the crossfade takes as long as fade out + fade in together
-;   (step width calculated from SpeedIn and SpeedOut); z-order of the two windows set explicitly via SetWindowPos
-; - UpdateLayeredWindow(): new mode 3 = hide instantly
-; - Logging enabled during development ($b_UseLog = True) - replaced later by the setting [Global] Log in settings.ini
-; - Command line accepts "/c", "/c:hwnd" and "/c hwnd"; an invalid or missing hWnd shows the settings without parent;
-;   invalid parameters are logged using $CmdLineRaw (instead of the array $CmdLine, which appeared empty)
-; - Slide settings are read in two stages (slide INI -> SET_0 -> hard coded default), a slide INI only
-;   needs to contain the values that differ
-; - Any keyboard or mouse input ends the screensaver (GetLastInputInfo, function _CheckUserInput),
-;   also during a running transition; the 1 second grace period after start is kept
-; - Main loop checks every 100 ms, display time measured with TimerDiff instead of a sleep counter;
-;   the log line "$i_sleepcounter" (every second) is removed
-; - Preview: check for closed window / other screensaver only once per second
-; - All comments and log file texts translated to English
-; - Removed the unreachable error message in the preview button handler of the settings dialog
-;   (the script already exits at startup if it is not compiled)
-; - Checked ResourcesEx.au3 - no double free: images from _Resource_GetAsImage() (RT_RCDATA) are not stored
-;   internally, so disposing them in the script is correct and required; explanatory comment added
-; - Typo in comment fixed (192x1080 -> 1920x1080)
-; - All settings are validated consistently; a missing or invalid value results in the default value,
-;   invalid values are logged (functions _ReadIntSetting, _ValidateInt, _ValidateColor)
-;   [Global]: NextSpeed 5-60 (default 15), Animate 0|1 (default 0), SpeedIn/SpeedOut 5-30 (default 5),
-;   Random 0|1 (default 0), Crossfade 0|1 (default 0)
-; - Slide settings validated as well (_ReadSlideInt, _ReadSlideColor, _ReadSlideString),
-;   positions/sizes within the 1920x1080 canvas, font size 6-200, font style 0-15, colors 0xAARRGGBB
-; - Settings dialog in the language of the Windows user interface: English, German, Spanish, French, Portuguese,
-;   Chinese (Simplified) and Russian; unsupported languages use English (table $aLangText, functions _GetLanguageIndex, _Lng)
-; - _MsgBox uses MessageBoxW (Unicode) so that non-latin texts are displayed correctly
-; - Source file saved as UTF-8 with BOM (required for the non-latin characters in $aLangText)
-; - Preview (/p) on Windows 7 and older (build < 9200): layered child windows are not supported there, so the
-;   preview uses a normal child window with a picture control instead (no fades, no crossfade) - function _ShowSlideStatic;
-;   Windows 8 and newer, and the real screensaver (/s) on all versions, are unchanged
-; - Picture is fitted into the frame maxpicturewidth x maxpictureheight with the smaller of the two scale factors,
-;   so it always fits completely (before, only the longer side of the picture was considered, which overflowed
-;   non-square frames)
-; - Random order (Random=1) works like shuffling a deck of cards: every slide is shown exactly once per round,
-;   then a new round starts; never the same slide twice in a row, also not at the change of rounds
-;   (functions _NextRandomSlide, _ResetShownSlides)
-; - Changelog consolidated into one list without version numbers
-; - Settings dialog: if the window passed with /c has no parent, it is used directly as parent (before: crash in
-;   WinGetPos); the parent is only re-enabled if it was disabled before; the dialog is centered on the parent window
-;   (before: its top left corner was placed at the parent center) and kept on the screen; labels no longer wider
-;   than the dialog
-; - Cleanup of the slide images starts at index 1 (index 0 is never used), handles are reset to 0 after disposing;
-;   outdated comment "element 0 holds defaults" corrected
-; - Removed the redundant @Compiled checks (singleton check, command line evaluation, version label) - the check at
-;   startup is the only one needed, the script exits there if it is not compiled
-; - textposy is now the real position of the first text line (line 3 of lines.txt): y = textposy + (line - 3) * textspace
-;   (before: textposy + line * textspace, i.e. the first text line was 3 * textspace below textposy);
-;   hard coded default changed from 280 to 436 (same position as before).
-;   IMPORTANT: settings.ini must be adjusted: new textposy = old textposy + 3 * textspace (e.g. 280 + 3 * 45 = 415)
-; - Encoding of lines.txt and settings.ini is detected automatically (function _GetResourceText replaces
-;   _Resource_GetAsString): UTF-8 with or without BOM, UTF-16 with BOM, otherwise ANSI; before, UTF-8 files without BOM
-;   showed broken umlauts. Recommendation in the header comment: save text files as UTF-8.
-; - Text is always drawn with grayscale antialiasing (TextRenderingHintAntiAlias), independent of the Windows font
-;   smoothing setting (before: ClearType on most systems, whose colored edges were smeared when scaling the slide)
-; - Screensaver mode: the black background window is shown immediately at start, before the slides are prepared
-;   (before: the desktop stayed visible without mouse cursor during the preparation); user input is monitored from
-;   the start, input while preparing the slides closes the screensaver at once (function _UserInputDetected)
-; - DPI awareness (per monitor v2, fallback per monitor / system - function _SetDpiAwareness): Windows reports the real
-;   screen resolution and no longer stretches the windows on displays with 125/150/200 % scaling (slides were blurry);
-;   removed the "* 2" workaround for the black background window and the scaling heuristic for the preview size
-;   (now the client area of the preview window); the settings dialog is scaled with the DPI factor (_GetDpiScale, _DPI)
-; - Comment block about the slide resources revised (resource names, own background needs its own Res_File_Add line,
-;   how to hide picture or text on a slide, per-key fallback of the slide settings) and separated from the changelog
-; - Slides are drawn directly in screen resolution instead of being composed at 1920x1080 and scaled afterwards:
-;   text is sharp at every resolution (e.g. 4K), pictures are scaled from the original; the 1920x1080 design canvas is
-;   scaled uniformly and centered - screens with another aspect ratio (16:10, 4:3, 21:9) get borders instead of a
-;   distorted slide; new setting [Global] BorderColor=0xAARRGGBB (default 0xFF000000 = black, alpha is ignored)
-; - Each slide is converted into a GDI bitmap (HBITMAP) only once when preparing the slides ($aSlideHBitmaps, replaces
-;   $aImagesresized); before, every fade made a full copy of the slide (33 MB at 4K, 2-3 times per slide change).
-;   UpdateLayeredWindow() only selects the prepared bitmap; the Windows 7 preview passes a copy to the picture control
-; - Slideshow on all monitors: new setting [Global] MultiMonitor=0|1|2 (0 = primary monitor only, 1 = same slide on all
-;   monitors, 2 = different slides on the monitors, default 2); monitors are enumerated at start (_SetupDisplays), the
-;   slides are rendered once per distinct resolution (_SetupSizeGroups, _RenderSlide), every monitor has its own slide
-;   window(s), all monitors change synchronously (_FadeAll replaces UpdateLayeredWindow); random order with several
-;   monitors: no slide on two monitors at once and no monitor shows the same slide twice in a row (if there are enough
-;   slides); sequential order: monitor 1 starts with slide 1, monitor 2 with slide 2, ... and each moves on by one slide
-; - Comments extended (program overview, origin / authorship of the code, description of all functions and sections)
-; - Logging is switched on/off in settings.ini instead of the code: [Global] Log=0|1 (default 0 = off); SET_0 is now read
-;   at the very beginning, logging stays off until this setting has been read
-; - Single instance check is independent of upper/lower case and extra spaces in the command line ("/s" and "/S" are
-;   the same instance); the mutex name gets the prefix $s_guiname & "_" so it cannot collide with other programs
-; - #AutoIt3Wrapper_UseX64=n: the exe is always compiled as 32 bit, independent of the AutoIt3Wrapper default setting
-; - Removed the unnecessary GetSlideSetting() call at startup: the slide settings are only needed while the slides are
-;   prepared, and there GetSlideSetting($counter) is called for every slide before it is rendered
-; - _MsgBox checks the result of DllCall: if the call fails, the error is logged and 0 is returned (with @error = 1)
-;   instead of ending the program with "Subscript used on non-accessible variable"
-; - Cleanup: removed the unused include ScreenCapture.au3 (WinAPIGdi.au3, which is needed for the monitor functions
-;   _WinAPI_EnumDisplayMonitors / _WinAPI_GetMonitorInfo, is now included directly) and the unused variable
-;   $slideguibkcolor including its GUISetBkColor() call (no effect on layered windows, UpdateLayeredWindow draws the
-;   complete window content)
-; - Comment at #AutoIt3Wrapper_UseX64=n explains why the screensaver must be compiled as 32 bit
-; - Fades are time based instead of step based: before, the duration depended on the real length of Sleep(10) (10 or
-;   15.6 ms, depending on other programs) and on the time UpdateLayeredWindow needs per monitor (4K, several monitors),
-;   so the same settings gave very different fade times. Now SpeedIn/SpeedOut are converted into a fixed duration
-;   (255 / Speed * 16 ms, matches the old speed on a normal PC), the alpha value is calculated from the elapsed time;
-;   slower systems draw fewer frames but the fade takes the same time. The crossfade takes fade out + fade in time.
-;   New: soft fade curve (smoothstep, see _FadeCurve), each fade logs planned/real duration and the number of frames
-; - Preview (/p): tested real child windows (WS_CHILD + WS_EX_LAYERED, with Windows 8 compatibility in the manifest)
-;   instead of popup windows attached with SetParent - the Windows screensaver dialog became very slow (every click and
-;   every change in the dropdown list had a delay), so this was reverted; the comment at the preview windows in
-;   ScreenSaver() explains why WS_POPUP + SetParent is used on purpose
-; - New settings dialog: the buttons "Preview" (Windows shows a preview in its screensaver dialog) and "About" were
-;   removed, the copyright is shown in the dialog (click = new e-mail). The user can change NextSpeed, Random, Animate,
-;   Crossfade, SpeedIn, SpeedOut (sliders, the fade duration is shown in ms), MultiMonitor (drop down list) and
-;   BorderColor (Windows color picker). Buttons: "Defaults" (values of settings.ini), "OK" (save), "Cancel".
-;   The values are stored per Windows user in the registry (HKCU\Software\CITRO Computer\<$s_guiname>) and take
-;   precedence over [Global] in settings.ini (_ReadGlobalSetting); only values that differ from settings.ini are stored
-;   (_SaveUserSettings), so a later change of settings.ini still takes effect for all other values. Log stays a
-;   settings.ini-only setting. All texts in 7 languages; the title label is high enough for the 18 pt font (D.4)
-; - Settings dialog: SpeedIn/SpeedOut sliders from "slow" (left) to "fast" (right) without a number (the fade duration in ms
-;   was confusing and became smaller from left to right); tooltips for every setting in all 7 languages (_SetTip)
-; - Wider range of the fade duration: SpeedIn/SpeedOut 5..30 now give 2 to 0.5 seconds (linear, 60 ms per step, constants
-;   $FADE_MS_SLOW / $FADE_MS_FAST in _FadeMs) instead of about 0.8 to 0.14 seconds; the crossfade takes 1 to 4 seconds;
-;   comments and tooltips adapted
-; - Settings dialog: the SpeedIn/SpeedOut sliders show the resulting fade duration in seconds next to their title
-;   (like the display time), with the decimal separator of the dialog language (_FadeSecText)
-; - Settings dialog: the MultiMonitor drop down list got an additional (duplicate) entry every time the values were shown
-;   (at the start and with "Defaults"), because GUICtrlSetData adds an entry instead of selecting it, and no entry was
-;   selected - now the list is rebuilt and the entry is selected explicitly; more log output for MultiMonitor
-; - MultiMonitor=1 (same slide on all monitors) only showed the slide on the primary monitor: monitors with the same
-;   resolution share one slide bitmap, but a bitmap can only be selected into one device context at a time - _FadeAll
-;   created one memory DC per display, SelectObject failed for the other displays and their windows stayed black.
-;   Now displays with the same bitmap share one memory DC (also fixes the rare case of the same random slide on two
-;   monitors with MultiMonitor=2)
-; - New MultiMonitor mode 3 "one monitor at a time": only one monitor shows a slide, with every change the slide moves to
-;   the next monitor from left to right (_WanderOrder), starting on the primary monitor; with crossfade the old slide
-;   fades out while the new one fades in on the next monitor (_FadeAll with $iOnly/$iInverse), without crossfade first
-;   fade out, then fade in, without animation instantly. With one monitor it works like mode 0. New entry in the drop
-;   down list of the settings dialog, tooltip extended (7 languages)
-; - Release: code signing (SignFile.exe) enabled again; logging is switched off in settings.ini (Log=0)
-; - New setting [Global] Stretch=0|1 (also in the settings dialog, checkbox in "Displays"): 1 = on screens that are not
-;   16:9 the slide is stretched to the whole screen instead of getting borders; texts and pictures are stretched with a
-;   world transform (_GDIPlus_GraphicsScaleTransform), so they are still drawn sharp in the target resolution. The
-;   border color is disabled in the dialog while Stretch is checked. Tooltips in 7 languages
-; - PROTOTYPE MultiMonitor=4 "slide moves across the monitors": one slide window moves slowly from the leftmost to the
-;   rightmost monitor and back (_MoveLeg: time based, soft curve, frames synchronized with DwmFlush, $MOVE_MS_PER_LEG =
-;   30 s per way), the next slide is faded in at each turning point; no mouse move event on the moving window (Windows
-;   sends mouse moves when a window moves under the cursor). New entry in the drop down list (test)
-; - Moving slide (prototype): constant speed instead of the soft curve (it was slow and juddering near the turning points);
-;   the window moves by the same whole number of pixels in every frame, calculated from the refresh rate
-; - MultiMonitor=4 "slide moves across the monitors" finished: exactly 1 pixel per screen refresh (the fixed duration
-;   $MOVE_MS_PER_LEG was removed - 3840 px at 60 Hz = 64 s per way), crossfade at the turning points (the top window is
-;   placed there right before the crossfade), "(test)" removed from the drop down list; the display time (NextSpeed) is
-;   disabled in the settings dialog in this mode; tooltips for MultiMonitor and NextSpeed extended (7 languages)
-; - Moving slide: 2 pixels per screen refresh instead of 1 (too slow) - constant $MOVE_PX_PER_FRAME, 32 s per way at 60 Hz
-; - Settings dialog: labels of unavailable settings are no longer disabled but only shown in gray (_SetLabelActive), so
-;   their tooltips still explain why the setting is not available (Windows shows no tooltips for disabled controls);
-;   with MultiMonitor=4 the display time shows "-" instead of a value
-; - Project renamed from "CITRO ScreenSaver" (CITROScreenSaver.au3/.exe/.scr/.ico) to "CCScreenSaver" (CCScreenSaver.au3,
-;   CCScreenSaver.exe/.scr, icon CCScreenSaver.ico, window title, settings dialog); the registry key of the user settings
-;   is now HKCU\Software\CITRO Computer\CCScreenSaver (settings saved under the old name are not taken over);
-;   new file readme.txt with the documentation of the project
-; - Settings dialog: the crossfade checkbox has no text anymore, its text is a separate label next to it - so the tooltip
-;   is also shown while the checkbox is disabled (Animate off); a click on the label toggles the checkbox
-; - Moving slide: the speed is now given in pixels per second ($MOVE_PX_PER_SEC = 120, replaces $MOVE_PX_PER_FRAME) and
-;   is the same on every computer, independent of the refresh rate (60 Hz = 2 px per frame as before, 144 Hz = about
-;   0.83 px per frame); the position is calculated from the time taken right after DwmFlush
-; - Moving slide on monitors with different resolutions / positions: the slide moves inside the band that ALL monitors
-;   cover (window reduced to the band height if needed, centered in it), so it is never cut off; the slides are
-;   rendered in the size of the moving window. Layouts that do not fit (monitors not side by side, too little common
-;   height, very different resolutions) automatically use MultiMonitor=3 instead (_MoveLayoutProblem, logged);
-;   tooltip extended (7 languages)
-; - Language table: the tooltip rows (tip_*) are split into one line per language - the MultiMonitor tooltip made a source
-;   line longer than 4095 characters, which AutoIt does not accept ("records longer than 4100 characters")
-; - Moving slide: comment explains that the vertical position of the common band follows the monitor arrangement in the
-;   Windows display settings (align the monitor centers there to move the slide through the middle); readme extended
-; - Slides are found automatically: the Res_File_Add lines contain fixed slots for data\slide1 .. data\slide20
-;   (background.jpg, picture.jpg, lines.txt, settings.ini - missing files are skipped), _DetectSlides() finds out at
-;   startup which folders were embedded (a slide needs at least a background, a picture or a text; gaps are allowed) and
-;   maps the slide index to the folder number ($g_aSlideId). $numberofslides = 8 is no longer set in the code; an own
-;   background no longer needs an own Res_File_Add line
-; - Default background renamed from data\default\background-cc.jpg to data\default\background.jpg (same name as in
-;   the slide folders)
-; - Preparation for the publication on GitHub (https://github.com/citrocom/CCScreenSaver):
-;   - License GPL-3.0-or-later with an attribution term (section 7(b)): SPDX header, files LICENSE and NOTICE
-;   - third party code from the AutoIt forum without a license replaced by own code: _ProcessParent /
-;     _ProcessChildCount (process list, 64 bit safe structure), _ResourceGetBytes / _ResourceGetImage (embedded
-;     resources, replaces ResourcesEx.au3), _IniReadString (replaces IniString.au3)
-;   - LogFile.au3 is included from the subfolder includes\ of the project (published with it)
-;   - personal data removed: path of the signing tool (the Run_After line is now an optional, commented example);
-;     the settings dialog shows the project page instead of the e-mail address (a click opens it)
-;   - readme.txt replaced by README.md; sample slides (retro computers, own drawings) and an own icon for the repository
-; - Name written as "CCScreenSaver" (like the repository https://github.com/citrocom/CCScreenSaver): script, exe/scr, icon,
-;   window title, project URL; the registry key only changes its spelling (Windows ignores the case, saved user settings
-;   are kept)
-; - Logging integrated into the script (Logfile(), _Log_Flush(), buffered writing) - includes\LogFile.au3 is no longer
-;   needed; only the functions used here are kept (no log levels, no mail buffer, no other log files)
-; - Version directives: Res_ProductVersion (= Res_Fileversion), Res_Description, Res_CompanyName and
-;   Res_LegalCopyright completed
-; - Display name in the Windows screensaver dialog independent of the file name: data\default\name.ini is embedded as
-;   string table (RT_STRING, string 1 = IDS_DESCRIPTION, e.g. "CITROScreenSaver"); the settings dialog shows the same
-;   name (_GetDisplayName). Registry key, mutex and window titles keep the internal name $s_guiname
-; - Res_Comment contains the project page https://github.com/citrocom/CCScreenSaver (shown in the file properties)
-; - Project renamed to "CCCITROScreenSaver" (repository https://github.com/citrocom/CCCITROScreenSaver): script, exe/scr,
-;   icon, window title, project URL; the registry key is now HKCU\Software\CITRO Computer\CCCITROScreenSaver - user
-;   settings of the key CCScreenSaver are moved there once (_MigrateRegKey)
-; - Res_Comment removed again (Windows Explorer does not show "Comments" of .exe files)
-; - Project renamed to "CITROScreenSaver" (repository https://github.com/fixsomebits/CITROScreenSaver): script, exe/scr, icon,
-;   window title, project URL; the registry key is now HKCU\Software\CITRO Computer\CITROScreenSaver - user settings of the
-;   keys CCCITROScreenSaver and CCScreenSaver are moved there once (_MigrateRegKey)
+;Changelog: see CHANGELOG.md
 
 ;===============================================================================================================================
 ; SLIDE RESOURCES (not part of the changelog)
@@ -455,12 +237,12 @@ Opt("MustDeclareVars", 1)
 ;===============================================================================================================================
 ;internal name of the screensaver - used for window titles, the mutex and the registry key (do not change, otherwise
 ;saved user settings are no longer found)
-Global Const $s_guiname = "CITROScreenSaver"
+Global Const $s_guiname = "SlideShowScreenSaver"
 ;display name - shown in the settings dialog. It is the string IDS_DESCRIPTION (1) from data\default\name.ini, the same
 ;name the Windows screensaver dialog shows; without name.ini (or when not compiled) $s_guiname is used
 Global $s_DisplayName = _GetDisplayName($s_guiname)
 ;project page (shown in the settings dialog, a click opens it)
-Global Const $PROJECT_URL = "https://github.com/fixsomebits/CITROScreenSaver"
+Global Const $PROJECT_URL = "https://github.com/fixsomebits/SlideShowScreenSaver"
 
 ;log file (see LOGGING at the end of the script)
 ;Logging is switched on/off in settings.ini of the default slide (SET_0): [Global] Log=0|1 (default 0 = off).
@@ -645,11 +427,8 @@ Global $g_iLang = _GetLanguageIndex() ;column in $aLangText for the language of 
 ;all values are integers (BorderColor: 0xAARRGGBB); a missing OR invalid value results in the default value
 
 ;registry key of the user settings from the settings dialog (per Windows user, HKCU needs no admin rights)
-Global Const $REG_KEY_COMPANY = "HKCU\Software\CITRO Computer"
+Global Const $REG_KEY_COMPANY = "HKCU\Software\fixsomebits"
 Global Const $REG_KEY = $REG_KEY_COMPANY & "\" & $s_guiname
-;user settings saved under a former name are moved once to $REG_KEY (newest name first)
-_MigrateRegKey($REG_KEY_COMPANY & "\CCCITROScreenSaver", $REG_KEY)
-_MigrateRegKey($REG_KEY_COMPANY & "\CCScreenSaver", $REG_KEY)
 ;the global settings that can be changed in the settings dialog: index, name (settings.ini key = registry value name)
 ;and value range (BorderColor has no range, see _ValidateColor)
 Global Enum $G_NEXTSPEED, $G_ANIMATE, $G_SPEEDIN, $G_SPEEDOUT, $G_RANDOM, $G_CROSSFADE, $G_BORDERCOLOR, $G_MULTIMONITOR, $G_STRETCH, $G_COUNT
@@ -853,8 +632,8 @@ Func Settings($h_ParentHwnd = 0)
 
 	;the process is DPI aware, so the dialog is not scaled by Windows anymore - the layout is given in 96 DPI units ($iW,
 	;$iH and all positions) and scaled with _DPI(); fonts are given in points and are scaled automatically
-	Local Const $iW = 440, $iH = 630
-	Local Const $COLOR_CITRO = 0x007DA3
+	Local Const $iW = 440, $iH = 644
+	Local Const $COLOR_ACCENT = 0x007DA3
 	Local $settingsguiwidth = _DPI($iW)
 	Local $settingsguiheight = _DPI($iH)
 
@@ -894,20 +673,20 @@ Func Settings($h_ParentHwnd = 0)
 	EndIf
 	GUISetFont(9, 400, 0, "Segoe UI", $h_GUI)
 
-	;--- header: name and version on the CITRO color
+	;--- header: name and version on the accent color
 	;the background label is disabled, so it takes no clicks and no focus; the text labels have the same background color
 	GUICtrlCreateLabel("", 0, 0, $settingsguiwidth, _DPI(72))
-	GUICtrlSetBkColor(-1, $COLOR_CITRO)
+	GUICtrlSetBkColor(-1, $COLOR_ACCENT)
 	GUICtrlSetState(-1, $GUI_DISABLE)
 	;label height 36 for the 18 pt font (about 32 px incl. descenders at 96 DPI)
 	GUICtrlCreateLabel($s_DisplayName, _DPI(16), _DPI(10), _DPI($iW - 32), _DPI(36))
 	GUICtrlSetFont(-1, 18, 700, 0, "Segoe UI")
 	GUICtrlSetColor(-1, 0xFFFFFF)
-	GUICtrlSetBkColor(-1, $COLOR_CITRO)
+	GUICtrlSetBkColor(-1, $COLOR_ACCENT)
 	;always compiled here - the script exits at startup if it is not compiled
 	GUICtrlCreateLabel(_Lng("version") & " " & FileGetVersion(@ScriptFullPath), _DPI(16), _DPI(46), _DPI($iW - 32), _DPI(18))
 	GUICtrlSetColor(-1, 0xFFFFFF)
-	GUICtrlSetBkColor(-1, $COLOR_CITRO)
+	GUICtrlSetBkColor(-1, $COLOR_ACCENT)
 
 	;--- group "Slides": NextSpeed (slider + value) and Random
 	;all labels are placed ABOVE their control over the full width, so long translations fit
@@ -981,17 +760,17 @@ Func Settings($h_ParentHwnd = 0)
 	_SetTip($id_BorderChoose, "tip_bordercolor", "bordercolor")
 	GUICtrlCreateGroup("", -99, -99, 1, 1)
 
-	;--- footer: copyright (former "About" dialog) - a click opens the project page
-	Local $id_Copyright = GUICtrlCreateLabel("© 2021-2026 Markus Debus - " & StringReplace($PROJECT_URL, "https://", ""), _DPI(16), _DPI(560), _DPI($iW - 32), _DPI(18))
-	GUICtrlSetColor(-1, $COLOR_CITRO)
+	;--- footer: copyright and project page on two lines (former "About" dialog) - a click opens the project page
+	Local $id_Copyright = GUICtrlCreateLabel("© 2021-2026 Markus Debus" & @CRLF & StringReplace($PROJECT_URL, "https://", ""), _DPI(16), _DPI(556), _DPI($iW - 32), _DPI(34))
+	GUICtrlSetColor(-1, $COLOR_ACCENT)
 	GUICtrlSetCursor(-1, 0) ;0 = hand cursor
 	_SetTip($id_Copyright, "tip_copyright")
 
 	;--- buttons: "Defaults" on the left, "OK" (default button, Enter) and "Cancel" on the right
-	Local $id_Defaults = GUICtrlCreateButton(_Lng("defaults"), _DPI(12), _DPI(588), _DPI(120), _DPI(30))
+	Local $id_Defaults = GUICtrlCreateButton(_Lng("defaults"), _DPI(12), _DPI(602), _DPI(120), _DPI(30))
 	_SetTip($id_Defaults, "tip_defaults", "defaults")
-	Local $id_OK = GUICtrlCreateButton(_Lng("ok"), _DPI($iW - 220), _DPI(588), _DPI(100), _DPI(30), $BS_DEFPUSHBUTTON)
-	Local $id_Cancel = GUICtrlCreateButton(_Lng("cancel"), _DPI($iW - 112), _DPI(588), _DPI(100), _DPI(30))
+	Local $id_OK = GUICtrlCreateButton(_Lng("ok"), _DPI($iW - 220), _DPI(602), _DPI(100), _DPI(30), $BS_DEFPUSHBUTTON)
+	Local $id_Cancel = GUICtrlCreateButton(_Lng("cancel"), _DPI($iW - 112), _DPI(602), _DPI(100), _DPI(30))
 
 	;control ids in the order of the $G_* indexes - used to show and read the values (BorderColor: the color field)
 	Local $aCtrl[$G_COUNT] = [$id_NextSpeed, $id_Animate, $id_SpeedIn, $id_SpeedOut, $id_Random, $id_Crossfade, $id_BorderSwatch, $id_MultiMonitor, $id_Stretch]
@@ -1239,7 +1018,7 @@ Func ScreenSaver($width = @DesktopWidth, $height = @DesktopHeight, $hwnd = 0)
 
 	Local $counter, $iSlideId, $d, $g, $bgresource, $picresource, $txtresource ;loop counters (slide, display, resolution group), folder number, resource names
 	Local $hBg, $hPic, $text, $aLines, $linecounter ;background / picture (GDI+ images), text of lines.txt and its lines
-	Local $parent_PID = 0, $child_PID ;preview mode: process of the Windows screensaver dialog and its children
+	Local $parent_PID = 0 ;preview mode: process of the Windows screensaver dialog
 
 	$b_ScreenSaverMode = False ;set to True below in real screensaver mode, stays False in preview mode
 
@@ -3028,29 +2807,3 @@ Func _GetDisplayName($sDefault)
 	If $sName = "" Then Return $sDefault
 	Return $sName
 EndFunc   ;==>_GetDisplayName
-
-; #FUNCTION# ====================================================================================================================
-; Name ..........: _MigrateRegKey
-; Description ...: Moves the user settings from a registry key of an older program name to the current key - only when the
-;                  current key has no values yet. All values are REG_SZ (see _SaveUserSettings). The old key is deleted after.
-; Parameters ....: $sOldKey - registry key of the old name
-;                  $sNewKey - registry key of the current name
-; Return values .: number of moved values
-; ===============================================================================================================================
-Func _MigrateRegKey($sOldKey, $sNewKey)
-	RegEnumVal($sNewKey, 1)
-	If Not @error Then Return 0 ;the current key already has values
-	Local $iCount = 0, $sName, $sValue
-	For $i = 1 To 1000
-		$sName = RegEnumVal($sOldKey, $i)
-		If @error Then ExitLoop
-		$sValue = RegRead($sOldKey, $sName)
-		If @error Then ContinueLoop
-		If RegWrite($sNewKey, $sName, "REG_SZ", $sValue) Then $iCount += 1
-	Next
-	If $iCount > 0 Then
-		RegDelete($sOldKey)
-		Logfile("User settings moved from " & $sOldKey & " to " & $sNewKey & " (" & $iCount & " values)")
-	EndIf
-	Return $iCount
-EndFunc   ;==>_MigrateRegKey

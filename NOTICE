@@ -1,39 +1,86 @@
-CITROScreenSaver
+FixSomeBits SlideShowScreenSaver
+Slideshow screen saver for Windows
 Copyright (C) 2021-2026 Markus Debus
-https://github.com/fixsomebits/CITROScreenSaver
+https://github.com/fixsomebits/SlideShowScreenSaver
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
-License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
-version. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
-implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the file LICENSE for the full text of the
-GNU General Public License version 3.
+fixsomebits is a private, non-commercial hobby project.
+Website: https://www.fixsomebits.net  -  Contact: info@fixsomebits.net
 
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or (at your
+option) any later version (GPL-3.0-or-later).
 
-ADDITIONAL TERMS UNDER SECTION 7(b) OF THE GNU GPL VERSION 3 (ATTRIBUTION)
--------------------------------------------------------------------------------------------------------------------------
-As permitted by section 7(b) of the GNU GPL version 3, the following additional terms apply to this program and to all
-works based on it:
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+Public License (file LICENSE) for more details.
 
-1. The author attribution must be preserved. Every copy and every modified version must keep
-     - the copyright and license notices at the beginning of the source files (SPDX header) and this NOTICE file, and
-     - the copyright notice "(c) 2021-2026 Markus Debus" (in any usual form, e.g. with the sign "©") together with the
-       project address https://github.com/fixsomebits/CITROScreenSaver in the settings dialog of the program (or, if
-       a modified version has no settings dialog, in another place of its user interface or documentation that users
-       can easily see).
+--------------------------------------------------------------------------
+Additional terms under section 7 of the GNU GPL version 3
+--------------------------------------------------------------------------
 
-2. Modified versions must be marked as changed, in a reasonable way, so that they are not mistaken for the original
-   version - e.g. by a different program name or version information and a short note about the changes.
+1. Attribution - section 7(b)
+   If you convey this program or a work based on it, you must
+   a) keep the copyright notices, the SPDX lines in the source files and
+      this NOTICE file, and
+   b) show the following attribution in the Appropriate Legal Notices of
+      the work (for example in its settings or About dialog) or, if the
+      work has no interactive user interface, in the documentation that
+      accompanies it:
 
-These additional terms do not restrict any other right granted by the GNU GPL.
+          Based on FixSomeBits SlideShowScreenSaver by Markus Debus
+          https://github.com/fixsomebits/SlideShowScreenSaver
 
+2. Modified versions - section 7(c)
+   Modified versions must be marked as changed and must not be presented
+   as the original SlideShowScreenSaver.
 
-CONTENTS OF THIS REPOSITORY
--------------------------------------------------------------------------------------------------------------------------
-  - The source code (CITROScreenSaver.au3) was written by Markus Debus and contains no third party code.
-  - The icon CITROScreenSaver.ico was created for this project and is part of it under the same license.
-  - Slide variants (folders data_<name>) state their origin and license in their file variant.txt; without such a
-    statement they are part of the project under the same license.
-  - Product names such as Amstrad, Commodore, Amiga, Nintendo, NES, SNES, Sinclair and ZX Spectrum are trademarks of
-    their respective owners. They are only used to describe the historic devices shown on the sample slides; this
-    project is not affiliated with or endorsed by them.
-  - AutoIt and SciTE4AutoIt3 (needed to build the program) are not part of this repository and have their own licenses.
+--------------------------------------------------------------------------
+Additional permissions under section 7 of the GNU GPL version 3
+--------------------------------------------------------------------------
+
+3. AutoIt runtime
+   If you modify this program, or any covered work, by linking or
+   combining it with the AutoIt runtime (AutoIt3 interpreter) and the
+   AutoIt standard include files (or modified versions of them), which are
+   distributed under the AutoIt license, the licensors of this program
+   grant you additional permission to convey the resulting work.
+   Corresponding Source for a non-source form of such a combination shall
+   not include the source code of the parts of AutoIt used.
+
+--------------------------------------------------------------------------
+Disclaimer / Haftungsausschluss
+--------------------------------------------------------------------------
+
+(EN) This software is provided free of charge as a private, non-commercial
+project, WITHOUT ANY WARRANTY. Use it at your own risk and keep backups.
+Liability is limited to intent and gross negligence as far as the law
+allows; mandatory statutory liability remains unaffected. Sections 15 to 17
+of the GNU GPL v3 apply in addition.
+
+(DE) Diese Software wird unentgeltlich als privates, nicht-kommerzielles
+Projekt bereitgestellt, ohne Gewähr für Fehlerfreiheit, Eignung für einen
+bestimmten Zweck oder ununterbrochenen Betrieb. Die Nutzung erfolgt auf
+eigenes Risiko; legen Sie vor dem Einsatz Datensicherungen an. Der Autor
+haftet nur für Vorsatz und grobe Fahrlässigkeit (§§ 521, 523, 524 BGB);
+zwingende gesetzliche Haftung bleibt unberührt. Ergänzend gelten die
+Abschnitte 15 bis 17 der GNU GPL v3.
+
+--------------------------------------------------------------------------
+Contents of this repository
+--------------------------------------------------------------------------
+
+  * The source code (SlideShowScreenSaver.au3) was written by Markus Debus
+    and contains no third-party code.
+  * The icon SlideShowScreenSaver.ico was created for this project and is
+    part of it under the same license.
+  * Slide sets (folders data_<name>) state their origin and license in
+    their file variant.txt; without such a statement they are part of the
+    project under the same license.
+  * Product names such as Amstrad, Commodore, Amiga, Nintendo, NES, SNES,
+    Sinclair and ZX Spectrum are trademarks of their respective owners.
+    They are only used to describe the historic devices shown on the
+    sample slides; this project is not affiliated with or endorsed by them.
+  * AutoIt and SciTE4AutoIt3 (needed to build the program) are not part of
+    this repository and have their own licenses.

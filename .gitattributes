@@ -8,3 +8,4 @@ NOTICE text eol=lf
 *.jpg binary
 *.png binary
 *.ico binary
+*.cmd text eol=crlf
