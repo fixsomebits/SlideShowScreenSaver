@@ -20,7 +20,8 @@
 ;--- slide resources: the default slide and the slots slide1..slide20 ($MAX_SLIDES) - do NOT edit for new slides:
 ;    missing files are skipped by AutoIt3Wrapper, the screensaver finds out at startup which slides exist (_DetectSlides)
 ;    (more than 20 slides: add lines for slide21.. here and increase $MAX_SLIDES)
-;--- display name in the Windows screensaver dialog (string IDS_DESCRIPTION = 1), see data\default\name.ini - without this
+;--- display name in the Windows screensaver dialog (string IDS_DESCRIPTION = 1), see data\default\name.ini (format: section
+;    [0] with the line 1=<name>, see docs\VARIANTS.md) - without this
 ;    file Windows shows the file name of the .scr
 #AutoIt3Wrapper_Res_File_Add=data\default\name.ini, RT_STRING
 #AutoIt3Wrapper_Res_File_Add=data\default\background.jpg, RT_RCDATA, JPG_0-BG, 0
@@ -107,6 +108,24 @@
 #AutoIt3Wrapper_Res_File_Add=data\slide20\picture.jpg, RT_RCDATA, JPG_20, 0
 #AutoIt3Wrapper_Res_File_Add=data\slide20\lines.txt, RT_RCDATA, TXT_20, 0
 #AutoIt3Wrapper_Res_File_Add=data\slide20\settings.ini, RT_RCDATA, SET_20, 0
+;--- user interface languages of the settings dialog (lang\<code>.txt), see _LangLoad - a new language also needs an
+;    entry in $LANG_CODES
+#AutoIt3Wrapper_Res_File_Add=lang\cs.txt, RT_RCDATA, LANG_CS, 0
+#AutoIt3Wrapper_Res_File_Add=lang\da.txt, RT_RCDATA, LANG_DA, 0
+#AutoIt3Wrapper_Res_File_Add=lang\de.txt, RT_RCDATA, LANG_DE, 0
+#AutoIt3Wrapper_Res_File_Add=lang\en.txt, RT_RCDATA, LANG_EN, 0
+#AutoIt3Wrapper_Res_File_Add=lang\es.txt, RT_RCDATA, LANG_ES, 0
+#AutoIt3Wrapper_Res_File_Add=lang\fi.txt, RT_RCDATA, LANG_FI, 0
+#AutoIt3Wrapper_Res_File_Add=lang\fr.txt, RT_RCDATA, LANG_FR, 0
+#AutoIt3Wrapper_Res_File_Add=lang\it.txt, RT_RCDATA, LANG_IT, 0
+#AutoIt3Wrapper_Res_File_Add=lang\nb.txt, RT_RCDATA, LANG_NB, 0
+#AutoIt3Wrapper_Res_File_Add=lang\nl.txt, RT_RCDATA, LANG_NL, 0
+#AutoIt3Wrapper_Res_File_Add=lang\pl.txt, RT_RCDATA, LANG_PL, 0
+#AutoIt3Wrapper_Res_File_Add=lang\pt.txt, RT_RCDATA, LANG_PT, 0
+#AutoIt3Wrapper_Res_File_Add=lang\ro.txt, RT_RCDATA, LANG_RO, 0
+#AutoIt3Wrapper_Res_File_Add=lang\ru.txt, RT_RCDATA, LANG_RU, 0
+#AutoIt3Wrapper_Res_File_Add=lang\sv.txt, RT_RCDATA, LANG_SV, 0
+#AutoIt3Wrapper_Res_File_Add=lang\uk.txt, RT_RCDATA, LANG_UK, 0
 
 #AutoIt3Wrapper_Run_After=del "%scriptfile%_stripped.au3"
 ;optional code signing of the exe before it is renamed - remove the ";" and set the path of your own signing tool, e.g.
@@ -300,126 +319,6 @@ Global Const $MAX_SLIDES = 20
 Global $g_aSlideId[$MAX_SLIDES + 1]
 Global $numberofslides = _DetectSlides()
 
-;user interface language of the settings dialog
-;columns: 0 = key, 1 = English (fallback), 2 = German, 3 = Spanish, 4 = French, 5 = Portuguese, 6 = Chinese (Simplified), 7 = Russian
-;%s in a text is replaced by the name of the screensaver, \n by a line break (tooltips)
-;tooltips (tip_*): one language per line - AutoIt does not accept source lines longer than 4095 characters
-Global Const $aLangText[37][8] = [ _
-		["version", "Version:", "Version:", "Versión:", "Version :", "Versão:", "版本：", "Версия:"], _
-		["grp_slides", "Slides", "Folien", "Diapositivas", "Diapositives", "Slides", "幻灯片", "Слайды"], _
-		["nextspeed", "Display time per slide", "Anzeigedauer je Folie", "Tiempo de visualización por diapositiva", "Durée d'affichage par diapositive", "Tempo de exibição por slide", "每张幻灯片的显示时间", "Время показа слайда"], _
-		["sec", "s", "s", "s", "s", "s", "秒", "с"], _
-		["decsep", ".", ",", ",", ",", ",", ".", ","], _
-		["random", "Random order", "Zufällige Reihenfolge", "Orden aleatorio", "Ordre aléatoire", "Ordem aleatória", "随机顺序", "Случайный порядок"], _
-		["grp_transition", "Transition", "Übergang", "Transición", "Transition", "Transição", "过渡效果", "Переход"], _
-		["animate", "Fade slides in and out", "Folien ein- und ausblenden", "Fundido de entrada y salida", "Fondu à l'apparition et à la disparition", "Esmaecer os slides", "淡入淡出幻灯片", "Плавное появление и исчезновение"], _
-		["crossfade", "Crossfade directly to the next slide", "Direkt zur nächsten Folie überblenden", "Fundido cruzado a la siguiente diapositiva", "Fondu enchaîné vers la diapositive suivante", "Transição cruzada para o próximo slide", "直接交叉淡入到下一张幻灯片", "Перекрёстный переход к следующему слайду"], _
-		["speedin", "Fade-in speed", "Einblendgeschwindigkeit", "Velocidad de aparición", "Vitesse d'apparition", "Velocidade de entrada", "淡入速度", "Скорость появления"], _
-		["speedout", "Fade-out speed", "Ausblendgeschwindigkeit", "Velocidad de desaparición", "Vitesse de disparition", "Velocidade de saída", "淡出速度", "Скорость исчезновения"], _
-		["grp_display", "Displays", "Bildschirme", "Pantallas", "Écrans", "Telas", "显示器", "Мониторы"], _
-		["multimon", "Multiple monitors", "Mehrere Monitore", "Varios monitores", "Plusieurs écrans", "Vários monitores", "多显示器", "Несколько мониторов"], _
-		["mm0", "Primary monitor only", "Nur auf dem Hauptmonitor", "Solo en el monitor principal", "Écran principal uniquement", "Somente no monitor principal", "仅主显示器", "Только основной монитор"], _
-		["mm1", "Same slide on all monitors", "Gleiche Folie auf allen Monitoren", "La misma diapositiva en todos los monitores", "Même diapositive sur tous les écrans", "Mesmo slide em todos os monitores", "所有显示器显示相同的幻灯片", "Один и тот же слайд на всех мониторах"], _
-		["mm2", "Different slides on the monitors", "Verschiedene Folien auf den Monitoren", "Diapositivas distintas en los monitores", "Diapositives différentes sur les écrans", "Slides diferentes nos monitores", "各显示器显示不同的幻灯片", "Разные слайды на мониторах"], _
-		["mm3", "One monitor at a time, changing with every slide", "Jeweils ein Monitor, wechselt mit jeder Folie", "Un monitor cada vez, cambia con cada diapositiva", "Un seul écran à la fois, change à chaque diapositive", "Um monitor por vez, muda a cada slide", "每次一个显示器，随每张幻灯片切换", "По одному монитору, меняется с каждым слайдом"], _
-		["mm4", "Slide moves across the monitors", "Folie wandert über die Monitore", "La diapositiva se desplaza por los monitores", "La diapositive se déplace sur les écrans", "O slide se move pelos monitores", "幻灯片在显示器间移动", "Слайд перемещается по мониторам"], _
-		["stretch", "Stretch slides on screens that are not 16:9", "Folien auf Bildschirmen strecken, die nicht 16:9 sind", "Estirar las diapositivas en pantallas que no son 16:9", "Étirer les diapositives sur les écrans autres que 16:9", "Esticar os slides em telas que não são 16:9", "在非 16:9 屏幕上拉伸幻灯片", "Растягивать слайды на экранах не 16:9"], _
-		["bordercolor", "Border color (screens that are not 16:9)", "Randfarbe (Bildschirme, die nicht 16:9 sind)", "Color del borde (pantallas que no son 16:9)", "Couleur de bordure (écrans autres que 16:9)", "Cor da borda (telas que não são 16:9)", "边框颜色（非 16:9 屏幕）", "Цвет рамки (экраны не 16:9)"], _
-		["choose", "Choose...", "Auswählen...", "Elegir...", "Choisir...", "Escolher...", "选择...", "Выбрать..."], _
-		["defaults", "Defaults", "Standard", "Predeterminado", "Par défaut", "Padrão", "默认值", "По умолчанию"], _
-		["ok", "OK", "OK", "Aceptar", "OK", "OK", "确定", "ОК"], _
-		["slow", "slow", "langsam", "lento", "lent", "lento", "慢", "медленно"], _
-		["fast", "fast", "schnell", "rápido", "rapide", "rápido", "快", "быстро"], _
-		["tip_nextspeed", _
-			"How long each slide is shown before\nthe next slide appears (5 to 60 seconds).\nNot used when the slide moves across the monitors - the slide changes at every turning point.", _
-			"Wie lange jede Folie angezeigt wird, bevor\ndie nächste Folie erscheint (5 bis 60 Sekunden).\nNicht verwendet, wenn die Folie über die Monitore wandert - die Folie wechselt an jedem Umkehrpunkt.", _
-			"Cuánto tiempo se muestra cada diapositiva antes\nde que aparezca la siguiente (de 5 a 60 segundos).\nNo se usa si la diapositiva se desplaza por los monitores - cambia en cada punto de retorno.", _
-			"Durée d'affichage de chaque diapositive avant\nl'apparition de la suivante (de 5 à 60 secondes).\nNon utilisé si la diapositive se déplace sur les écrans - elle change à chaque demi-tour.", _
-			"Por quanto tempo cada slide é exibido antes\nde aparecer o próximo (de 5 a 60 segundos).\nNão é usado quando o slide se move pelos monitores - ele muda em cada ponto de retorno.", _
-			"每张幻灯片在显示下一张之前的显示时间\n（5 到 60 秒）。\n幻灯片在显示器间移动时不使用 - 幻灯片在每个折返点切换。", _
-			"Сколько времени показывается каждый слайд\nдо появления следующего (от 5 до 60 секунд).\nНе используется, если слайд перемещается по мониторам - слайд меняется в каждой точке разворота."], _
-		["tip_random", _
-			"On: the slides are shown in random order -\nevery slide once per round, never the same slide twice in a row.\nOff: the slides are shown in their order 1, 2, 3, ...", _
-			"Ein: Die Folien erscheinen in zufälliger Reihenfolge -\njede Folie einmal pro Durchgang, nie dieselbe Folie zweimal hintereinander.\nAus: Die Folien erscheinen der Reihe nach 1, 2, 3, ...", _
-			"Activado: las diapositivas se muestran en orden aleatorio -\ncada una una vez por ronda, nunca la misma dos veces seguidas.\nDesactivado: las diapositivas se muestran en orden 1, 2, 3, ...", _
-			"Activé : les diapositives s'affichent dans un ordre aléatoire -\nchacune une fois par tour, jamais la même deux fois de suite.\nDésactivé : les diapositives s'affichent dans l'ordre 1, 2, 3, ...", _
-			"Ativado: os slides são exibidos em ordem aleatória -\ncada um uma vez por rodada, nunca o mesmo duas vezes seguidas.\nDesativado: os slides são exibidos na ordem 1, 2, 3, ...", _
-			"开启：幻灯片按随机顺序显示 -\n每轮每张显示一次，同一张不会连续出现两次。\n关闭：幻灯片按 1、2、3 ... 的顺序显示。", _
-			"Вкл.: слайды показываются в случайном порядке -\nкаждый один раз за круг, один и тот же слайд никогда не идёт дважды подряд.\nВыкл.: слайды показываются по порядку 1, 2, 3, ..."], _
-		["tip_animate", _
-			"On: the slides fade in and out softly.\nOff: the slides change instantly.", _
-			"Ein: Die Folien werden weich ein- und ausgeblendet.\nAus: Die Folien wechseln sofort.", _
-			"Activado: las diapositivas aparecen y desaparecen suavemente.\nDesactivado: las diapositivas cambian al instante.", _
-			"Activé : les diapositives apparaissent et disparaissent en fondu.\nDésactivé : les diapositives changent instantanément.", _
-			"Ativado: os slides aparecem e desaparecem suavemente.\nDesativado: os slides mudam instantaneamente.", _
-			"开启：幻灯片平滑地淡入淡出。\n关闭：幻灯片立即切换。", _
-			"Вкл.: слайды плавно появляются и исчезают.\nВыкл.: слайды сменяются мгновенно."], _
-		["tip_crossfade", _
-			"On: the new slide fades in directly over the old one.\nOff: the old slide first fades out to black, then the new one fades in.\nOnly available when fading is switched on.", _
-			"Ein: Die neue Folie wird direkt über die alte geblendet.\nAus: Die alte Folie wird erst nach Schwarz ausgeblendet, dann die neue eingeblendet.\nNur verfügbar, wenn das Ein- und Ausblenden eingeschaltet ist.", _
-			"Activado: la nueva diapositiva aparece directamente sobre la anterior.\nDesactivado: la anterior se funde primero a negro y luego aparece la nueva.\nSolo disponible si el fundido está activado.", _
-			"Activé : la nouvelle diapositive apparaît directement par-dessus l'ancienne.\nDésactivé : l'ancienne s'efface d'abord vers le noir, puis la nouvelle apparaît.\nDisponible uniquement si le fondu est activé.", _
-			"Ativado: o novo slide aparece diretamente sobre o anterior.\nDesativado: o anterior escurece primeiro e depois o novo aparece.\nDisponível somente com o esmaecimento ativado.", _
-			"开启：新幻灯片直接在旧幻灯片上淡入。\n关闭：旧幻灯片先淡出为黑色，然后新幻灯片淡入。\n仅在启用淡入淡出时可用。", _
-			"Вкл.: новый слайд плавно проявляется прямо поверх старого.\nВыкл.: старый слайд сначала затемняется до чёрного, затем появляется новый.\nДоступно только при включённом плавном переходе."], _
-		["tip_speedin", _
-			"How fast a new slide fades in:\nleft = slow (2 seconds), right = fast (0.5 seconds).\nWith crossfade, the crossfade takes as long as fade-out and fade-in together.", _
-			"Wie schnell eine neue Folie eingeblendet wird:\nlinks = langsam (2 Sekunden), rechts = schnell (0,5 Sekunden).\nBeim Überblenden dauert der Übergang so lange wie Aus- und Einblenden zusammen.", _
-			"Rapidez con la que aparece una nueva diapositiva:\nizquierda = lento (2 segundos), derecha = rápido (0,5 segundos).\nCon fundido cruzado, la transición dura lo mismo que la desaparición y la aparición juntas.", _
-			"Vitesse d'apparition d'une nouvelle diapositive :\nà gauche = lent (2 secondes), à droite = rapide (0,5 seconde).\nAvec le fondu enchaîné, la transition dure autant que la disparition et l'apparition réunies.", _
-			"Velocidade com que um novo slide aparece:\nesquerda = lento (2 segundos), direita = rápido (0,5 segundo).\nCom a transição cruzada, ela dura o mesmo que a saída e a entrada juntas.", _
-			"新幻灯片淡入的速度：\n左 = 慢（2 秒），右 = 快（0.5 秒）。\n交叉淡入时，过渡时间等于淡出与淡入时间之和。", _
-			"Скорость появления нового слайда:\nслева = медленно (2 секунды), справа = быстро (0,5 секунды).\nПри перекрёстном переходе он длится столько же, сколько исчезновение и появление вместе."], _
-		["tip_speedout", _
-			"How fast the old slide fades out to black:\nleft = slow (2 seconds), right = fast (0.5 seconds).\nWith crossfade, the crossfade takes as long as fade-out and fade-in together.", _
-			"Wie schnell die alte Folie nach Schwarz ausgeblendet wird:\nlinks = langsam (2 Sekunden), rechts = schnell (0,5 Sekunden).\nBeim Überblenden dauert der Übergang so lange wie Aus- und Einblenden zusammen.", _
-			"Rapidez con la que la diapositiva anterior se funde a negro:\nizquierda = lento (2 segundos), derecha = rápido (0,5 segundos).\nCon fundido cruzado, la transición dura lo mismo que la desaparición y la aparición juntas.", _
-			"Vitesse à laquelle l'ancienne diapositive s'efface vers le noir :\nà gauche = lent (2 secondes), à droite = rapide (0,5 seconde).\nAvec le fondu enchaîné, la transition dure autant que la disparition et l'apparition réunies.", _
-			"Velocidade com que o slide anterior escurece:\nesquerda = lento (2 segundos), direita = rápido (0,5 segundo).\nCom a transição cruzada, ela dura o mesmo que a saída e a entrada juntas.", _
-			"旧幻灯片淡出为黑色的速度：\n左 = 慢（2 秒），右 = 快（0.5 秒）。\n交叉淡入时，过渡时间等于淡出与淡入时间之和。", _
-			"Скорость затемнения старого слайда до чёрного:\nслева = медленно (2 секунды), справа = быстро (0,5 секунды).\nПри перекрёстном переходе он длится столько же, сколько исчезновение и появление вместе."], _
-		["tip_multimon", _
-			"What is shown when several monitors are connected.\nPrimary monitor only / same slide / different slides: all monitors change at the same time.\nOne monitor at a time: with every change the slide moves to the next monitor (from left to right);\nwith crossfade the old slide fades out while the new one fades in on the next monitor.\nSlide moves across the monitors: the slide moves slowly from the left to the right monitor and back,\nthe next slide appears at every turning point (the display time is not used).\nIf the monitors are not side by side or their resolutions differ a lot, 'one monitor at a time' is used instead.", _
-			"Was angezeigt wird, wenn mehrere Monitore angeschlossen sind.\nNur Hauptmonitor / gleiche Folie / verschiedene Folien: alle Monitore wechseln gleichzeitig.\nJeweils ein Monitor: Bei jedem Wechsel wandert die Folie zum nächsten Monitor (von links nach rechts);\nbeim Überblenden wird die alte Folie ausgeblendet, während die neue auf dem nächsten Monitor eingeblendet wird.\nFolie wandert über die Monitore: Die Folie bewegt sich langsam vom linken zum rechten Monitor und zurück,\nan jedem Umkehrpunkt erscheint die nächste Folie (die Anzeigedauer wird nicht verwendet).\nStehen die Monitore nicht nebeneinander oder sind ihre Auflösungen sehr unterschiedlich, wird stattdessen 'Jeweils ein Monitor' verwendet.", _
-			"Qué se muestra cuando hay varios monitores conectados.\nSolo principal / misma diapositiva / diapositivas distintas: todos los monitores cambian a la vez.\nUn monitor cada vez: en cada cambio la diapositiva pasa al siguiente monitor (de izquierda a derecha);\ncon fundido cruzado, la anterior desaparece mientras la nueva aparece en el siguiente monitor.\nLa diapositiva se desplaza: se mueve lentamente del monitor izquierdo al derecho y vuelve,\nen cada punto de retorno aparece la siguiente (el tiempo de visualización no se usa).\nSi los monitores no están uno al lado del otro o sus resoluciones son muy distintas, se usa 'Un monitor cada vez'.", _
-			"Ce qui s'affiche lorsque plusieurs écrans sont connectés.\nÉcran principal / même diapositive / diapositives différentes : tous les écrans changent en même temps.\nUn seul écran à la fois : à chaque changement, la diapositive passe à l'écran suivant (de gauche à droite) ;\navec le fondu enchaîné, l'ancienne disparaît pendant que la nouvelle apparaît sur l'écran suivant.\nLa diapositive se déplace : elle va lentement de l'écran de gauche à celui de droite et revient,\nla suivante apparaît à chaque demi-tour (la durée d'affichage n'est pas utilisée).\nSi les écrans ne sont pas côte à côte ou si leurs résolutions sont très différentes, 'Un seul écran à la fois' est utilisé.", _
-			"O que é exibido quando há vários monitores conectados.\nSomente principal / mesmo slide / slides diferentes: todos os monitores mudam ao mesmo tempo.\nUm monitor por vez: a cada troca o slide passa para o próximo monitor (da esquerda para a direita);\ncom a transição cruzada, o anterior desaparece enquanto o novo aparece no próximo monitor.\nO slide se move: ele vai lentamente do monitor esquerdo ao direito e volta,\no próximo aparece em cada ponto de retorno (o tempo de exibição não é usado).\nSe os monitores não estiverem lado a lado ou suas resoluções forem muito diferentes, 'Um monitor por vez' é usado.", _
-			"连接多个显示器时显示的内容。\n仅主显示器 / 相同幻灯片 / 不同幻灯片：所有显示器同时切换。\n每次一个显示器：每次切换时幻灯片移到下一个显示器（从左到右）；\n交叉淡入时，旧幻灯片淡出的同时新幻灯片在下一个显示器上淡入。\n幻灯片在显示器间移动：幻灯片从左侧显示器缓慢移到右侧并返回，\n每个折返点显示下一张幻灯片（不使用显示时间）。\n如果显示器不是并排放置或分辨率差异很大，则改用“每次一个显示器”。", _
-			"Что показывается, если подключено несколько мониторов.\nТолько основной / один слайд / разные слайды: все мониторы меняются одновременно.\nПо одному монитору: при каждой смене слайд переходит на следующий монитор (слева направо);\nпри перекрёстном переходе старый слайд исчезает, пока новый появляется на следующем мониторе.\nСлайд перемещается: он медленно движется с левого монитора на правый и обратно,\nв каждой точке разворота появляется следующий слайд (время показа не используется).\nЕсли мониторы стоят не рядом или их разрешения сильно различаются, используется режим «По одному монитору»."], _
-		["tip_bordercolor", _
-			"Color of the borders on screens that do not have the 16:9 format\nof the slides (e.g. 16:10, 4:3, 21:9).\nOnly used when the slides are not stretched.", _
-			"Farbe der Ränder auf Bildschirmen, die nicht das 16:9-Format\nder Folien haben (z. B. 16:10, 4:3, 21:9).\nWird nur verwendet, wenn die Folien nicht gestreckt werden.", _
-			"Color de los bordes en pantallas que no tienen el formato 16:9\nde las diapositivas (p. ej. 16:10, 4:3, 21:9).\nSolo se usa si las diapositivas no se estiran.", _
-			"Couleur des bordures sur les écrans qui n'ont pas le format 16:9\ndes diapositives (p. ex. 16:10, 4:3, 21:9).\nUtilisée uniquement si les diapositives ne sont pas étirées.", _
-			"Cor das bordas em telas que não têm o formato 16:9\ndos slides (por exemplo 16:10, 4:3, 21:9).\nUsada somente quando os slides não são esticados.", _
-			"屏幕不是幻灯片的 16:9 比例时（例如 16:10、4:3、21:9）\n边框的颜色。\n仅在不拉伸幻灯片时使用。", _
-			"Цвет рамки на экранах, формат которых отличается от 16:9\n(например, 16:10, 4:3, 21:9).\nИспользуется только если слайды не растягиваются."], _
-		["tip_stretch", _
-			"For screens that do not have the 16:9 format of the slides (e.g. 16:10, 4:3, 21:9).\nOn: the slide is stretched to the whole screen - texts and pictures are distorted a little.\nOff: the slide keeps its proportions and is centered, the free area gets the border color.", _
-			"Für Bildschirme, die nicht das 16:9-Format der Folien haben (z. B. 16:10, 4:3, 21:9).\nEin: Die Folie wird auf den ganzen Bildschirm gestreckt - Texte und Bilder werden etwas verzerrt.\nAus: Die Folie behält ihre Proportionen und wird zentriert, der freie Bereich erhält die Randfarbe.", _
-			"Para pantallas que no tienen el formato 16:9 de las diapositivas (p. ej. 16:10, 4:3, 21:9).\nActivado: la diapositiva se estira a toda la pantalla - textos e imágenes se deforman un poco.\nDesactivado: la diapositiva mantiene sus proporciones y se centra, el área libre recibe el color del borde.", _
-			"Pour les écrans qui n'ont pas le format 16:9 des diapositives (p. ex. 16:10, 4:3, 21:9).\nActivé : la diapositive est étirée sur tout l'écran - textes et images sont légèrement déformés.\nDésactivé : la diapositive garde ses proportions et est centrée, la zone libre prend la couleur de bordure.", _
-			"Para telas que não têm o formato 16:9 dos slides (por exemplo 16:10, 4:3, 21:9).\nAtivado: o slide é esticado para a tela inteira - textos e imagens ficam um pouco distorcidos.\nDesativado: o slide mantém suas proporções e é centralizado, a área livre recebe a cor da borda.", _
-			"适用于不是幻灯片 16:9 比例的屏幕（例如 16:10、4:3、21:9）。\n开启：幻灯片拉伸至整个屏幕 - 文字和图片会略微变形。\n关闭：幻灯片保持比例并居中，空白区域使用边框颜色。", _
-			"Для экранов, формат которых отличается от 16:9 (например, 16:10, 4:3, 21:9).\nВкл.: слайд растягивается на весь экран - тексты и изображения немного искажаются.\nВыкл.: слайд сохраняет пропорции и центрируется, свободная область получает цвет рамки."], _
-		["tip_defaults", _
-			"Shows the values from the settings file of the screensaver again.\nThey are saved with OK - your own settings are then removed.", _
-			"Zeigt wieder die Werte aus der Einstellungsdatei des Bildschirmschoners an.\nGespeichert wird mit OK - die eigenen Einstellungen werden dann entfernt.", _
-			"Vuelve a mostrar los valores del archivo de configuración del protector de pantalla.\nSe guardan con Aceptar - entonces se eliminan sus propios ajustes.", _
-			"Affiche à nouveau les valeurs du fichier de paramètres de l'écran de veille.\nElles sont enregistrées avec OK - vos propres réglages sont alors supprimés.", _
-			"Mostra novamente os valores do arquivo de configuração do protetor de tela.\nSão salvos com OK - suas próprias configurações são então removidas.", _
-			"重新显示屏幕保护程序设置文件中的值。\n点击“确定”后保存，您自己的设置将被删除。", _
-			"Снова показывает значения из файла настроек заставки.\nСохраняются кнопкой ОК - ваши собственные настройки при этом удаляются."], _
-		["tip_copyright", _
-			"Click to open the project page", _
-			"Klicken, um die Projektseite zu öffnen", _
-			"Haga clic para abrir la página del proyecto", _
-			"Cliquez pour ouvrir la page du projet", _
-			"Clique para abrir a página do projeto", _
-			"点击打开项目页面", _
-			"Нажмите, чтобы открыть страницу проекта"], _
-		["cancel", "Cancel", "Abbrechen", "Cancelar", "Annuler", "Cancelar", "取消", "Отмена"]]
-Global $g_iLang = _GetLanguageIndex() ;column in $aLangText for the language of the Windows user interface
 
 ;$DefaultSettings (SET_0) was already read at the start, see the log file settings
 ;global settings: first read from the settings.ini of the default slide (SET_0), section [Global]; then the user settings
@@ -429,6 +328,17 @@ Global $g_iLang = _GetLanguageIndex() ;column in $aLangText for the language of 
 ;registry key of the user settings from the settings dialog (per Windows user, HKCU needs no admin rights)
 Global Const $REG_KEY_COMPANY = "HKCU\Software\fixsomebits"
 Global Const $REG_KEY = $REG_KEY_COMPANY & "\" & $s_guiname
+
+;user interface language of the settings dialog - see LANGUAGE AND DPI at the end of the script
+;the texts are in lang\<code>.txt (key=value, UTF-8), embedded as resources LANG_<CODE> (Res_File_Add lines at the top);
+;English is the reference language: a key that is missing in another language file falls back to English
+Global Const $LANG_CODES[16] = ["cs", "da", "de", "en", "es", "fi", "fr", "it", "nb", "nl", "pl", "pt", "ro", "ru", "sv", "uk"]
+Global $g_aLangEN = _LangLoad("en") ;[n][2] key, text - English texts (fallback)
+Global $g_aLangCur = $g_aLangEN ;texts of the current language
+Global $g_sLangCode = "en" ;code of the current language
+;language chosen in the settings dialog (registry value "Language"): "" = automatic (Windows display language)
+Global $g_sLangChoice = RegRead($REG_KEY, "Language")
+_LangSet($g_sLangChoice)
 ;the global settings that can be changed in the settings dialog: index, name (settings.ini key = registry value name)
 ;and value range (BorderColor has no range, see _ValidateColor)
 Global Enum $G_NEXTSPEED, $G_ANIMATE, $G_SPEEDIN, $G_SPEEDOUT, $G_RANDOM, $G_CROSSFADE, $G_BORDERCOLOR, $G_MULTIMONITOR, $G_STRETCH, $G_COUNT
@@ -612,9 +522,12 @@ EndIf
 ;===============================================================================================================================
 ; #FUNCTION# ====================================================================================================================
 ; Name...........: Settings
-; Description ...: Shows the settings dialog in the language of the Windows user interface:
-;                  - header with name and version, footer with the copyright (former "About" dialog; a click on it opens
-;                    the mail program)
+; Description ...: Shows the settings dialog:
+;                  - header with name and version, footer with the copyright and the project page (former "About" dialog;
+;                    a click opens the project page)
+;                  - the language of the dialog: "Automatic" (Windows display language, see _LangDetect) or one of the
+;                    languages in $LANG_CODES; a change is shown at once (the dialog is rebuilt with the values entered so
+;                    far) and saved with OK (registry value "Language")
 ;                  - the global settings NextSpeed, Random, Animate, Crossfade, SpeedIn, SpeedOut, MultiMonitor, Stretch and
 ;                    BorderColor (color picker); they are stored per Windows user in the registry ($REG_KEY) and take
 ;                    precedence over [Global] in settings.ini (see _ReadGlobalSetting)
@@ -632,7 +545,7 @@ Func Settings($h_ParentHwnd = 0)
 
 	;the process is DPI aware, so the dialog is not scaled by Windows anymore - the layout is given in 96 DPI units ($iW,
 	;$iH and all positions) and scaled with _DPI(); fonts are given in points and are scaled automatically
-	Local Const $iW = 440, $iH = 644
+	Local Const $iW = 440, $iH = 708
 	Local Const $COLOR_ACCENT = 0x007DA3
 	Local $settingsguiwidth = _DPI($iW)
 	Local $settingsguiheight = _DPI($iH)
@@ -665,221 +578,265 @@ Func Settings($h_ParentHwnd = 0)
 		;modal: disable the parent window while the settings dialog is open
 		WinSetState($h_ParentHwndParent, "", @SW_DISABLE)
 		$bParentDisabled = True
-		$h_GUI = GUICreate($s_DisplayName, $settingsguiwidth, $settingsguiheight, $middle_x, $middle_y, BitOR($WS_CAPTION, $WS_SYSMENU), _
-				BitOR($WS_EX_TOPMOST, $WS_EX_TOOLWINDOW), $h_ParentHwndParent)
-	Else
-		$h_GUI = GUICreate($s_DisplayName, $settingsguiwidth, $settingsguiheight, -1, -1, BitOR($WS_CAPTION, $WS_SYSMENU), _
-				BitOR($WS_EX_TOPMOST, $WS_EX_TOOLWINDOW))
 	EndIf
-	GUISetFont(9, 400, 0, "Segoe UI", $h_GUI)
 
-	;--- header: name and version on the accent color
-	;the background label is disabled, so it takes no clicks and no focus; the text labels have the same background color
-	GUICtrlCreateLabel("", 0, 0, $settingsguiwidth, _DPI(72))
-	GUICtrlSetBkColor(-1, $COLOR_ACCENT)
-	GUICtrlSetState(-1, $GUI_DISABLE)
-	;label height 36 for the 18 pt font (about 32 px incl. descenders at 96 DPI)
-	GUICtrlCreateLabel($s_DisplayName, _DPI(16), _DPI(10), _DPI($iW - 32), _DPI(36))
-	GUICtrlSetFont(-1, 18, 700, 0, "Segoe UI")
-	GUICtrlSetColor(-1, 0xFFFFFF)
-	GUICtrlSetBkColor(-1, $COLOR_ACCENT)
-	;always compiled here - the script exits at startup if it is not compiled
-	GUICtrlCreateLabel(_Lng("version") & " " & FileGetVersion(@ScriptFullPath), _DPI(16), _DPI(46), _DPI($iW - 32), _DPI(18))
-	GUICtrlSetColor(-1, 0xFFFFFF)
-	GUICtrlSetBkColor(-1, $COLOR_ACCENT)
-
-	;--- group "Slides": NextSpeed (slider + value) and Random
-	;all labels are placed ABOVE their control over the full width, so long translations fit
-	;every setting has a tooltip (label and control), title = name of the setting, see _SetTip()
-	GUICtrlCreateGroup(_Lng("grp_slides"), _DPI(12), _DPI(84), _DPI($iW - 24), _DPI(106))
-	Local $id_NextSpeedLbl = GUICtrlCreateLabel(_Lng("nextspeed"), _DPI(24), _DPI(106), _DPI($iW - 140), _DPI(18))
-	Local $id_NextSpeedVal = GUICtrlCreateLabel("", _DPI($iW - 116), _DPI(106), _DPI(92), _DPI(18), $SS_RIGHT)
-	Local $id_NextSpeed = GUICtrlCreateSlider(_DPI(18), _DPI(126), _DPI($iW - 36), _DPI(28))
-	GUICtrlSetLimit(-1, $aGlobalMax[$G_NEXTSPEED], $aGlobalMin[$G_NEXTSPEED])
-	_SetTip($id_NextSpeedLbl, "tip_nextspeed", "nextspeed")
-	_SetTip($id_NextSpeedVal, "tip_nextspeed", "nextspeed")
-	_SetTip($id_NextSpeed, "tip_nextspeed", "nextspeed")
-	Local $id_Random = GUICtrlCreateCheckbox(_Lng("random"), _DPI(24), _DPI(160), _DPI($iW - 48), _DPI(20))
-	_SetTip($id_Random, "tip_random", "random")
-	GUICtrlCreateGroup("", -99, -99, 1, 1) ;end of the group
-
-	;--- group "Transition": Animate, Crossfade (indented, depends on Animate), SpeedIn and SpeedOut
-	;SpeedIn/SpeedOut: slider from "slow" (left, value 5) to "fast" (right, value 30); the value label on the right of
-	;the title shows the resulting duration of the fade in seconds (2.00 ... 0.50 s, see _FadeSecText)
-	GUICtrlCreateGroup(_Lng("grp_transition"), _DPI(12), _DPI(198), _DPI($iW - 24), _DPI(186))
-	Local $id_Animate = GUICtrlCreateCheckbox(_Lng("animate"), _DPI(24), _DPI(220), _DPI($iW - 48), _DPI(20))
-	_SetTip($id_Animate, "tip_animate", "animate")
-	;Crossfade: checkbox WITHOUT text plus a separate label - the checkbox is disabled while Animate is off, and Windows
-	;shows no tooltip for a disabled control; the label stays enabled (only gray, see _SetLabelActive), so its tooltip
-	;still explains the setting. A click on the label toggles the checkbox (like the text of a normal checkbox).
-	Local $id_Crossfade = GUICtrlCreateCheckbox("", _DPI(44), _DPI(244), _DPI(16), _DPI(20))
-	Local $id_CrossfadeLbl = GUICtrlCreateLabel(_Lng("crossfade"), _DPI(63), _DPI(246), _DPI($iW - 87), _DPI(18))
-	_SetTip($id_Crossfade, "tip_crossfade", "crossfade")
-	_SetTip($id_CrossfadeLbl, "tip_crossfade", "crossfade")
-	Local $id_SpeedInLbl = GUICtrlCreateLabel(_Lng("speedin"), _DPI(24), _DPI(272), _DPI($iW - 140), _DPI(18))
-	Local $id_SpeedInVal = GUICtrlCreateLabel("", _DPI($iW - 116), _DPI(272), _DPI(92), _DPI(18), $SS_RIGHT)
-	Local $id_SpeedInSlow = GUICtrlCreateLabel(_Lng("slow"), _DPI(24), _DPI(298), _DPI(76), _DPI(18), $SS_RIGHT)
-	Local $id_SpeedIn = GUICtrlCreateSlider(_DPI(104), _DPI(292), _DPI($iW - 208), _DPI(28))
-	GUICtrlSetLimit(-1, $aGlobalMax[$G_SPEEDIN], $aGlobalMin[$G_SPEEDIN])
-	Local $id_SpeedInFast = GUICtrlCreateLabel(_Lng("fast"), _DPI($iW - 100), _DPI(298), _DPI(76), _DPI(18))
-	_SetTip($id_SpeedInLbl, "tip_speedin", "speedin")
-	_SetTip($id_SpeedInVal, "tip_speedin", "speedin")
-	_SetTip($id_SpeedInSlow, "tip_speedin", "speedin")
-	_SetTip($id_SpeedIn, "tip_speedin", "speedin")
-	_SetTip($id_SpeedInFast, "tip_speedin", "speedin")
-	Local $id_SpeedOutLbl = GUICtrlCreateLabel(_Lng("speedout"), _DPI(24), _DPI(326), _DPI($iW - 140), _DPI(18))
-	Local $id_SpeedOutVal = GUICtrlCreateLabel("", _DPI($iW - 116), _DPI(326), _DPI(92), _DPI(18), $SS_RIGHT)
-	Local $id_SpeedOutSlow = GUICtrlCreateLabel(_Lng("slow"), _DPI(24), _DPI(352), _DPI(76), _DPI(18), $SS_RIGHT)
-	Local $id_SpeedOut = GUICtrlCreateSlider(_DPI(104), _DPI(346), _DPI($iW - 208), _DPI(28))
-	GUICtrlSetLimit(-1, $aGlobalMax[$G_SPEEDOUT], $aGlobalMin[$G_SPEEDOUT])
-	Local $id_SpeedOutFast = GUICtrlCreateLabel(_Lng("fast"), _DPI($iW - 100), _DPI(352), _DPI(76), _DPI(18))
-	_SetTip($id_SpeedOutLbl, "tip_speedout", "speedout")
-	_SetTip($id_SpeedOutVal, "tip_speedout", "speedout")
-	_SetTip($id_SpeedOutSlow, "tip_speedout", "speedout")
-	_SetTip($id_SpeedOut, "tip_speedout", "speedout")
-	_SetTip($id_SpeedOutFast, "tip_speedout", "speedout")
-	GUICtrlCreateGroup("", -99, -99, 1, 1)
-
-	;--- group "Displays": MultiMonitor (drop down list) and BorderColor (color field + button for the color picker)
-	GUICtrlCreateGroup(_Lng("grp_display"), _DPI(12), _DPI(392), _DPI($iW - 24), _DPI(160))
-	Local $id_MultiMonitorLbl = GUICtrlCreateLabel(_Lng("multimon"), _DPI(24), _DPI(414), _DPI($iW - 48), _DPI(18))
-	Local $id_MultiMonitor = GUICtrlCreateCombo("", _DPI(24), _DPI(434), _DPI($iW - 48), _DPI(24), BitOR($CBS_DROPDOWNLIST, $WS_VSCROLL))
-	;the entries of the list in the order of the values 0, 1, 2, 3, 4 - the selected text is converted back into the value
-	Local $aMultiMonitorText[5] = [_Lng("mm0"), _Lng("mm1"), _Lng("mm2"), _Lng("mm3"), _Lng("mm4")]
-	;the list itself is filled (and the entry selected) by _SettingsShowValues
-	_SetTip($id_MultiMonitorLbl, "tip_multimon", "multimon")
-	_SetTip($id_MultiMonitor, "tip_multimon", "multimon")
-	;Stretch: checkbox; the border color is only used without stretching, so it is disabled while Stretch is checked
-	Local $id_Stretch = GUICtrlCreateCheckbox(_Lng("stretch"), _DPI(24), _DPI(466), _DPI($iW - 48), _DPI(20))
-	_SetTip($id_Stretch, "tip_stretch", "stretch")
-	Local $id_BorderLbl = GUICtrlCreateLabel(_Lng("bordercolor"), _DPI(24), _DPI(496), _DPI($iW - 48), _DPI(18))
-	Local $id_BorderSwatch = GUICtrlCreateLabel("", _DPI(24), _DPI(516), _DPI(44), _DPI(24), -1, $WS_EX_STATICEDGE)
-	Local $id_BorderChoose = GUICtrlCreateButton(_Lng("choose"), _DPI(76), _DPI(515), _DPI(140), _DPI(26))
-	_SetTip($id_BorderLbl, "tip_bordercolor", "bordercolor")
-	_SetTip($id_BorderSwatch, "tip_bordercolor", "bordercolor")
-	_SetTip($id_BorderChoose, "tip_bordercolor", "bordercolor")
-	GUICtrlCreateGroup("", -99, -99, 1, 1)
-
-	;--- footer: copyright and project page on two lines (former "About" dialog) - a click opens the project page
-	Local $id_Copyright = GUICtrlCreateLabel("© 2021-2026 Markus Debus" & @CRLF & StringReplace($PROJECT_URL, "https://", ""), _DPI(16), _DPI(556), _DPI($iW - 32), _DPI(34))
-	GUICtrlSetColor(-1, $COLOR_ACCENT)
-	GUICtrlSetCursor(-1, 0) ;0 = hand cursor
-	_SetTip($id_Copyright, "tip_copyright")
-
-	;--- buttons: "Defaults" on the left, "OK" (default button, Enter) and "Cancel" on the right
-	Local $id_Defaults = GUICtrlCreateButton(_Lng("defaults"), _DPI(12), _DPI(602), _DPI(120), _DPI(30))
-	_SetTip($id_Defaults, "tip_defaults", "defaults")
-	Local $id_OK = GUICtrlCreateButton(_Lng("ok"), _DPI($iW - 220), _DPI(602), _DPI(100), _DPI(30), $BS_DEFPUSHBUTTON)
-	Local $id_Cancel = GUICtrlCreateButton(_Lng("cancel"), _DPI($iW - 112), _DPI(602), _DPI(100), _DPI(30))
-
+	;language chosen in the dialog ("" = automatic) - saved with OK
+	Local $sLangChoice = $g_sLangChoice
 	;control ids in the order of the $G_* indexes - used to show and read the values (BorderColor: the color field)
-	Local $aCtrl[$G_COUNT] = [$id_NextSpeed, $id_Animate, $id_SpeedIn, $id_SpeedOut, $id_Random, $id_Crossfade, $id_BorderSwatch, $id_MultiMonitor, $id_Stretch]
+	Local $aCtrl[$G_COUNT]
 	;current values = what the screensaver uses: settings.ini, overridden by the registry
 	Local $aValue[$G_COUNT] = [$i_NextSpeed, $b_animate, $speedin, $speedout, $randomslide, $b_crossfade, $i_BorderColor, $i_MultiMonitor, $b_stretch]
-	_SettingsShowValues($aCtrl, $aValue, $aMultiMonitorText)
-	GUISetState(@SW_SHOW, $h_GUI)
+	;the dialog is created in a loop: when the language is changed, the values entered so far are read, the dialog is closed
+	;and created again at the same position in the new language
+	Local $bRebuild, $aLangList, $sLangText, $a_GuiPos, $sNewChoice
+	Do
+		$bRebuild = False
+		;$h_ParentHwndParent = 0: no parent window
+		$h_GUI = GUICreate($s_DisplayName, $settingsguiwidth, $settingsguiheight, $middle_x, $middle_y, BitOR($WS_CAPTION, $WS_SYSMENU), _
+				BitOR($WS_EX_TOPMOST, $WS_EX_TOOLWINDOW), $h_ParentHwndParent)
+		GUISetFont(9, 400, 0, "Segoe UI", $h_GUI)
 
-	;the value labels (NextSpeed, SpeedIn, SpeedOut) and the enabled state are updated in the loop: sliders change their value while they are
-	;dragged (GUIGetMsg only reports the end of the move), the -1 start values force the first update
-	Local $iNow, $iLastNext = -1, $iLastIn = -1, $iLastOut = -1, $iLastAnimate = -1, $iLastStretch = -1, $iLastMove = -1, $iState, $vColor
-	While 1
-		$iNow = GUICtrlRead($id_NextSpeed)
-		If $iNow <> $iLastNext And $iLastMove <> 1 Then
-			GUICtrlSetData($id_NextSpeedVal, $iNow & " " & _Lng("sec"))
-			$iLastNext = $iNow
-		EndIf
-		;SpeedIn/SpeedOut: duration of the fade in seconds
-		$iNow = GUICtrlRead($id_SpeedIn)
-		If $iNow <> $iLastIn Then
-			GUICtrlSetData($id_SpeedInVal, _FadeSecText($iNow))
-			$iLastIn = $iNow
-		EndIf
-		$iNow = GUICtrlRead($id_SpeedOut)
-		If $iNow <> $iLastOut Then
-			GUICtrlSetData($id_SpeedOutVal, _FadeSecText($iNow))
-			$iLastOut = $iNow
-		EndIf
-		;Crossfade, SpeedIn and SpeedOut only have an effect with Animate=1 - disable them otherwise
-		$iNow = (GUICtrlRead($id_Animate) = $GUI_CHECKED) ? 1 : 0
-		If $iNow <> $iLastAnimate Then
-			;checkbox and sliders are disabled; the LABELS stay enabled and are only shown in gray (_SetLabelActive), because
-			;Windows shows no tooltip for a disabled control - so the explanation stays available on the labels
-			$iState = ($iNow = 1) ? $GUI_ENABLE : $GUI_DISABLE
-			GUICtrlSetState($id_Crossfade, $iState)
-			_SetLabelActive($id_CrossfadeLbl, $iNow = 1)
-			GUICtrlSetState($id_SpeedIn, $iState)
-			GUICtrlSetState($id_SpeedOut, $iState)
-			_SetLabelActive($id_SpeedInLbl, $iNow = 1)
-			_SetLabelActive($id_SpeedInVal, $iNow = 1)
-			_SetLabelActive($id_SpeedInSlow, $iNow = 1)
-			_SetLabelActive($id_SpeedInFast, $iNow = 1)
-			_SetLabelActive($id_SpeedOutLbl, $iNow = 1)
-			_SetLabelActive($id_SpeedOutVal, $iNow = 1)
-			_SetLabelActive($id_SpeedOutSlow, $iNow = 1)
-			_SetLabelActive($id_SpeedOutFast, $iNow = 1)
-			$iLastAnimate = $iNow
-		EndIf
-		;NextSpeed is not used with MultiMonitor=4 (moving slide, the slide changes at the turning points) - disable it
-		$iNow = (GUICtrlRead($id_MultiMonitor) == $aMultiMonitorText[4]) ? 1 : 0
-		If $iNow <> $iLastMove Then
-			;slider disabled, labels only gray (tooltip stays available, see above); the value shows a dash instead of a
-			;number that would not be used - $iLastNext = -1 shows the number again when the mode is changed back
-			GUICtrlSetState($id_NextSpeed, ($iNow = 1) ? $GUI_DISABLE : $GUI_ENABLE)
-			_SetLabelActive($id_NextSpeedLbl, $iNow = 0)
-			_SetLabelActive($id_NextSpeedVal, $iNow = 0)
-			If $iNow = 1 Then
-				GUICtrlSetData($id_NextSpeedVal, "-")
-			Else
-				$iLastNext = -1
+		;--- header: name and version on the accent color
+		;the background label is disabled, so it takes no clicks and no focus; the text labels have the same background color
+		GUICtrlCreateLabel("", 0, 0, $settingsguiwidth, _DPI(72))
+		GUICtrlSetBkColor(-1, $COLOR_ACCENT)
+		GUICtrlSetState(-1, $GUI_DISABLE)
+		;label height 36 for the 18 pt font (about 32 px incl. descenders at 96 DPI)
+		GUICtrlCreateLabel($s_DisplayName, _DPI(16), _DPI(10), _DPI($iW - 32), _DPI(36))
+		GUICtrlSetFont(-1, 18, 700, 0, "Segoe UI")
+		GUICtrlSetColor(-1, 0xFFFFFF)
+		GUICtrlSetBkColor(-1, $COLOR_ACCENT)
+		;always compiled here - the script exits at startup if it is not compiled
+		GUICtrlCreateLabel(_Lng("version") & " " & FileGetVersion(@ScriptFullPath), _DPI(16), _DPI(46), _DPI($iW - 32), _DPI(18))
+		GUICtrlSetColor(-1, 0xFFFFFF)
+		GUICtrlSetBkColor(-1, $COLOR_ACCENT)
+
+		;--- group "Slides": NextSpeed (slider + value) and Random
+		;all labels are placed ABOVE their control over the full width, so long translations fit
+		;every setting has a tooltip (label and control), title = name of the setting, see _SetTip()
+		GUICtrlCreateGroup(_Lng("grp_slides"), _DPI(12), _DPI(84), _DPI($iW - 24), _DPI(106))
+		Local $id_NextSpeedLbl = GUICtrlCreateLabel(_Lng("nextspeed"), _DPI(24), _DPI(106), _DPI($iW - 140), _DPI(18))
+		Local $id_NextSpeedVal = GUICtrlCreateLabel("", _DPI($iW - 116), _DPI(106), _DPI(92), _DPI(18), $SS_RIGHT)
+		Local $id_NextSpeed = GUICtrlCreateSlider(_DPI(18), _DPI(126), _DPI($iW - 36), _DPI(28))
+		GUICtrlSetLimit(-1, $aGlobalMax[$G_NEXTSPEED], $aGlobalMin[$G_NEXTSPEED])
+		_SetTip($id_NextSpeedLbl, "tip_nextspeed", "nextspeed")
+		_SetTip($id_NextSpeedVal, "tip_nextspeed", "nextspeed")
+		_SetTip($id_NextSpeed, "tip_nextspeed", "nextspeed")
+		Local $id_Random = GUICtrlCreateCheckbox(_Lng("random"), _DPI(24), _DPI(160), _DPI($iW - 48), _DPI(20))
+		_SetTip($id_Random, "tip_random", "random")
+		GUICtrlCreateGroup("", -99, -99, 1, 1) ;end of the group
+
+		;--- group "Transition": Animate, Crossfade (indented, depends on Animate), SpeedIn and SpeedOut
+		;SpeedIn/SpeedOut: slider from "slow" (left, value 5) to "fast" (right, value 30); the value label on the right of
+		;the title shows the resulting duration of the fade in seconds (2.00 ... 0.50 s, see _FadeSecText)
+		GUICtrlCreateGroup(_Lng("grp_transition"), _DPI(12), _DPI(198), _DPI($iW - 24), _DPI(186))
+		Local $id_Animate = GUICtrlCreateCheckbox(_Lng("animate"), _DPI(24), _DPI(220), _DPI($iW - 48), _DPI(20))
+		_SetTip($id_Animate, "tip_animate", "animate")
+		;Crossfade: checkbox WITHOUT text plus a separate label - the checkbox is disabled while Animate is off, and Windows
+		;shows no tooltip for a disabled control; the label stays enabled (only gray, see _SetLabelActive), so its tooltip
+		;still explains the setting. A click on the label toggles the checkbox (like the text of a normal checkbox).
+		Local $id_Crossfade = GUICtrlCreateCheckbox("", _DPI(44), _DPI(244), _DPI(16), _DPI(20))
+		Local $id_CrossfadeLbl = GUICtrlCreateLabel(_Lng("crossfade"), _DPI(63), _DPI(246), _DPI($iW - 87), _DPI(18))
+		_SetTip($id_Crossfade, "tip_crossfade", "crossfade")
+		_SetTip($id_CrossfadeLbl, "tip_crossfade", "crossfade")
+		Local $id_SpeedInLbl = GUICtrlCreateLabel(_Lng("speedin"), _DPI(24), _DPI(272), _DPI($iW - 140), _DPI(18))
+		Local $id_SpeedInVal = GUICtrlCreateLabel("", _DPI($iW - 116), _DPI(272), _DPI(92), _DPI(18), $SS_RIGHT)
+		Local $id_SpeedInSlow = GUICtrlCreateLabel(_Lng("slow"), _DPI(24), _DPI(298), _DPI(76), _DPI(18), $SS_RIGHT)
+		Local $id_SpeedIn = GUICtrlCreateSlider(_DPI(104), _DPI(292), _DPI($iW - 208), _DPI(28))
+		GUICtrlSetLimit(-1, $aGlobalMax[$G_SPEEDIN], $aGlobalMin[$G_SPEEDIN])
+		Local $id_SpeedInFast = GUICtrlCreateLabel(_Lng("fast"), _DPI($iW - 100), _DPI(298), _DPI(76), _DPI(18))
+		_SetTip($id_SpeedInLbl, "tip_speedin", "speedin")
+		_SetTip($id_SpeedInVal, "tip_speedin", "speedin")
+		_SetTip($id_SpeedInSlow, "tip_speedin", "speedin")
+		_SetTip($id_SpeedIn, "tip_speedin", "speedin")
+		_SetTip($id_SpeedInFast, "tip_speedin", "speedin")
+		Local $id_SpeedOutLbl = GUICtrlCreateLabel(_Lng("speedout"), _DPI(24), _DPI(326), _DPI($iW - 140), _DPI(18))
+		Local $id_SpeedOutVal = GUICtrlCreateLabel("", _DPI($iW - 116), _DPI(326), _DPI(92), _DPI(18), $SS_RIGHT)
+		Local $id_SpeedOutSlow = GUICtrlCreateLabel(_Lng("slow"), _DPI(24), _DPI(352), _DPI(76), _DPI(18), $SS_RIGHT)
+		Local $id_SpeedOut = GUICtrlCreateSlider(_DPI(104), _DPI(346), _DPI($iW - 208), _DPI(28))
+		GUICtrlSetLimit(-1, $aGlobalMax[$G_SPEEDOUT], $aGlobalMin[$G_SPEEDOUT])
+		Local $id_SpeedOutFast = GUICtrlCreateLabel(_Lng("fast"), _DPI($iW - 100), _DPI(352), _DPI(76), _DPI(18))
+		_SetTip($id_SpeedOutLbl, "tip_speedout", "speedout")
+		_SetTip($id_SpeedOutVal, "tip_speedout", "speedout")
+		_SetTip($id_SpeedOutSlow, "tip_speedout", "speedout")
+		_SetTip($id_SpeedOut, "tip_speedout", "speedout")
+		_SetTip($id_SpeedOutFast, "tip_speedout", "speedout")
+		GUICtrlCreateGroup("", -99, -99, 1, 1)
+
+		;--- group "Displays": MultiMonitor (drop down list) and BorderColor (color field + button for the color picker)
+		GUICtrlCreateGroup(_Lng("grp_display"), _DPI(12), _DPI(392), _DPI($iW - 24), _DPI(160))
+		Local $id_MultiMonitorLbl = GUICtrlCreateLabel(_Lng("multimon"), _DPI(24), _DPI(414), _DPI($iW - 48), _DPI(18))
+		Local $id_MultiMonitor = GUICtrlCreateCombo("", _DPI(24), _DPI(434), _DPI($iW - 48), _DPI(24), BitOR($CBS_DROPDOWNLIST, $WS_VSCROLL))
+		;the entries of the list in the order of the values 0, 1, 2, 3, 4 - the selected text is converted back into the value
+		Local $aMultiMonitorText[5] = [_Lng("mm0"), _Lng("mm1"), _Lng("mm2"), _Lng("mm3"), _Lng("mm4")]
+		;the list itself is filled (and the entry selected) by _SettingsShowValues
+		_SetTip($id_MultiMonitorLbl, "tip_multimon", "multimon")
+		_SetTip($id_MultiMonitor, "tip_multimon", "multimon")
+		;Stretch: checkbox; the border color is only used without stretching, so it is disabled while Stretch is checked
+		Local $id_Stretch = GUICtrlCreateCheckbox(_Lng("stretch"), _DPI(24), _DPI(466), _DPI($iW - 48), _DPI(20))
+		_SetTip($id_Stretch, "tip_stretch", "stretch")
+		Local $id_BorderLbl = GUICtrlCreateLabel(_Lng("bordercolor"), _DPI(24), _DPI(496), _DPI($iW - 48), _DPI(18))
+		Local $id_BorderSwatch = GUICtrlCreateLabel("", _DPI(24), _DPI(516), _DPI(44), _DPI(24), -1, $WS_EX_STATICEDGE)
+		Local $id_BorderChoose = GUICtrlCreateButton(_Lng("choose"), _DPI(76), _DPI(515), _DPI(140), _DPI(26))
+		_SetTip($id_BorderLbl, "tip_bordercolor", "bordercolor")
+		_SetTip($id_BorderSwatch, "tip_bordercolor", "bordercolor")
+		_SetTip($id_BorderChoose, "tip_bordercolor", "bordercolor")
+		GUICtrlCreateGroup("", -99, -99, 1, 1)
+
+		;--- group "Language": "Automatic" (Windows display language) and the languages in their own names
+		GUICtrlCreateGroup(_Lng("grp_language"), _DPI(12), _DPI(560), _DPI($iW - 24), _DPI(58))
+		Local $id_Language = GUICtrlCreateCombo("", _DPI(24), _DPI(582), _DPI($iW - 48), _DPI(24), BitOR($CBS_DROPDOWNLIST, $WS_VSCROLL))
+		;entry 0 = automatic, entries 1..16 = $LANG_CODES - a language is only selected if it was chosen manually
+		$aLangList = _LangNames()
+		$sLangText = ""
+		For $i = 0 To UBound($aLangList) - 1
+			$sLangText &= "|" & $aLangList[$i]
+		Next
+		GUICtrlSetData($id_Language, $sLangText, $aLangList[_LangChoiceIndex($sLangChoice)])
+		_SetTip($id_Language, "tip_language", "grp_language")
+		GUICtrlCreateGroup("", -99, -99, 1, 1)
+
+		;--- footer: copyright and project page on two lines (former "About" dialog) - a click opens the project page
+		Local $id_Copyright = GUICtrlCreateLabel("© 2021-2026 Markus Debus" & @CRLF & StringReplace($PROJECT_URL, "https://", ""), _DPI(16), _DPI(624), _DPI($iW - 32), _DPI(34))
+		GUICtrlSetColor(-1, $COLOR_ACCENT)
+		GUICtrlSetCursor(-1, 0) ;0 = hand cursor
+		_SetTip($id_Copyright, "tip_copyright")
+
+		;--- buttons: "Defaults" on the left, "OK" (default button, Enter) and "Cancel" on the right
+		Local $id_Defaults = GUICtrlCreateButton(_Lng("defaults"), _DPI(12), _DPI(666), _DPI(120), _DPI(30))
+		_SetTip($id_Defaults, "tip_defaults", "defaults")
+		Local $id_OK = GUICtrlCreateButton(_Lng("ok"), _DPI($iW - 220), _DPI(666), _DPI(100), _DPI(30), $BS_DEFPUSHBUTTON)
+		Local $id_Cancel = GUICtrlCreateButton(_Lng("cancel"), _DPI($iW - 112), _DPI(666), _DPI(100), _DPI(30))
+
+		$aCtrl[$G_NEXTSPEED] = $id_NextSpeed
+		$aCtrl[$G_ANIMATE] = $id_Animate
+		$aCtrl[$G_SPEEDIN] = $id_SpeedIn
+		$aCtrl[$G_SPEEDOUT] = $id_SpeedOut
+		$aCtrl[$G_RANDOM] = $id_Random
+		$aCtrl[$G_CROSSFADE] = $id_Crossfade
+		$aCtrl[$G_BORDERCOLOR] = $id_BorderSwatch
+		$aCtrl[$G_MULTIMONITOR] = $id_MultiMonitor
+		$aCtrl[$G_STRETCH] = $id_Stretch
+		_SettingsShowValues($aCtrl, $aValue, $aMultiMonitorText)
+		GUISetState(@SW_SHOW, $h_GUI)
+
+		;the value labels (NextSpeed, SpeedIn, SpeedOut) and the enabled state are updated in the loop: sliders change their value while they are
+		;dragged (GUIGetMsg only reports the end of the move), the -1 start values force the first update
+		Local $iNow, $iLastNext = -1, $iLastIn = -1, $iLastOut = -1, $iLastAnimate = -1, $iLastStretch = -1, $iLastMove = -1, $iState, $vColor
+		While 1
+			$iNow = GUICtrlRead($id_NextSpeed)
+			If $iNow <> $iLastNext And $iLastMove <> 1 Then
+				GUICtrlSetData($id_NextSpeedVal, $iNow & " " & _Lng("sec"))
+				$iLastNext = $iNow
 			EndIf
-			$iLastMove = $iNow
-		EndIf
-		;the border color is only used without stretching - disable it while Stretch is checked
-		$iNow = (GUICtrlRead($id_Stretch) = $GUI_CHECKED) ? 1 : 0
-		If $iNow <> $iLastStretch Then
-			$iState = ($iNow = 1) ? $GUI_DISABLE : $GUI_ENABLE
-			_SetLabelActive($id_BorderLbl, $iNow = 0) ;label only gray - tooltip stays available
-			GUICtrlSetState($id_BorderSwatch, $iState)
-			GUICtrlSetState($id_BorderChoose, $iState)
-			$iLastStretch = $iNow
-		EndIf
+			;SpeedIn/SpeedOut: duration of the fade in seconds
+			$iNow = GUICtrlRead($id_SpeedIn)
+			If $iNow <> $iLastIn Then
+				GUICtrlSetData($id_SpeedInVal, _FadeSecText($iNow))
+				$iLastIn = $iNow
+			EndIf
+			$iNow = GUICtrlRead($id_SpeedOut)
+			If $iNow <> $iLastOut Then
+				GUICtrlSetData($id_SpeedOutVal, _FadeSecText($iNow))
+				$iLastOut = $iNow
+			EndIf
+			;Crossfade, SpeedIn and SpeedOut only have an effect with Animate=1 - disable them otherwise
+			$iNow = (GUICtrlRead($id_Animate) = $GUI_CHECKED) ? 1 : 0
+			If $iNow <> $iLastAnimate Then
+				;checkbox and sliders are disabled; the LABELS stay enabled and are only shown in gray (_SetLabelActive), because
+				;Windows shows no tooltip for a disabled control - so the explanation stays available on the labels
+				$iState = ($iNow = 1) ? $GUI_ENABLE : $GUI_DISABLE
+				GUICtrlSetState($id_Crossfade, $iState)
+				_SetLabelActive($id_CrossfadeLbl, $iNow = 1)
+				GUICtrlSetState($id_SpeedIn, $iState)
+				GUICtrlSetState($id_SpeedOut, $iState)
+				_SetLabelActive($id_SpeedInLbl, $iNow = 1)
+				_SetLabelActive($id_SpeedInVal, $iNow = 1)
+				_SetLabelActive($id_SpeedInSlow, $iNow = 1)
+				_SetLabelActive($id_SpeedInFast, $iNow = 1)
+				_SetLabelActive($id_SpeedOutLbl, $iNow = 1)
+				_SetLabelActive($id_SpeedOutVal, $iNow = 1)
+				_SetLabelActive($id_SpeedOutSlow, $iNow = 1)
+				_SetLabelActive($id_SpeedOutFast, $iNow = 1)
+				$iLastAnimate = $iNow
+			EndIf
+			;NextSpeed is not used with MultiMonitor=4 (moving slide, the slide changes at the turning points) - disable it
+			$iNow = (GUICtrlRead($id_MultiMonitor) == $aMultiMonitorText[4]) ? 1 : 0
+			If $iNow <> $iLastMove Then
+				;slider disabled, labels only gray (tooltip stays available, see above); the value shows a dash instead of a
+				;number that would not be used - $iLastNext = -1 shows the number again when the mode is changed back
+				GUICtrlSetState($id_NextSpeed, ($iNow = 1) ? $GUI_DISABLE : $GUI_ENABLE)
+				_SetLabelActive($id_NextSpeedLbl, $iNow = 0)
+				_SetLabelActive($id_NextSpeedVal, $iNow = 0)
+				If $iNow = 1 Then
+					GUICtrlSetData($id_NextSpeedVal, "-")
+				Else
+					$iLastNext = -1
+				EndIf
+				$iLastMove = $iNow
+			EndIf
+			;the border color is only used without stretching - disable it while Stretch is checked
+			$iNow = (GUICtrlRead($id_Stretch) = $GUI_CHECKED) ? 1 : 0
+			If $iNow <> $iLastStretch Then
+				$iState = ($iNow = 1) ? $GUI_DISABLE : $GUI_ENABLE
+				_SetLabelActive($id_BorderLbl, $iNow = 0) ;label only gray - tooltip stays available
+				GUICtrlSetState($id_BorderSwatch, $iState)
+				GUICtrlSetState($id_BorderChoose, $iState)
+				$iLastStretch = $iNow
+			EndIf
 
-		Switch GUIGetMsg()
-			Case $GUI_EVENT_CLOSE, $id_Cancel
-				;close button, Esc or "Cancel" - discard the changes
-				Logfile("Settings dialog closed without saving")
-				ExitLoop
-			Case $id_OK
-				_SettingsReadValues($aCtrl, $aValue, $aMultiMonitorText)
-				_SaveUserSettings($aValue)
-				ExitLoop
-			Case $id_Defaults
-				;show the values of settings.ini again - saved (= user settings deleted) only with "OK"
-				Logfile("Defaults button: showing the values of settings.ini")
-				$aValue = $g_aIniGlobal
-				_SettingsShowValues($aCtrl, $aValue, $aMultiMonitorText)
-			Case $id_BorderChoose
-				;Windows color picker: start color and result as RGB (return type 2 = "0xRRGGBB"), @error = cancelled
-				$vColor = _ChooseColor(2, BitAND($aValue[$G_BORDERCOLOR], 0xFFFFFF), 2, $h_GUI)
-				If Not @error Then
-					;alpha is always opaque (0xFF), see BorderColor
-					$aValue[$G_BORDERCOLOR] = BitOR(Dec(StringTrimLeft($vColor, 2)), 0xFF000000)
-					GUICtrlSetBkColor($id_BorderSwatch, BitAND($aValue[$G_BORDERCOLOR], 0xFFFFFF))
-					Logfile("Border color chosen: 0x" & Hex($aValue[$G_BORDERCOLOR], 8))
-				EndIf
-			Case $id_CrossfadeLbl
-				;click on the text of the crossfade checkbox: toggle it - only while the checkbox is enabled (Animate on)
-				If BitAND(GUICtrlGetState($id_Crossfade), $GUI_ENABLE) Then
-					GUICtrlSetState($id_Crossfade, (GUICtrlRead($id_Crossfade) = $GUI_CHECKED) ? $GUI_UNCHECKED : $GUI_CHECKED)
-				EndIf
-			Case $id_Copyright
-				ShellExecute($PROJECT_URL)
-		EndSwitch
-	WEnd
+			Switch GUIGetMsg()
+				Case $GUI_EVENT_CLOSE, $id_Cancel
+					;close button, Esc or "Cancel" - discard the changes
+					Logfile("Settings dialog closed without saving")
+					ExitLoop
+				Case $id_OK
+					_SettingsReadValues($aCtrl, $aValue, $aMultiMonitorText)
+					_SaveUserSettings($aValue, $sLangChoice)
+					ExitLoop
+				Case $id_Language
+					;another language: keep the values entered so far and create the dialog again in the new language
+					$sNewChoice = _LangChoiceFromIndex(_ArrayIndexOf($aLangList, GUICtrlRead($id_Language)))
+					If $sNewChoice <> $sLangChoice Then
+						_SettingsReadValues($aCtrl, $aValue, $aMultiMonitorText)
+						$sLangChoice = $sNewChoice
+						_LangSet($sLangChoice)
+						$a_GuiPos = WinGetPos($h_GUI)
+						If IsArray($a_GuiPos) Then
+							$middle_x = $a_GuiPos[0]
+							$middle_y = $a_GuiPos[1]
+						EndIf
+						$bRebuild = True
+						ExitLoop
+					EndIf
+				Case $id_Defaults
+					;show the values of settings.ini again - saved (= user settings deleted) only with "OK"
+					Logfile("Defaults button: showing the values of settings.ini")
+					$aValue = $g_aIniGlobal
+					_SettingsShowValues($aCtrl, $aValue, $aMultiMonitorText)
+				Case $id_BorderChoose
+					;Windows color picker: start color and result as RGB (return type 2 = "0xRRGGBB"), @error = cancelled
+					$vColor = _ChooseColor(2, BitAND($aValue[$G_BORDERCOLOR], 0xFFFFFF), 2, $h_GUI)
+					If Not @error Then
+						;alpha is always opaque (0xFF), see BorderColor
+						$aValue[$G_BORDERCOLOR] = BitOR(Dec(StringTrimLeft($vColor, 2)), 0xFF000000)
+						GUICtrlSetBkColor($id_BorderSwatch, BitAND($aValue[$G_BORDERCOLOR], 0xFFFFFF))
+						Logfile("Border color chosen: 0x" & Hex($aValue[$G_BORDERCOLOR], 8))
+					EndIf
+				Case $id_CrossfadeLbl
+					;click on the text of the crossfade checkbox: toggle it - only while the checkbox is enabled (Animate on)
+					If BitAND(GUICtrlGetState($id_Crossfade), $GUI_ENABLE) Then
+						GUICtrlSetState($id_Crossfade, (GUICtrlRead($id_Crossfade) = $GUI_CHECKED) ? $GUI_UNCHECKED : $GUI_CHECKED)
+					EndIf
+				Case $id_Copyright
+					ShellExecute($PROJECT_URL)
+			EndSwitch
+		WEnd
+		GUIDelete($h_GUI)
+	Until Not $bRebuild
 
 	;only re-enable the parent if it was really disabled above - WinSetState("", ...) would affect the active window
 	If $bParentDisabled Then WinSetState($h_ParentHwndParent, "", @SW_ENABLE)
-	GUIDelete($h_GUI)
 	Exit
 EndFunc   ;==>Settings
 
@@ -887,7 +844,7 @@ EndFunc   ;==>Settings
 ; Name...........: _FadeSecText
 ; Description ...: Text for the value label of the SpeedIn/SpeedOut sliders: duration of the fade in seconds with two decimals
 ;                  (the steps are 60 ms, with one decimal neighbouring positions would show the same value) and the decimal
-;                  separator of the dialog language ("decsep" in $aLangText), e.g. "1,70 s" / "1.70 s"
+;                  separator of the dialog language ("decsep" in the language file), e.g. "1,70 s" / "1.70 s"
 ; ===============================================================================================================================
 Func _FadeSecText($iSpeed)
 	Return StringReplace(StringFormat("%.2f", _FadeMs($iSpeed) / 1000), ".", _Lng("decsep")) & " " & _Lng("sec")
@@ -905,7 +862,7 @@ EndFunc   ;==>_SetLabelActive
 
 ; #FUNCTION# ====================================================================================================================
 ; Name...........: _SetTip
-; Description ...: Sets the tooltip $sTipKey (text in $aLangText, "\n" = line break) for the control $id of the settings dialog;
+; Description ...: Sets the tooltip $sTipKey (text in the language file, "\n" = line break) for the control $id of the settings dialog;
 ;                  $sTitleKey: optional title of the tooltip (normally the name of the setting)
 ;                  Note: Windows shows no tooltips for disabled controls - so the labels of unavailable settings are not
 ;                  disabled but only shown in gray (_SetLabelActive), their tooltips stay available
@@ -968,8 +925,9 @@ EndFunc   ;==>_SettingsReadValues
 ;                  are stored; a value equal to settings.ini is deleted from the registry, so a later change of settings.ini
 ;                  (new build) takes effect again for it. If no value is left, the key (and the empty company key) is deleted.
 ;                  Numbers are stored as REG_DWORD, BorderColor as REG_SZ "0xAARRGGBB" (same format as in settings.ini).
+;                  $sLang: language of the settings dialog ("" = automatic, the value "Language" is then removed)
 ; ===============================================================================================================================
-Func _SaveUserSettings(ByRef $aValue)
+Func _SaveUserSettings(ByRef $aValue, $sLang)
 	For $i = 0 To $G_COUNT - 1
 		If $aValue[$i] = $g_aIniGlobal[$i] Then
 			RegDelete($REG_KEY, $aGlobalKey[$i]) ;returns 0 if the value does not exist - nothing to do then
@@ -984,6 +942,14 @@ Func _SaveUserSettings(ByRef $aValue)
 			Logfile("User setting " & $aGlobalKey[$i] & "=" & $aValue[$i])
 		EndIf
 	Next
+
+	If $sLang = "" Then
+		RegDelete($REG_KEY, "Language")
+		Logfile("Language: automatic")
+	Else
+		If Not RegWrite($REG_KEY, "Language", "REG_SZ", $sLang) Then Logfile("Error: language could not be written to " & $REG_KEY)
+		Logfile("Language: " & $sLang)
+	EndIf
 
 	;no user setting left: remove the key, and the company key if it is empty now (no values, no other sub keys)
 	RegEnumVal($REG_KEY, 1)
@@ -2022,7 +1988,7 @@ EndFunc   ;==>OnAutoItExit
 ;                  Currently not used (the "About" message box was integrated into the settings dialog) - kept for later use
 ; ===============================================================================================================================
 Func _MsgBox($MsgBoxType, $MsgBoxTitle, $MsgBoxText, $mainGUI = 0)
-	;MessageBoxW + wstr (Unicode) - the ANSI version MessageBox/str cannot display e.g. Chinese or Russian texts
+	;MessageBoxW + wstr (Unicode) - the ANSI version MessageBox/str cannot display e.g. Russian or Ukrainian texts
 	Local $ret = DllCall("user32.dll", "int", "MessageBoxW", _
 			"hwnd", $mainGUI, _
 			"wstr", $MsgBoxText, _
@@ -2042,12 +2008,59 @@ EndFunc   ;==>_MsgBox
 ; LANGUAGE AND DPI
 ;===============================================================================================================================
 ; #FUNCTION# ====================================================================================================================
-; Name...........: _GetLanguageIndex
-; Description ...: Determines the language of the Windows user interface and returns the matching column in $aLangText.
-;                  Uses the display language of the current user (GetUserDefaultUILanguage), falls back to @OSLang.
-;                  Unsupported languages result in English (column 1).
+; Name...........: _LangLoad
+; Description ...: Reads the language file of $sCode: the embedded resource LANG_<CODE> (lang\<code>.txt, see the Res_File_Add
+;                  lines at the top) or, if it is not embedded (e.g. compiled without AutoIt3Wrapper), the file lang\<code>.txt
+;                  next to the program. Format: one key=value per line, UTF-8; empty lines and lines starting with # or ; are
+;                  ignored. Spaces around the key are removed, the text is used as it is ("\n" = line break, %s = name).
+; Return values .: array [n][2] with key and text (n = 0 if the file does not exist)
 ; ===============================================================================================================================
-Func _GetLanguageIndex()
+Func _LangLoad($sCode)
+	Local $sText = _GetResourceText("LANG_" & StringUpper($sCode))
+	If @error Then
+		Local $sFile = @ScriptDir & "\lang\" & $sCode & ".txt"
+		Local $hFile = FileOpen($sFile, 256) ;256 = read as UTF-8 (with or without BOM)
+		If $hFile = -1 Then
+			Logfile("Language file not found: LANG_" & StringUpper($sCode) & " / " & $sFile)
+			Local $aEmpty[0][2]
+			Return $aEmpty
+		EndIf
+		$sText = FileRead($hFile)
+		FileClose($hFile)
+	EndIf
+	Local $aLines = StringSplit(StringStripCR($sText), @LF)
+	Local $aLang[$aLines[0]][2], $n = 0, $iPos, $sLine
+	For $i = 1 To $aLines[0]
+		$sLine = $aLines[$i]
+		If StringLeft($sLine, 1) = ChrW(0xFEFF) Then $sLine = StringTrimLeft($sLine, 1) ;BOM of the first line
+		If StringStripWS($sLine, 3) = "" Or StringLeft($sLine, 1) = "#" Or StringLeft($sLine, 1) = ";" Then ContinueLoop
+		$iPos = StringInStr($sLine, "=")
+		If $iPos < 2 Then ContinueLoop
+		$aLang[$n][0] = StringStripWS(StringLeft($sLine, $iPos - 1), 3)
+		$aLang[$n][1] = StringMid($sLine, $iPos + 1)
+		$n += 1
+	Next
+	ReDim $aLang[$n][2]
+	Return $aLang
+EndFunc   ;==>_LangLoad
+
+; #FUNCTION# ====================================================================================================================
+; Name...........: _LangFind
+; Description ...: Returns the text of $sKey in the language array $aLang ([n][2], see _LangLoad), @error = 1 if it is missing
+; ===============================================================================================================================
+Func _LangFind(Const ByRef $aLang, $sKey)
+	For $i = 0 To UBound($aLang) - 1
+		If $aLang[$i][0] = $sKey Then Return $aLang[$i][1]
+	Next
+	Return SetError(1, 0, "")
+EndFunc   ;==>_LangFind
+
+; #FUNCTION# ====================================================================================================================
+; Name...........: _LangDetect
+; Description ...: Returns the code of the Windows display language of the current user (GetUserDefaultUILanguage, falls back
+;                  to @OSLang) if it is one of $LANG_CODES, otherwise "en"
+; ===============================================================================================================================
+Func _LangDetect()
 	Local $iLangID
 	Local $aRet = DllCall("kernel32.dll", "ushort", "GetUserDefaultUILanguage")
 	If @error Or Not IsArray($aRet) Or $aRet[0] = 0 Then
@@ -2056,41 +2069,116 @@ Func _GetLanguageIndex()
 		$iLangID = $aRet[0]
 	EndIf
 
-	Local $iIndex
+	Local $sCode
 	Switch BitAND($iLangID, 0x3FF) ;primary language id (lower 10 bits of the LANGID)
-		Case 0x07 ;German
-			$iIndex = 2
-		Case 0x0A ;Spanish
-			$iIndex = 3
-		Case 0x0C ;French
-			$iIndex = 4
-		Case 0x16 ;Portuguese
-			$iIndex = 5
-		Case 0x04 ;Chinese (all variants, texts are in Simplified Chinese)
-			$iIndex = 6
-		Case 0x19 ;Russian
-			$iIndex = 7
-		Case Else ;English and all unsupported languages
-			$iIndex = 1
+		Case 0x05
+			$sCode = "cs"
+		Case 0x06
+			$sCode = "da"
+		Case 0x07
+			$sCode = "de"
+		Case 0x0A
+			$sCode = "es"
+		Case 0x0B
+			$sCode = "fi"
+		Case 0x0C
+			$sCode = "fr"
+		Case 0x10
+			$sCode = "it"
+		Case 0x13
+			$sCode = "nl"
+		Case 0x14 ;Norwegian (Bokmål and Nynorsk)
+			$sCode = "nb"
+		Case 0x15
+			$sCode = "pl"
+		Case 0x16
+			$sCode = "pt"
+		Case 0x18
+			$sCode = "ro"
+		Case 0x19
+			$sCode = "ru"
+		Case 0x1D
+			$sCode = "sv"
+		Case 0x22
+			$sCode = "uk"
+		Case Else ;English and all other languages
+			$sCode = "en"
 	EndSwitch
-	Logfile("UI language id: 0x" & Hex($iLangID, 4) & ", using language column " & $iIndex)
-	Return $iIndex
-EndFunc   ;==>_GetLanguageIndex
+	Logfile("UI language id: 0x" & Hex($iLangID, 4) & " -> " & $sCode)
+	Return $sCode
+EndFunc   ;==>_LangDetect
+
+; #FUNCTION# ====================================================================================================================
+; Name...........: _LangSet
+; Description ...: Sets the language of the settings dialog: $sChoice = "" (automatic: Windows display language) or a code of
+;                  $LANG_CODES (an unknown code is treated as automatic)
+; ===============================================================================================================================
+Func _LangSet($sChoice)
+	Local $sCode = $sChoice
+	If _ArrayIndexOf($LANG_CODES, $sCode) < 0 Then $sCode = _LangDetect()
+	If $sCode = "en" Then
+		$g_aLangCur = $g_aLangEN
+	Else
+		$g_aLangCur = _LangLoad($sCode)
+	EndIf
+	$g_sLangCode = $sCode
+	Logfile("Language of the settings dialog: " & $sCode & (($sChoice = "") ? " (automatic)" : " (chosen)"))
+EndFunc   ;==>_LangSet
+
+; #FUNCTION# ====================================================================================================================
+; Name...........: _LangNames
+; Description ...: Entries of the language list in the settings dialog: index 0 = "Automatic (Windows language)" in the current
+;                  language, index 1..n = the languages of $LANG_CODES in their own names (LANGUAGE_NAME of their file)
+; ===============================================================================================================================
+Func _LangNames()
+	Local $aNames[UBound($LANG_CODES) + 1], $aLang, $sName
+	$aNames[0] = _Lng("lang_auto")
+	For $i = 0 To UBound($LANG_CODES) - 1
+		If $LANG_CODES[$i] = "en" Then
+			$sName = _LangFind($g_aLangEN, "LANGUAGE_NAME")
+		Else
+			$aLang = _LangLoad($LANG_CODES[$i])
+			$sName = _LangFind($aLang, "LANGUAGE_NAME")
+		EndIf
+		If $sName = "" Then $sName = $LANG_CODES[$i]
+		$aNames[$i + 1] = $sName
+	Next
+	Return $aNames
+EndFunc   ;==>_LangNames
+
+; #FUNCTION# ====================================================================================================================
+; Name...........: _LangChoiceIndex / _LangChoiceFromIndex
+; Description ...: Converts the language choice ("" = automatic, or a code) into the index of the language list (_LangNames)
+;                  and back
+; ===============================================================================================================================
+Func _LangChoiceIndex($sChoice)
+	Return _ArrayIndexOf($LANG_CODES, $sChoice) + 1 ;not found (-1) = 0 = automatic
+EndFunc   ;==>_LangChoiceIndex
+
+Func _LangChoiceFromIndex($iIndex)
+	If $iIndex < 1 Or $iIndex > UBound($LANG_CODES) Then Return ""
+	Return $LANG_CODES[$iIndex - 1]
+EndFunc   ;==>_LangChoiceFromIndex
+
+; #FUNCTION# ====================================================================================================================
+; Name...........: _ArrayIndexOf
+; Description ...: Returns the index of $vValue in the 1D array $aArray (case sensitive for strings), -1 if it is not found
+; ===============================================================================================================================
+Func _ArrayIndexOf(Const ByRef $aArray, $vValue)
+	For $i = 0 To UBound($aArray) - 1
+		If $aArray[$i] == $vValue Then Return $i
+	Next
+	Return -1
+EndFunc   ;==>_ArrayIndexOf
 
 ; #FUNCTION# ====================================================================================================================
 ; Name...........: _Lng
-; Description ...: Returns the text for $sKey in the current user interface language (falls back to English),
-;                  %s is replaced by the name of the screensaver
+; Description ...: Returns the text for $sKey in the current language of the settings dialog (falls back to English, then to
+;                  the key itself); "\n" is replaced by a line break and %s by the name of the screensaver
 ; ===============================================================================================================================
 Func _Lng($sKey)
-	Local $sText = ""
-	For $i = 0 To UBound($aLangText) - 1
-		If $aLangText[$i][0] = $sKey Then
-			$sText = $aLangText[$i][$g_iLang]
-			If $sText = "" Then $sText = $aLangText[$i][1]
-			ExitLoop
-		EndIf
-	Next
+	Local $sText = _LangFind($g_aLangCur, $sKey)
+	If $sText = "" Then $sText = _LangFind($g_aLangEN, $sKey)
 	If $sText = "" Then $sText = $sKey ;unknown key - show the key itself instead of nothing
 	$sText = StringReplace($sText, "\n", @CRLF) ;line breaks in tooltips
 	Return StringReplace($sText, "%s", $s_DisplayName)

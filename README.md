@@ -3,13 +3,17 @@
 A slideshow screensaver for Windows, written in [AutoIt](https://www.autoitscript.com/).
 It shows up to 20 slides, each with a background image, a picture, a two-line headline and a text.
 Everything is embedded into a single `.scr` file. The slides are kept in exchangeable slide sets
-(folders `data_<name>`, see [docs/VARIANTS.md](docs/VARIANTS.md)).
+(folders `data_<name>`, see [docs/VARIANTS.md](docs/VARIANTS.md)). The repository contains the slide set
+**The Solar System**: the Sun, the eight planets, the Moon and Pluto, with short facts in English.
+
+![Slide "Earth" of the slide set The Solar System](docs/screenshots/slide_earth.jpg)
 
 - Soft fades or a crossfade between the slides. The fades are time based and take the same time on every computer.
 - Sharp text and pictures at every resolution (Full HD, 4K, ...).
 - Screens that are not 16:9 (16:10, 4:3, 21:9) get borders in a selectable color, or the slide is stretched.
 - Five modes for several monitors, including a slide that moves slowly across all monitors.
-- A settings dialog in 7 languages, with tooltips. User settings are saved per Windows user.
+- A settings dialog in 16 languages, with tooltips. It follows the Windows display language, or you choose the
+  language yourself. User settings are saved per Windows user.
 - Slides are found automatically. To add a slide, create a folder and compile. The code stays unchanged.
 
 SlideShowScreenSaver is part of the [FixSomeBits ScreenSaverPack](https://github.com/fixsomebits/ScreenSaverPack),
@@ -61,7 +65,9 @@ All changes are listed in [CHANGELOG.md](CHANGELOG.md).
 SlideShowScreenSaver.au3     source code
 SlideShowScreenSaver.ico     program icon
 install.cmd, uninstall.cmd   installation and removal of the compiled .scr (see 5.)
-data_<name>/                 slide variants (see docs/VARIANTS.md)
+lang/<code>.txt              languages of the settings dialog (embedded, see 9.)
+data_solarsystem/            slide set "The Solar System" (12 slides, see 8.)
+data_<name>/                 further slide variants (see docs/VARIANTS.md)
 data_local_<name>/           your own slide sets that must not be published (not in the repository)
 data/                        the ACTIVE slide set that is compiled - a renamed or copied variant (not in the repository)
     default/                 default slide (also the fallback for every missing part of a slide)
@@ -69,19 +75,22 @@ data/                        the ACTIVE slide set that is compiled - a renamed o
         picture.jpg          default picture
         lines.txt            default text
         settings.ini         global settings [Global] and default slide settings [Slide]
-        name.ini             name in the Windows screensaver dialog (optional, otherwise the file name)
+        name.ini             name in the Windows screensaver dialog (optional, otherwise the file name;
+                             format see docs/VARIANTS.md)
     slide1/ ... slide20/     the slides (see 8.)
         background.jpg       own background
         picture.jpg          picture
         lines.txt            headline and text
         settings.ini         slide settings [Slide] (only the values that differ from the default)
-docs/                        VARIANTS.md (slide variants)
+docs/                        VARIANTS.md (slide variants), screenshots
+tools/                       make_solarsystem.py (creates the pictures of data_solarsystem),
+                             check_lang.py (checks the language files)
 CHANGELOG.md                 changes of every version
 LICENSE, NOTICE              license (GPL-3.0-or-later) and additional terms
 ```
 
 **Choose a slide variant before the first build:** the screensaver always embeds the folder `data`. Rename or copy one
-of the variant folders to `data`, e.g. `xcopy /e /i data_<name> data`. Without a `data` folder the screensaver has no
+of the variant folders to `data`, e.g. `xcopy /e /i data_solarsystem data`. Without a `data` folder the screensaver has no
 default background and shows nothing. More about the variants and how to add your own: [docs/VARIANTS.md](docs/VARIANTS.md).
 
 ## 4. Building
@@ -140,6 +149,7 @@ Only one instance per command line runs at a time. Upper/lower case and extra sp
 
 1. **User settings from the settings dialog.** They are stored per Windows user in the registry under
    `HKCU\Software\fixsomebits\SlideShowScreenSaver`. Only values that differ from `settings.ini` are stored.
+   The value `Language` holds the language chosen in the dialog (missing = automatic).
 2. **Section `[Global]`** of `data/default/settings.ini`.
 3. **Hard coded default values.**
 
@@ -160,9 +170,14 @@ The settings dialog shows the name, the version, the copyright and the project p
   - several monitors (see 9.)
   - stretch slides on screens that are not 16:9
   - border color (Windows color picker)
+- **Language**: *Automatic (Windows language)* or one of the 16 languages. The dialog switches to the new language
+  at once and keeps the values entered so far; the language is saved with OK.
+
+![Settings dialog](docs/screenshots/settings.png)
 
 The buttons:
 - **Defaults** shows the values of `settings.ini` again. When you then click OK, the user settings are removed.
+  The language is kept.
 - **OK** saves.
 - **Cancel** discards the changes.
 
@@ -243,6 +258,15 @@ which resources are in the `.scr` (`_DetectSlides`). For more than 20 slides, ad
 - Font sizes are in points. The size in pixels depends on the DPI stored in the background image
   (pixels = points × dpi / 72).
 
+**Included slide set: The Solar System** (`data_solarsystem`)
+- 12 slides: an overview, the Sun, Mercury, Venus, Earth, the Moon, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto.
+  Slide 1 has no own picture and uses the overview of the default slide.
+- Dark starry background with light text. Every picture contains exactly the part of the background it covers
+  (x 1100-1800, y 100-800 on the design canvas: center 1450/450, frame 700x700), so its edge is invisible.
+- The pictures are computer generated by `tools/make_solarsystem.py` (Python 3 with numpy, opencv-python, Pillow and
+  global-land-mask): `python3 tools/make_solarsystem.py` writes them into `data_solarsystem`. The texts (`lines.txt`),
+  `settings.ini`, `name.ini` and `variant.txt` are normal files of the slide set.
+
 ## 9. Display, several monitors, transitions
 
 **Scaling**
@@ -276,8 +300,17 @@ which resources are in the `.scr` (`_DetectSlides`). For more than 20 slides, ad
 - The fades follow a soft curve (smoothstep: slow start, fastest in the middle, slow end).
 - Any input ends the screensaver at once.
 
-**Languages:** The settings dialog uses the Windows display language if it is English, German, Spanish, French,
-Portuguese, Chinese (Simplified) or Russian. Otherwise it uses English.
+**Languages:** The settings dialog is available in Čeština, Dansk, Deutsch, English, Español, Français, Italiano,
+Nederlands, Norsk, Polski, Português, Română, Русский, Suomi, Svenska and Українська. With *Automatic* it uses the
+Windows display language, or English if that language is not available. The texts on the slides are not translated.
+
+The texts are in `lang/<code>.txt` (`key=value`, UTF-8, `\n` = line break) and are embedded into the `.scr`. Keys
+that are missing in a language file are taken from `en.txt`. To add a language:
+
+1. Copy `lang/en.txt` to `lang/<code>.txt` (two-letter ISO 639-1 code, e.g. `hu`) and translate the values.
+2. Add a line `#AutoIt3Wrapper_Res_File_Add=lang\<code>.txt, RT_RCDATA, LANG_<CODE>, 0` at the top of the script,
+   add the code to `$LANG_CODES` and its Windows language id to `_LangDetect`.
+3. Run `python3 tools/check_lang.py` to check for missing keys and line breaks, then compile.
 
 ## 10. Testing and troubleshooting
 
@@ -313,6 +346,7 @@ Portuguese, Chinese (Simplified) or Russian. Otherwise it uses English.
   ResNullius/MrCreatoR. It was replaced by own code before publication. Thanks to these authors for the ideas.
 - **Icon:** created for this project, under the same license.
 - **Slide variants:** each `data_<name>` folder states its origin and license in `variant.txt`.
-- **Trademarks:** Amstrad, Commodore, Amiga, Nintendo, NES, SNES, Sinclair and ZX Spectrum are trademarks of their
-  respective owners. They are only used to describe the historic devices. This project is not affiliated with or
-  endorsed by them.
+- **The Solar System:** computer-generated illustrations (`tools/make_solarsystem.py`) and texts written for this
+  project. The coastlines of the Earth come from the land mask of the Python package
+  [global-land-mask](https://github.com/toddkarin/global-land-mask) (MIT license), based on the GLOBE elevation data
+  of NOAA (public domain).

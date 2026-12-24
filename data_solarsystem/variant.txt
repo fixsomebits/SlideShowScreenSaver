@@ -1,0 +1,15 @@
+Name:        The Solar System
+Description: The Sun, the eight planets, the Moon and the dwarf planet Pluto, plus an overview -
+             12 slides with short facts in English, on a starry background.
+Author:      Markus Debus (FixSomeBits SlideShowScreenSaver)
+License:     GPL-3.0-or-later, like the project (see LICENSE and NOTICE)
+
+Pictures:    computer-generated illustrations, no photos and no third-party pictures. They are created by
+             tools/make_solarsystem.py (run it again to recreate them). Sizes, colors and surface details are
+             drawn in an artistic way and are not to scale. The coastlines of the Earth come from the land mask
+             of the Python package global-land-mask (MIT license), which is based on the GLOBE elevation data
+             of NOAA (public domain).
+             Every picture contains the part of the background it covers on the slide, so its edge is invisible.
+Texts:       written for this project (lines.txt in every folder).
+Settings:    default/settings.ini (light text on the dark background), default/name.ini (name in the Windows
+             screensaver dialog).

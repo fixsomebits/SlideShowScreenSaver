@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SlideShowScreenSaver - user interface language file (Français)
+# Format: key=value (UTF-8). \n = line break, %s = name of the screen saver.
+# English (en.txt) is the reference language: keys missing in other files fall back to the text there.
+
+LANGUAGE_NAME=Français
+version=Version :
+grp_slides=Diapositives
+nextspeed=Durée d'affichage par diapositive
+sec=s
+decsep=,
+random=Ordre aléatoire
+grp_transition=Transition
+animate=Fondu à l'apparition et à la disparition
+crossfade=Fondu enchaîné vers la diapositive suivante
+speedin=Vitesse d'apparition
+speedout=Vitesse de disparition
+grp_display=Écrans
+multimon=Plusieurs écrans
+mm0=Écran principal uniquement
+mm1=Même diapositive sur tous les écrans
+mm2=Diapositives différentes sur les écrans
+mm3=Un seul écran à la fois, change à chaque diapositive
+mm4=La diapositive se déplace sur les écrans
+stretch=Étirer les diapositives sur les écrans autres que 16:9
+bordercolor=Couleur de bordure (écrans autres que 16:9)
+choose=Choisir...
+defaults=Par défaut
+ok=OK
+slow=lent
+fast=rapide
+tip_nextspeed=Durée d'affichage de chaque diapositive avant\nl'apparition de la suivante (de 5 à 60 secondes).\nNon utilisé si la diapositive se déplace sur les écrans - elle change à chaque demi-tour.
+tip_random=Activé : les diapositives s'affichent dans un ordre aléatoire -\nchacune une fois par tour, jamais la même deux fois de suite.\nDésactivé : les diapositives s'affichent dans l'ordre 1, 2, 3, ...
+tip_animate=Activé : les diapositives apparaissent et disparaissent en fondu.\nDésactivé : les diapositives changent instantanément.
+tip_crossfade=Activé : la nouvelle diapositive apparaît directement par-dessus l'ancienne.\nDésactivé : l'ancienne s'efface d'abord vers le noir, puis la nouvelle apparaît.\nDisponible uniquement si le fondu est activé.
+tip_speedin=Vitesse d'apparition d'une nouvelle diapositive :\nà gauche = lent (2 secondes), à droite = rapide (0,5 seconde).\nAvec le fondu enchaîné, la transition dure autant que la disparition et l'apparition réunies.
+tip_speedout=Vitesse à laquelle l'ancienne diapositive s'efface vers le noir :\nà gauche = lent (2 secondes), à droite = rapide (0,5 seconde).\nAvec le fondu enchaîné, la transition dure autant que la disparition et l'apparition réunies.
+tip_multimon=Ce qui s'affiche lorsque plusieurs écrans sont connectés.\nÉcran principal / même diapositive / diapositives différentes : tous les écrans changent en même temps.\nUn seul écran à la fois : à chaque changement, la diapositive passe à l'écran suivant (de gauche à droite) ;\navec le fondu enchaîné, l'ancienne disparaît pendant que la nouvelle apparaît sur l'écran suivant.\nLa diapositive se déplace : elle va lentement de l'écran de gauche à celui de droite et revient,\nla suivante apparaît à chaque demi-tour (la durée d'affichage n'est pas utilisée).\nSi les écrans ne sont pas côte à côte ou si leurs résolutions sont très différentes, 'Un seul écran à la fois' est utilisé.
+tip_bordercolor=Couleur des bordures sur les écrans qui n'ont pas le format 16:9\ndes diapositives (p. ex. 16:10, 4:3, 21:9).\nUtilisée uniquement si les diapositives ne sont pas étirées.
+tip_stretch=Pour les écrans qui n'ont pas le format 16:9 des diapositives (p. ex. 16:10, 4:3, 21:9).\nActivé : la diapositive est étirée sur tout l'écran - textes et images sont légèrement déformés.\nDésactivé : la diapositive garde ses proportions et est centrée, la zone libre prend la couleur de bordure.
+tip_defaults=Affiche à nouveau les valeurs du fichier de paramètres de l'écran de veille.\nElles sont enregistrées avec OK - vos propres réglages sont alors supprimés.\nLa langue est conservée.
+tip_copyright=Cliquez pour ouvrir la page du projet
+cancel=Annuler
+grp_language=Langue
+lang_auto=Automatique (langue de Windows)
+tip_language=Langue de cette fenêtre de paramètres.\nLes textes des diapositives ne sont pas traduits.

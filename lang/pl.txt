@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SlideShowScreenSaver - user interface language file (Polski)
+# Format: key=value (UTF-8). \n = line break, %s = name of the screen saver.
+# English (en.txt) is the reference language: keys missing in other files fall back to the text there.
+
+LANGUAGE_NAME=Polski
+version=Wersja:
+grp_slides=Slajdy
+nextspeed=Czas wyświetlania slajdu
+sec=s
+decsep=,
+random=Losowa kolejność
+grp_transition=Przejście
+animate=Płynne pojawianie się i znikanie slajdów
+crossfade=Przenikanie bezpośrednio do następnego slajdu
+speedin=Szybkość pojawiania się
+speedout=Szybkość znikania
+grp_display=Ekrany
+multimon=Wiele monitorów
+mm0=Tylko monitor główny
+mm1=Ten sam slajd na wszystkich monitorach
+mm2=Różne slajdy na monitorach
+mm3=Jeden monitor naraz, zmienia się z każdym slajdem
+mm4=Slajd wędruje po monitorach
+stretch=Rozciągaj slajdy na ekranach innych niż 16:9
+bordercolor=Kolor ramki (ekrany inne niż 16:9)
+choose=Wybierz...
+defaults=Domyślne
+ok=OK
+slow=wolno
+fast=szybko
+tip_nextspeed=Jak długo każdy slajd jest wyświetlany, zanim\npojawi się następny (od 5 do 60 sekund).\nNie jest używane, gdy slajd wędruje po monitorach - slajd zmienia się w każdym punkcie zwrotnym.
+tip_random=Wł.: slajdy są wyświetlane w losowej kolejności -\nkażdy raz na rundę, nigdy ten sam dwa razy z rzędu.\nWył.: slajdy są wyświetlane w kolejności 1, 2, 3, ...
+tip_animate=Wł.: slajdy płynnie pojawiają się i znikają.\nWył.: slajdy zmieniają się natychmiast.
+tip_crossfade=Wł.: nowy slajd pojawia się bezpośrednio na starym.\nWył.: stary slajd najpierw ściemnia się do czerni, potem pojawia się nowy.\nDostępne tylko przy włączonym płynnym przejściu.
+tip_speedin=Jak szybko pojawia się nowy slajd:\nlewo = wolno (2 sekundy), prawo = szybko (0,5 sekundy).\nPrzy przenikaniu przejście trwa tyle, co znikanie i pojawianie się razem.
+tip_speedout=Jak szybko stary slajd ściemnia się do czerni:\nlewo = wolno (2 sekundy), prawo = szybko (0,5 sekundy).\nPrzy przenikaniu przejście trwa tyle, co znikanie i pojawianie się razem.
+tip_multimon=Co jest wyświetlane, gdy podłączonych jest kilka monitorów.\nTylko główny / ten sam slajd / różne slajdy: wszystkie monitory zmieniają się jednocześnie.\nJeden monitor naraz: przy każdej zmianie slajd przechodzi na następny monitor (od lewej do prawej);\nprzy przenikaniu stary slajd znika, a nowy pojawia się na następnym monitorze.\nSlajd wędruje: slajd przesuwa się powoli z lewego monitora na prawy i z powrotem,\nw każdym punkcie zwrotnym pojawia się następny slajd (czas wyświetlania nie jest używany).\nJeśli monitory nie stoją obok siebie lub ich rozdzielczości bardzo się różnią, używany jest tryb „Jeden monitor naraz”.
+tip_bordercolor=Kolor ramki na ekranach, które nie mają formatu 16:9\nslajdów (np. 16:10, 4:3, 21:9).\nUżywany tylko, gdy slajdy nie są rozciągane.
+tip_stretch=Dla ekranów, które nie mają formatu 16:9 slajdów (np. 16:10, 4:3, 21:9).\nWł.: slajd jest rozciągany na cały ekran - teksty i obrazy są lekko zniekształcone.\nWył.: slajd zachowuje proporcje i jest wyśrodkowany, wolny obszar ma kolor ramki.
+tip_defaults=Ponownie pokazuje wartości z pliku ustawień wygaszacza ekranu.\nSą zapisywane przyciskiem OK - wtedy Twoje własne ustawienia są usuwane.\nJęzyk pozostaje bez zmian.
+tip_copyright=Kliknij, aby otworzyć stronę projektu
+cancel=Anuluj
+grp_language=Język
+lang_auto=Automatycznie (język systemu Windows)
+tip_language=Język tego okna ustawień.\nTeksty na slajdach nie są tłumaczone.

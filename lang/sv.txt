@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SlideShowScreenSaver - user interface language file (Svenska)
+# Format: key=value (UTF-8). \n = line break, %s = name of the screen saver.
+# English (en.txt) is the reference language: keys missing in other files fall back to the text there.
+
+LANGUAGE_NAME=Svenska
+version=Version:
+grp_slides=Bilder
+nextspeed=Visningstid per bild
+sec=s
+decsep=,
+random=Slumpmässig ordning
+grp_transition=Övergång
+animate=Tona in och ut bilderna
+crossfade=Övertoning direkt till nästa bild
+speedin=Hastighet för intoning
+speedout=Hastighet för uttoning
+grp_display=Skärmar
+multimon=Flera bildskärmar
+mm0=Endast på huvudskärmen
+mm1=Samma bild på alla skärmar
+mm2=Olika bilder på skärmarna
+mm3=En skärm i taget, byts med varje bild
+mm4=Bilden vandrar över skärmarna
+stretch=Sträck ut bilder på skärmar som inte är 16:9
+bordercolor=Kantfärg (skärmar som inte är 16:9)
+choose=Välj...
+defaults=Standard
+ok=OK
+slow=långsam
+fast=snabb
+tip_nextspeed=Hur länge varje bild visas innan\nnästa bild visas (5 till 60 sekunder).\nAnvänds inte när bilden vandrar över skärmarna - bilden byts vid varje vändpunkt.
+tip_random=På: bilderna visas i slumpmässig ordning -\nvarje bild en gång per varv, aldrig samma bild två gånger i rad.\nAv: bilderna visas i ordningen 1, 2, 3, ...
+tip_animate=På: bilderna tonas mjukt in och ut.\nAv: bilderna byts direkt.
+tip_crossfade=På: den nya bilden tonas in direkt över den gamla.\nAv: den gamla bilden tonas först ut till svart, sedan tonas den nya in.\nEndast tillgängligt när in- och uttoning är aktiverad.
+tip_speedin=Hur snabbt en ny bild tonas in:\nvänster = långsamt (2 sekunder), höger = snabbt (0,5 sekund).\nVid övertoning tar övergången lika lång tid som uttoning och intoning tillsammans.
+tip_speedout=Hur snabbt den gamla bilden tonas ut till svart:\nvänster = långsamt (2 sekunder), höger = snabbt (0,5 sekund).\nVid övertoning tar övergången lika lång tid som uttoning och intoning tillsammans.
+tip_multimon=Vad som visas när flera skärmar är anslutna.\nEndast huvudskärm / samma bild / olika bilder: alla skärmar byter samtidigt.\nEn skärm i taget: vid varje byte flyttas bilden till nästa skärm (från vänster till höger);\nvid övertoning tonas den gamla bilden ut medan den nya tonas in på nästa skärm.\nBilden vandrar: bilden rör sig långsamt från vänster till höger skärm och tillbaka,\nvid varje vändpunkt visas nästa bild (visningstiden används inte).\nOm skärmarna inte står bredvid varandra eller deras upplösningar skiljer sig mycket används 'En skärm i taget' i stället.
+tip_bordercolor=Färg på kanterna på skärmar som inte har bildernas\n16:9-format (t.ex. 16:10, 4:3, 21:9).\nAnvänds endast när bilderna inte sträcks ut.
+tip_stretch=För skärmar som inte har bildernas 16:9-format (t.ex. 16:10, 4:3, 21:9).\nPå: bilden sträcks ut över hela skärmen - texter och bilder förvrängs lite.\nAv: bilden behåller sina proportioner och centreras, den fria ytan får kantfärgen.
+tip_defaults=Visar värdena från skärmsläckarens inställningsfil igen.\nDe sparas med OK - dina egna inställningar tas då bort.\nSpråket behålls.
+tip_copyright=Klicka för att öppna projektsidan
+cancel=Avbryt
+grp_language=Språk
+lang_auto=Automatiskt (Windows-språk)
+tip_language=Språk i det här inställningsfönstret.\nTexterna på bilderna översätts inte.

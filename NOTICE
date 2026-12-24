@@ -75,12 +75,16 @@ Contents of this repository
     and contains no third-party code.
   * The icon SlideShowScreenSaver.ico was created for this project and is
     part of it under the same license.
+  * The language files (lang/*.txt) were written for this project and are
+    part of it under the same license.
   * Slide sets (folders data_<name>) state their origin and license in
     their file variant.txt; without such a statement they are part of the
     project under the same license.
-  * Product names such as Amstrad, Commodore, Amiga, Nintendo, NES, SNES,
-    Sinclair and ZX Spectrum are trademarks of their respective owners.
-    They are only used to describe the historic devices shown on the
-    sample slides; this project is not affiliated with or endorsed by them.
+  * The slide set data_solarsystem ("The Solar System") consists of texts
+    written for this project and computer-generated pictures
+    (tools/make_solarsystem.py). The coastlines of the Earth come from the
+    land mask of the Python package global-land-mask (MIT license,
+    https://github.com/toddkarin/global-land-mask), which is based on the
+    GLOBE elevation data of NOAA (public domain).
   * AutoIt and SciTE4AutoIt3 (needed to build the program) are not part of
     this repository and have their own licenses.

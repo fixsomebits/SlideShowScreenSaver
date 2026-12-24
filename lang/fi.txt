@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SlideShowScreenSaver - user interface language file (Suomi)
+# Format: key=value (UTF-8). \n = line break, %s = name of the screen saver.
+# English (en.txt) is the reference language: keys missing in other files fall back to the text there.
+
+LANGUAGE_NAME=Suomi
+version=Versio:
+grp_slides=Diat
+nextspeed=Dian näyttöaika
+sec=s
+decsep=,
+random=Satunnainen järjestys
+grp_transition=Siirtymä
+animate=Häivytä diat esiin ja pois
+crossfade=Ristihäivytys suoraan seuraavaan diaan
+speedin=Esiin häivytyksen nopeus
+speedout=Pois häivytyksen nopeus
+grp_display=Näytöt
+multimon=Useita näyttöjä
+mm0=Vain päänäytössä
+mm1=Sama dia kaikissa näytöissä
+mm2=Eri diat näytöissä
+mm3=Yksi näyttö kerrallaan, vaihtuu joka dialla
+mm4=Dia liikkuu näyttöjen yli
+stretch=Venytä diat näytöissä, jotka eivät ole 16:9
+bordercolor=Reunojen väri (näytöt, jotka eivät ole 16:9)
+choose=Valitse...
+defaults=Oletukset
+ok=OK
+slow=hidas
+fast=nopea
+tip_nextspeed=Kuinka kauan kutakin diaa näytetään ennen kuin\nseuraava dia tulee esiin (5-60 sekuntia).\nEi käytössä, kun dia liikkuu näyttöjen yli - dia vaihtuu jokaisessa kääntöpisteessä.
+tip_random=Päällä: diat näytetään satunnaisessa järjestyksessä -\njokainen dia kerran kierroksella, sama dia ei koskaan kahdesti peräkkäin.\nPois: diat näytetään järjestyksessä 1, 2, 3, ...
+tip_animate=Päällä: diat häivytetään pehmeästi esiin ja pois.\nPois: diat vaihtuvat heti.
+tip_crossfade=Päällä: uusi dia häivytetään esiin suoraan vanhan päälle.\nPois: vanha dia häivytetään ensin mustaksi, sitten uusi tulee esiin.\nKäytettävissä vain, kun häivytys on päällä.
+tip_speedin=Kuinka nopeasti uusi dia tulee esiin:\nvasen = hidas (2 sekuntia), oikea = nopea (0,5 sekuntia).\nRistihäivytyksessä siirtymä kestää yhtä kauan kuin pois- ja esiin häivytys yhteensä.
+tip_speedout=Kuinka nopeasti vanha dia häivytetään mustaksi:\nvasen = hidas (2 sekuntia), oikea = nopea (0,5 sekuntia).\nRistihäivytyksessä siirtymä kestää yhtä kauan kuin pois- ja esiin häivytys yhteensä.
+tip_multimon=Mitä näytetään, kun useita näyttöjä on liitetty.\nVain päänäyttö / sama dia / eri diat: kaikki näytöt vaihtuvat samanaikaisesti.\nYksi näyttö kerrallaan: jokaisella vaihdolla dia siirtyy seuraavaan näyttöön (vasemmalta oikealle);\nristihäivytyksessä vanha dia häipyy samalla kun uusi tulee esiin seuraavassa näytössä.\nDia liikkuu näyttöjen yli: dia liikkuu hitaasti vasemmasta näytöstä oikeaan ja takaisin,\njokaisessa kääntöpisteessä tulee esiin seuraava dia (näyttöaikaa ei käytetä).\nJos näytöt eivät ole vierekkäin tai niiden tarkkuudet eroavat paljon, käytetään sen sijaan tilaa 'Yksi näyttö kerrallaan'.
+tip_bordercolor=Reunojen väri näytöissä, joissa ei ole diojen\n16:9-muotoa (esim. 16:10, 4:3, 21:9).\nKäytetään vain, kun dioja ei venytetä.
+tip_stretch=Näytöille, joissa ei ole diojen 16:9-muotoa (esim. 16:10, 4:3, 21:9).\nPäällä: dia venytetään koko näytölle - tekstit ja kuvat vääristyvät hieman.\nPois: dia säilyttää mittasuhteensa ja keskitetään, vapaa alue saa reunojen värin.
+tip_defaults=Näyttää taas näytönsäästäjän asetustiedoston arvot.\nNe tallennetaan OK-painikkeella - omat asetuksesi poistetaan silloin.\nKieli säilyy.
+tip_copyright=Avaa projektisivu napsauttamalla
+cancel=Peruuta
+grp_language=Kieli
+lang_auto=Automaattinen (Windowsin kieli)
+tip_language=Tämän asetusikkunan kieli.\nDiojen tekstejä ei käännetä.

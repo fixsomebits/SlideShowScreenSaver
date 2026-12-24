@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SlideShowScreenSaver - user interface language file (Español)
+# Format: key=value (UTF-8). \n = line break, %s = name of the screen saver.
+# English (en.txt) is the reference language: keys missing in other files fall back to the text there.
+
+LANGUAGE_NAME=Español
+version=Versión:
+grp_slides=Diapositivas
+nextspeed=Tiempo de visualización por diapositiva
+sec=s
+decsep=,
+random=Orden aleatorio
+grp_transition=Transición
+animate=Fundido de entrada y salida
+crossfade=Fundido cruzado a la siguiente diapositiva
+speedin=Velocidad de aparición
+speedout=Velocidad de desaparición
+grp_display=Pantallas
+multimon=Varios monitores
+mm0=Solo en el monitor principal
+mm1=La misma diapositiva en todos los monitores
+mm2=Diapositivas distintas en los monitores
+mm3=Un monitor cada vez, cambia con cada diapositiva
+mm4=La diapositiva se desplaza por los monitores
+stretch=Estirar las diapositivas en pantallas que no son 16:9
+bordercolor=Color del borde (pantallas que no son 16:9)
+choose=Elegir...
+defaults=Predeterminado
+ok=Aceptar
+slow=lento
+fast=rápido
+tip_nextspeed=Cuánto tiempo se muestra cada diapositiva antes\nde que aparezca la siguiente (de 5 a 60 segundos).\nNo se usa si la diapositiva se desplaza por los monitores - cambia en cada punto de retorno.
+tip_random=Activado: las diapositivas se muestran en orden aleatorio -\ncada una una vez por ronda, nunca la misma dos veces seguidas.\nDesactivado: las diapositivas se muestran en orden 1, 2, 3, ...
+tip_animate=Activado: las diapositivas aparecen y desaparecen suavemente.\nDesactivado: las diapositivas cambian al instante.
+tip_crossfade=Activado: la nueva diapositiva aparece directamente sobre la anterior.\nDesactivado: la anterior se funde primero a negro y luego aparece la nueva.\nSolo disponible si el fundido está activado.
+tip_speedin=Rapidez con la que aparece una nueva diapositiva:\nizquierda = lento (2 segundos), derecha = rápido (0,5 segundos).\nCon fundido cruzado, la transición dura lo mismo que la desaparición y la aparición juntas.
+tip_speedout=Rapidez con la que la diapositiva anterior se funde a negro:\nizquierda = lento (2 segundos), derecha = rápido (0,5 segundos).\nCon fundido cruzado, la transición dura lo mismo que la desaparición y la aparición juntas.
+tip_multimon=Qué se muestra cuando hay varios monitores conectados.\nSolo principal / misma diapositiva / diapositivas distintas: todos los monitores cambian a la vez.\nUn monitor cada vez: en cada cambio la diapositiva pasa al siguiente monitor (de izquierda a derecha);\ncon fundido cruzado, la anterior desaparece mientras la nueva aparece en el siguiente monitor.\nLa diapositiva se desplaza: se mueve lentamente del monitor izquierdo al derecho y vuelve,\nen cada punto de retorno aparece la siguiente (el tiempo de visualización no se usa).\nSi los monitores no están uno al lado del otro o sus resoluciones son muy distintas, se usa 'Un monitor cada vez'.
+tip_bordercolor=Color de los bordes en pantallas que no tienen el formato 16:9\nde las diapositivas (p. ej. 16:10, 4:3, 21:9).\nSolo se usa si las diapositivas no se estiran.
+tip_stretch=Para pantallas que no tienen el formato 16:9 de las diapositivas (p. ej. 16:10, 4:3, 21:9).\nActivado: la diapositiva se estira a toda la pantalla - textos e imágenes se deforman un poco.\nDesactivado: la diapositiva mantiene sus proporciones y se centra, el área libre recibe el color del borde.
+tip_defaults=Vuelve a mostrar los valores del archivo de configuración del protector de pantalla.\nSe guardan con Aceptar - entonces se eliminan sus propios ajustes.\nEl idioma se mantiene.
+tip_copyright=Haga clic para abrir la página del proyecto
+cancel=Cancelar
+grp_language=Idioma
+lang_auto=Automático (idioma de Windows)
+tip_language=Idioma de esta ventana de configuración.\nLos textos de las diapositivas no se traducen.

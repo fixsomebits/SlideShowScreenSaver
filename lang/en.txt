@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SlideShowScreenSaver - user interface language file (English)
+# Format: key=value (UTF-8). \n = line break, %s = name of the screen saver.
+# English (en.txt) is the reference language: keys missing in other files fall back to the text there.
+
+LANGUAGE_NAME=English
+version=Version:
+grp_slides=Slides
+nextspeed=Display time per slide
+sec=s
+decsep=.
+random=Random order
+grp_transition=Transition
+animate=Fade slides in and out
+crossfade=Crossfade directly to the next slide
+speedin=Fade-in speed
+speedout=Fade-out speed
+grp_display=Displays
+multimon=Multiple monitors
+mm0=Primary monitor only
+mm1=Same slide on all monitors
+mm2=Different slides on the monitors
+mm3=One monitor at a time, changing with every slide
+mm4=Slide moves across the monitors
+stretch=Stretch slides on screens that are not 16:9
+bordercolor=Border color (screens that are not 16:9)
+choose=Choose...
+defaults=Defaults
+ok=OK
+slow=slow
+fast=fast
+tip_nextspeed=How long each slide is shown before\nthe next slide appears (5 to 60 seconds).\nNot used when the slide moves across the monitors - the slide changes at every turning point.
+tip_random=On: the slides are shown in random order -\nevery slide once per round, never the same slide twice in a row.\nOff: the slides are shown in their order 1, 2, 3, ...
+tip_animate=On: the slides fade in and out softly.\nOff: the slides change instantly.
+tip_crossfade=On: the new slide fades in directly over the old one.\nOff: the old slide first fades out to black, then the new one fades in.\nOnly available when fading is switched on.
+tip_speedin=How fast a new slide fades in:\nleft = slow (2 seconds), right = fast (0.5 seconds).\nWith crossfade, the crossfade takes as long as fade-out and fade-in together.
+tip_speedout=How fast the old slide fades out to black:\nleft = slow (2 seconds), right = fast (0.5 seconds).\nWith crossfade, the crossfade takes as long as fade-out and fade-in together.
+tip_multimon=What is shown when several monitors are connected.\nPrimary monitor only / same slide / different slides: all monitors change at the same time.\nOne monitor at a time: with every change the slide moves to the next monitor (from left to right);\nwith crossfade the old slide fades out while the new one fades in on the next monitor.\nSlide moves across the monitors: the slide moves slowly from the left to the right monitor and back,\nthe next slide appears at every turning point (the display time is not used).\nIf the monitors are not side by side or their resolutions differ a lot, 'one monitor at a time' is used instead.
+tip_bordercolor=Color of the borders on screens that do not have the 16:9 format\nof the slides (e.g. 16:10, 4:3, 21:9).\nOnly used when the slides are not stretched.
+tip_stretch=For screens that do not have the 16:9 format of the slides (e.g. 16:10, 4:3, 21:9).\nOn: the slide is stretched to the whole screen - texts and pictures are distorted a little.\nOff: the slide keeps its proportions and is centered, the free area gets the border color.
+tip_defaults=Shows the values from the settings file of the screensaver again.\nThey are saved with OK - your own settings are then removed.\nThe language is kept.
+tip_copyright=Click to open the project page
+cancel=Cancel
+grp_language=Language
+lang_auto=Automatic (Windows language)
+tip_language=Language of this settings window.\nThe texts on the slides are not translated.

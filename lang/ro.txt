@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SlideShowScreenSaver - user interface language file (Română)
+# Format: key=value (UTF-8). \n = line break, %s = name of the screen saver.
+# English (en.txt) is the reference language: keys missing in other files fall back to the text there.
+
+LANGUAGE_NAME=Română
+version=Versiune:
+grp_slides=Diapozitive
+nextspeed=Durata de afișare a unui diapozitiv
+sec=s
+decsep=,
+random=Ordine aleatorie
+grp_transition=Tranziție
+animate=Estompare la apariție și dispariție
+crossfade=Estompare încrucișată spre diapozitivul următor
+speedin=Viteza de apariție
+speedout=Viteza de dispariție
+grp_display=Ecrane
+multimon=Mai multe monitoare
+mm0=Doar pe monitorul principal
+mm1=Același diapozitiv pe toate monitoarele
+mm2=Diapozitive diferite pe monitoare
+mm3=Câte un monitor, se schimbă la fiecare diapozitiv
+mm4=Diapozitivul se deplasează peste monitoare
+stretch=Întinde diapozitivele pe ecranele care nu sunt 16:9
+bordercolor=Culoarea marginilor (ecrane care nu sunt 16:9)
+choose=Alege...
+defaults=Implicite
+ok=OK
+slow=lent
+fast=rapid
+tip_nextspeed=Cât timp este afișat fiecare diapozitiv înainte\nsă apară următorul (între 5 și 60 de secunde).\nNu se folosește când diapozitivul se deplasează peste monitoare - diapozitivul se schimbă la fiecare punct de întoarcere.
+tip_random=Activat: diapozitivele apar în ordine aleatorie -\nfiecare o dată pe rundă, niciodată același de două ori la rând.\nDezactivat: diapozitivele apar în ordinea 1, 2, 3, ...
+tip_animate=Activat: diapozitivele apar și dispar lin.\nDezactivat: diapozitivele se schimbă instantaneu.
+tip_crossfade=Activat: noul diapozitiv apare direct peste cel vechi.\nDezactivat: cel vechi se estompează mai întâi în negru, apoi apare cel nou.\nDisponibil doar când estomparea este activată.
+tip_speedin=Cât de repede apare un diapozitiv nou:\nstânga = lent (2 secunde), dreapta = rapid (0,5 secunde).\nLa estomparea încrucișată, tranziția durează cât dispariția și apariția împreună.
+tip_speedout=Cât de repede se estompează diapozitivul vechi în negru:\nstânga = lent (2 secunde), dreapta = rapid (0,5 secunde).\nLa estomparea încrucișată, tranziția durează cât dispariția și apariția împreună.
+tip_multimon=Ce se afișează când sunt conectate mai multe monitoare.\nDoar principal / același diapozitiv / diapozitive diferite: toate monitoarele se schimbă în același timp.\nCâte un monitor: la fiecare schimbare diapozitivul trece pe monitorul următor (de la stânga la dreapta);\nla estomparea încrucișată, cel vechi dispare în timp ce cel nou apare pe monitorul următor.\nDiapozitivul se deplasează: se mișcă încet de pe monitorul din stânga pe cel din dreapta și înapoi,\nla fiecare punct de întoarcere apare următorul (durata de afișare nu se folosește).\nDacă monitoarele nu sunt unul lângă altul sau rezoluțiile lor diferă mult, se folosește „Câte un monitor”.
+tip_bordercolor=Culoarea marginilor pe ecranele care nu au formatul 16:9\nal diapozitivelor (de ex. 16:10, 4:3, 21:9).\nSe folosește doar dacă diapozitivele nu sunt întinse.
+tip_stretch=Pentru ecranele care nu au formatul 16:9 al diapozitivelor (de ex. 16:10, 4:3, 21:9).\nActivat: diapozitivul este întins pe tot ecranul - textele și imaginile se deformează puțin.\nDezactivat: diapozitivul își păstrează proporțiile și este centrat, zona liberă primește culoarea marginilor.
+tip_defaults=Afișează din nou valorile din fișierul de setări al protectorului de ecran.\nSe salvează cu OK - atunci setările proprii sunt eliminate.\nLimba se păstrează.
+tip_copyright=Faceți clic pentru a deschide pagina proiectului
+cancel=Anulare
+grp_language=Limbă
+lang_auto=Automat (limba Windows)
+tip_language=Limba acestei ferestre de setări.\nTextele de pe diapozitive nu sunt traduse.

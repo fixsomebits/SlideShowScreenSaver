@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SlideShowScreenSaver - user interface language file (Nederlands)
+# Format: key=value (UTF-8). \n = line break, %s = name of the screen saver.
+# English (en.txt) is the reference language: keys missing in other files fall back to the text there.
+
+LANGUAGE_NAME=Nederlands
+version=Versie:
+grp_slides=Dia's
+nextspeed=Weergavetijd per dia
+sec=s
+decsep=,
+random=Willekeurige volgorde
+grp_transition=Overgang
+animate=Dia's in- en uitfaden
+crossfade=Direct overvloeien naar de volgende dia
+speedin=Snelheid van infaden
+speedout=Snelheid van uitfaden
+grp_display=Beeldschermen
+multimon=Meerdere monitoren
+mm0=Alleen op de hoofdmonitor
+mm1=Dezelfde dia op alle monitoren
+mm2=Verschillende dia's op de monitoren
+mm3=Eén monitor tegelijk, wisselt bij elke dia
+mm4=Dia beweegt over de monitoren
+stretch=Dia's uitrekken op schermen die niet 16:9 zijn
+bordercolor=Randkleur (schermen die niet 16:9 zijn)
+choose=Kiezen...
+defaults=Standaard
+ok=OK
+slow=langzaam
+fast=snel
+tip_nextspeed=Hoe lang elke dia wordt getoond voordat\nde volgende dia verschijnt (5 tot 60 seconden).\nNiet gebruikt als de dia over de monitoren beweegt - de dia wisselt bij elk keerpunt.
+tip_random=Aan: de dia's worden in willekeurige volgorde getoond -\nelke dia één keer per ronde, nooit twee keer achter elkaar dezelfde.\nUit: de dia's worden getoond in de volgorde 1, 2, 3, ...
+tip_animate=Aan: de dia's faden zacht in en uit.\nUit: de dia's wisselen direct.
+tip_crossfade=Aan: de nieuwe dia vloeit direct over de oude heen.\nUit: de oude dia fadet eerst uit naar zwart, daarna fadet de nieuwe in.\nAlleen beschikbaar als in- en uitfaden is ingeschakeld.
+tip_speedin=Hoe snel een nieuwe dia infadet:\nlinks = langzaam (2 seconden), rechts = snel (0,5 seconde).\nBij overvloeien duurt de overgang even lang als uitfaden en infaden samen.
+tip_speedout=Hoe snel de oude dia uitfadet naar zwart:\nlinks = langzaam (2 seconden), rechts = snel (0,5 seconde).\nBij overvloeien duurt de overgang even lang als uitfaden en infaden samen.
+tip_multimon=Wat er wordt getoond als er meerdere monitoren zijn aangesloten.\nAlleen hoofdmonitor / dezelfde dia / verschillende dia's: alle monitoren wisselen tegelijk.\nEén monitor tegelijk: bij elke wissel gaat de dia naar de volgende monitor (van links naar rechts);\nbij overvloeien fadet de oude dia uit terwijl de nieuwe op de volgende monitor infadet.\nDia beweegt over de monitoren: de dia beweegt langzaam van de linker naar de rechter monitor en terug,\nbij elk keerpunt verschijnt de volgende dia (de weergavetijd wordt niet gebruikt).\nAls de monitoren niet naast elkaar staan of hun resoluties sterk verschillen, wordt 'Eén monitor tegelijk' gebruikt.
+tip_bordercolor=Kleur van de randen op schermen die niet het 16:9-formaat\nvan de dia's hebben (bijv. 16:10, 4:3, 21:9).\nAlleen gebruikt als de dia's niet worden uitgerekt.
+tip_stretch=Voor schermen die niet het 16:9-formaat van de dia's hebben (bijv. 16:10, 4:3, 21:9).\nAan: de dia wordt over het hele scherm uitgerekt - teksten en afbeeldingen worden iets vervormd.\nUit: de dia behoudt zijn verhoudingen en wordt gecentreerd, het vrije gebied krijgt de randkleur.
+tip_defaults=Toont opnieuw de waarden uit het instellingenbestand van de schermbeveiliging.\nZe worden opgeslagen met OK - uw eigen instellingen worden dan verwijderd.\nDe taal blijft behouden.
+tip_copyright=Klik om de projectpagina te openen
+cancel=Annuleren
+grp_language=Taal
+lang_auto=Automatisch (Windows-taal)
+tip_language=Taal van dit instellingenvenster.\nDe teksten op de dia's worden niet vertaald.

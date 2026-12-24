@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SlideShowScreenSaver - user interface language file (Dansk)
+# Format: key=value (UTF-8). \n = line break, %s = name of the screen saver.
+# English (en.txt) is the reference language: keys missing in other files fall back to the text there.
+
+LANGUAGE_NAME=Dansk
+version=Version:
+grp_slides=Dias
+nextspeed=Visningstid pr. dias
+sec=s
+decsep=,
+random=Tilfældig rækkefølge
+grp_transition=Overgang
+animate=Ton dias ind og ud
+crossfade=Overtoning direkte til næste dias
+speedin=Hastighed for indtoning
+speedout=Hastighed for udtoning
+grp_display=Skærme
+multimon=Flere skærme
+mm0=Kun på hovedskærmen
+mm1=Samme dias på alle skærme
+mm2=Forskellige dias på skærmene
+mm3=Én skærm ad gangen, skifter med hvert dias
+mm4=Diaset vandrer hen over skærmene
+stretch=Stræk dias på skærme, der ikke er 16:9
+bordercolor=Kantfarve (skærme, der ikke er 16:9)
+choose=Vælg...
+defaults=Standard
+ok=OK
+slow=langsom
+fast=hurtig
+tip_nextspeed=Hvor længe hvert dias vises, før\ndet næste dias vises (5 til 60 sekunder).\nBruges ikke, når diaset vandrer hen over skærmene - diaset skifter ved hvert vendepunkt.
+tip_random=Til: diasene vises i tilfældig rækkefølge -\nhvert dias én gang pr. runde, aldrig det samme dias to gange i træk.\nFra: diasene vises i rækkefølgen 1, 2, 3, ...
+tip_animate=Til: diasene tones blødt ind og ud.\nFra: diasene skifter med det samme.
+tip_crossfade=Til: det nye dias tones ind direkte over det gamle.\nFra: det gamle dias tones først ud til sort, derefter tones det nye ind.\nKun tilgængelig, når ind- og udtoning er slået til.
+tip_speedin=Hvor hurtigt et nyt dias tones ind:\nvenstre = langsomt (2 sekunder), højre = hurtigt (0,5 sekund).\nVed overtoning varer overgangen lige så længe som udtoning og indtoning tilsammen.
+tip_speedout=Hvor hurtigt det gamle dias tones ud til sort:\nvenstre = langsomt (2 sekunder), højre = hurtigt (0,5 sekund).\nVed overtoning varer overgangen lige så længe som udtoning og indtoning tilsammen.
+tip_multimon=Hvad der vises, når flere skærme er tilsluttet.\nKun hovedskærm / samme dias / forskellige dias: alle skærme skifter samtidig.\nÉn skærm ad gangen: ved hvert skift flytter diaset til den næste skærm (fra venstre mod højre);\nved overtoning tones det gamle dias ud, mens det nye tones ind på den næste skærm.\nDiaset vandrer: diaset bevæger sig langsomt fra venstre til højre skærm og tilbage,\nved hvert vendepunkt vises det næste dias (visningstiden bruges ikke).\nHvis skærmene ikke står side om side, eller deres opløsninger er meget forskellige, bruges 'Én skærm ad gangen' i stedet.
+tip_bordercolor=Farve på kanterne på skærme, der ikke har diasenes\n16:9-format (f.eks. 16:10, 4:3, 21:9).\nBruges kun, når diasene ikke strækkes.
+tip_stretch=Til skærme, der ikke har diasenes 16:9-format (f.eks. 16:10, 4:3, 21:9).\nTil: diaset strækkes til hele skærmen - tekster og billeder forvrænges lidt.\nFra: diaset bevarer sine proportioner og centreres, det frie område får kantfarven.
+tip_defaults=Viser igen værdierne fra pauseskærmens indstillingsfil.\nDe gemmes med OK - dine egne indstillinger fjernes derefter.\nSproget bevares.
+tip_copyright=Klik for at åbne projektsiden
+cancel=Annuller
+grp_language=Sprog
+lang_auto=Automatisk (Windows-sprog)
+tip_language=Sprog i dette indstillingsvindue.\nTeksterne på diasene oversættes ikke.

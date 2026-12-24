@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SlideShowScreenSaver - user interface language file (Deutsch)
+# Format: key=value (UTF-8). \n = line break, %s = name of the screen saver.
+# English (en.txt) is the reference language: keys missing in other files fall back to the text there.
+
+LANGUAGE_NAME=Deutsch
+version=Version:
+grp_slides=Folien
+nextspeed=Anzeigedauer je Folie
+sec=s
+decsep=,
+random=Zufällige Reihenfolge
+grp_transition=Übergang
+animate=Folien ein- und ausblenden
+crossfade=Direkt zur nächsten Folie überblenden
+speedin=Einblendgeschwindigkeit
+speedout=Ausblendgeschwindigkeit
+grp_display=Bildschirme
+multimon=Mehrere Monitore
+mm0=Nur auf dem Hauptmonitor
+mm1=Gleiche Folie auf allen Monitoren
+mm2=Verschiedene Folien auf den Monitoren
+mm3=Jeweils ein Monitor, wechselt mit jeder Folie
+mm4=Folie wandert über die Monitore
+stretch=Folien auf Bildschirmen strecken, die nicht 16:9 sind
+bordercolor=Randfarbe (Bildschirme, die nicht 16:9 sind)
+choose=Auswählen...
+defaults=Standard
+ok=OK
+slow=langsam
+fast=schnell
+tip_nextspeed=Wie lange jede Folie angezeigt wird, bevor\ndie nächste Folie erscheint (5 bis 60 Sekunden).\nNicht verwendet, wenn die Folie über die Monitore wandert - die Folie wechselt an jedem Umkehrpunkt.
+tip_random=Ein: Die Folien erscheinen in zufälliger Reihenfolge -\njede Folie einmal pro Durchgang, nie dieselbe Folie zweimal hintereinander.\nAus: Die Folien erscheinen der Reihe nach 1, 2, 3, ...
+tip_animate=Ein: Die Folien werden weich ein- und ausgeblendet.\nAus: Die Folien wechseln sofort.
+tip_crossfade=Ein: Die neue Folie wird direkt über die alte geblendet.\nAus: Die alte Folie wird erst nach Schwarz ausgeblendet, dann die neue eingeblendet.\nNur verfügbar, wenn das Ein- und Ausblenden eingeschaltet ist.
+tip_speedin=Wie schnell eine neue Folie eingeblendet wird:\nlinks = langsam (2 Sekunden), rechts = schnell (0,5 Sekunden).\nBeim Überblenden dauert der Übergang so lange wie Aus- und Einblenden zusammen.
+tip_speedout=Wie schnell die alte Folie nach Schwarz ausgeblendet wird:\nlinks = langsam (2 Sekunden), rechts = schnell (0,5 Sekunden).\nBeim Überblenden dauert der Übergang so lange wie Aus- und Einblenden zusammen.
+tip_multimon=Was angezeigt wird, wenn mehrere Monitore angeschlossen sind.\nNur Hauptmonitor / gleiche Folie / verschiedene Folien: alle Monitore wechseln gleichzeitig.\nJeweils ein Monitor: Bei jedem Wechsel wandert die Folie zum nächsten Monitor (von links nach rechts);\nbeim Überblenden wird die alte Folie ausgeblendet, während die neue auf dem nächsten Monitor eingeblendet wird.\nFolie wandert über die Monitore: Die Folie bewegt sich langsam vom linken zum rechten Monitor und zurück,\nan jedem Umkehrpunkt erscheint die nächste Folie (die Anzeigedauer wird nicht verwendet).\nStehen die Monitore nicht nebeneinander oder sind ihre Auflösungen sehr unterschiedlich, wird stattdessen 'Jeweils ein Monitor' verwendet.
+tip_bordercolor=Farbe der Ränder auf Bildschirmen, die nicht das 16:9-Format\nder Folien haben (z. B. 16:10, 4:3, 21:9).\nWird nur verwendet, wenn die Folien nicht gestreckt werden.
+tip_stretch=Für Bildschirme, die nicht das 16:9-Format der Folien haben (z. B. 16:10, 4:3, 21:9).\nEin: Die Folie wird auf den ganzen Bildschirm gestreckt - Texte und Bilder werden etwas verzerrt.\nAus: Die Folie behält ihre Proportionen und wird zentriert, der freie Bereich erhält die Randfarbe.
+tip_defaults=Zeigt wieder die Werte aus der Einstellungsdatei des Bildschirmschoners an.\nGespeichert wird mit OK - die eigenen Einstellungen werden dann entfernt.\nDie Sprache bleibt erhalten.
+tip_copyright=Klicken, um die Projektseite zu öffnen
+cancel=Abbrechen
+grp_language=Sprache
+lang_auto=Automatisch (Windows-Sprache)
+tip_language=Sprache dieses Einstellungsfensters.\nDie Texte auf den Folien werden nicht übersetzt.

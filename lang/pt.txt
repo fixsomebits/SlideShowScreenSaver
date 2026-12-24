@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SlideShowScreenSaver - user interface language file (Português)
+# Format: key=value (UTF-8). \n = line break, %s = name of the screen saver.
+# English (en.txt) is the reference language: keys missing in other files fall back to the text there.
+
+LANGUAGE_NAME=Português
+version=Versão:
+grp_slides=Diapositivos
+nextspeed=Tempo de apresentação por diapositivo
+sec=s
+decsep=,
+random=Ordem aleatória
+grp_transition=Transição
+animate=Esbater os diapositivos
+crossfade=Transição cruzada para o diapositivo seguinte
+speedin=Velocidade de entrada
+speedout=Velocidade de saída
+grp_display=Ecrãs
+multimon=Vários monitores
+mm0=Só no monitor principal
+mm1=O mesmo diapositivo em todos os monitores
+mm2=Diapositivos diferentes nos monitores
+mm3=Um monitor de cada vez, muda a cada diapositivo
+mm4=O diapositivo desloca-se pelos monitores
+stretch=Esticar os diapositivos em ecrãs que não são 16:9
+bordercolor=Cor das margens (ecrãs que não são 16:9)
+choose=Escolher...
+defaults=Predefinições
+ok=OK
+slow=lento
+fast=rápido
+tip_nextspeed=Durante quanto tempo cada diapositivo é apresentado antes\nde aparecer o seguinte (de 5 a 60 segundos).\nNão é utilizado quando o diapositivo se desloca pelos monitores - muda em cada ponto de retorno.
+tip_random=Ativado: os diapositivos são apresentados por ordem aleatória -\ncada um uma vez por ronda, nunca o mesmo duas vezes seguidas.\nDesativado: os diapositivos são apresentados pela ordem 1, 2, 3, ...
+tip_animate=Ativado: os diapositivos aparecem e desaparecem suavemente.\nDesativado: os diapositivos mudam instantaneamente.
+tip_crossfade=Ativado: o novo diapositivo aparece diretamente sobre o anterior.\nDesativado: o anterior escurece primeiro até ao preto e depois aparece o novo.\nDisponível apenas com o esbatimento ativado.
+tip_speedin=Velocidade com que um novo diapositivo aparece:\nesquerda = lento (2 segundos), direita = rápido (0,5 segundos).\nCom a transição cruzada, esta dura o mesmo que a saída e a entrada juntas.
+tip_speedout=Velocidade com que o diapositivo anterior escurece até ao preto:\nesquerda = lento (2 segundos), direita = rápido (0,5 segundos).\nCom a transição cruzada, esta dura o mesmo que a saída e a entrada juntas.
+tip_multimon=O que é apresentado quando há vários monitores ligados.\nSó o principal / o mesmo diapositivo / diapositivos diferentes: todos os monitores mudam ao mesmo tempo.\nUm monitor de cada vez: a cada mudança o diapositivo passa para o monitor seguinte (da esquerda para a direita);\ncom a transição cruzada, o anterior desaparece enquanto o novo aparece no monitor seguinte.\nO diapositivo desloca-se: move-se lentamente do monitor da esquerda para o da direita e volta,\nem cada ponto de retorno aparece o seguinte (o tempo de apresentação não é utilizado).\nSe os monitores não estiverem lado a lado ou as resoluções forem muito diferentes, é utilizado 'Um monitor de cada vez'.
+tip_bordercolor=Cor das margens em ecrãs que não têm o formato 16:9\ndos diapositivos (por exemplo 16:10, 4:3, 21:9).\nUtilizada apenas quando os diapositivos não são esticados.
+tip_stretch=Para ecrãs que não têm o formato 16:9 dos diapositivos (por exemplo 16:10, 4:3, 21:9).\nAtivado: o diapositivo é esticado para o ecrã inteiro - textos e imagens ficam um pouco distorcidos.\nDesativado: o diapositivo mantém as proporções e é centrado, a área livre recebe a cor das margens.
+tip_defaults=Volta a mostrar os valores do ficheiro de definições da proteção de ecrã.\nSão guardados com OK - as suas definições próprias são então removidas.\nO idioma mantém-se.
+tip_copyright=Clique para abrir a página do projeto
+cancel=Cancelar
+grp_language=Idioma
+lang_auto=Automático (idioma do Windows)
+tip_language=Idioma desta janela de definições.\nOs textos dos diapositivos não são traduzidos.

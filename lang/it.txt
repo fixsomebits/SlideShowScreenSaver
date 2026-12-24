@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SlideShowScreenSaver - user interface language file (Italiano)
+# Format: key=value (UTF-8). \n = line break, %s = name of the screen saver.
+# English (en.txt) is the reference language: keys missing in other files fall back to the text there.
+
+LANGUAGE_NAME=Italiano
+version=Versione:
+grp_slides=Diapositive
+nextspeed=Durata di ogni diapositiva
+sec=s
+decsep=,
+random=Ordine casuale
+grp_transition=Transizione
+animate=Dissolvenza in entrata e in uscita
+crossfade=Dissolvenza incrociata alla diapositiva successiva
+speedin=Velocità di comparsa
+speedout=Velocità di scomparsa
+grp_display=Schermi
+multimon=Più monitor
+mm0=Solo sul monitor principale
+mm1=Stessa diapositiva su tutti i monitor
+mm2=Diapositive diverse sui monitor
+mm3=Un monitor alla volta, cambia a ogni diapositiva
+mm4=La diapositiva si sposta tra i monitor
+stretch=Estendi le diapositive sugli schermi non 16:9
+bordercolor=Colore dei bordi (schermi non 16:9)
+choose=Scegli...
+defaults=Predefiniti
+ok=OK
+slow=lento
+fast=veloce
+tip_nextspeed=Per quanto tempo viene mostrata ogni diapositiva prima\nche compaia la successiva (da 5 a 60 secondi).\nNon usato quando la diapositiva si sposta tra i monitor - cambia a ogni punto di inversione.
+tip_random=Attivo: le diapositive vengono mostrate in ordine casuale -\nognuna una volta per giro, mai la stessa due volte di seguito.\nDisattivo: le diapositive vengono mostrate nell'ordine 1, 2, 3, ...
+tip_animate=Attivo: le diapositive compaiono e scompaiono in dissolvenza.\nDisattivo: le diapositive cambiano istantaneamente.
+tip_crossfade=Attivo: la nuova diapositiva compare direttamente sopra quella vecchia.\nDisattivo: la vecchia diapositiva sfuma prima nel nero, poi compare la nuova.\nDisponibile solo con la dissolvenza attiva.
+tip_speedin=Velocità con cui compare una nuova diapositiva:\na sinistra = lento (2 secondi), a destra = veloce (0,5 secondi).\nCon la dissolvenza incrociata, la transizione dura quanto scomparsa e comparsa insieme.
+tip_speedout=Velocità con cui la vecchia diapositiva sfuma nel nero:\na sinistra = lento (2 secondi), a destra = veloce (0,5 secondi).\nCon la dissolvenza incrociata, la transizione dura quanto scomparsa e comparsa insieme.
+tip_multimon=Cosa viene mostrato quando sono collegati più monitor.\nSolo principale / stessa diapositiva / diapositive diverse: tutti i monitor cambiano contemporaneamente.\nUn monitor alla volta: a ogni cambio la diapositiva passa al monitor successivo (da sinistra a destra);\ncon la dissolvenza incrociata la vecchia scompare mentre la nuova compare sul monitor successivo.\nLa diapositiva si sposta: si muove lentamente dal monitor di sinistra a quello di destra e ritorno,\na ogni punto di inversione compare la successiva (la durata non viene usata).\nSe i monitor non sono affiancati o le loro risoluzioni sono molto diverse, viene usato 'Un monitor alla volta'.
+tip_bordercolor=Colore dei bordi sugli schermi che non hanno il formato 16:9\ndelle diapositive (ad es. 16:10, 4:3, 21:9).\nUsato solo se le diapositive non vengono estese.
+tip_stretch=Per gli schermi che non hanno il formato 16:9 delle diapositive (ad es. 16:10, 4:3, 21:9).\nAttivo: la diapositiva viene estesa a tutto lo schermo - testi e immagini si deformano un po'.\nDisattivo: la diapositiva mantiene le proporzioni ed è centrata, l'area libera prende il colore dei bordi.
+tip_defaults=Mostra di nuovo i valori del file di impostazioni dello screensaver.\nVengono salvati con OK - le tue impostazioni vengono allora rimosse.\nLa lingua resta invariata.
+tip_copyright=Fai clic per aprire la pagina del progetto
+cancel=Annulla
+grp_language=Lingua
+lang_auto=Automatica (lingua di Windows)
+tip_language=Lingua di questa finestra delle impostazioni.\nI testi delle diapositive non vengono tradotti.

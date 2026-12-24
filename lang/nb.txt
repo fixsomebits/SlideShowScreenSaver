@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SlideShowScreenSaver - user interface language file (Norsk)
+# Format: key=value (UTF-8). \n = line break, %s = name of the screen saver.
+# English (en.txt) is the reference language: keys missing in other files fall back to the text there.
+
+LANGUAGE_NAME=Norsk
+version=Versjon:
+grp_slides=Lysbilder
+nextspeed=Visningstid per lysbilde
+sec=s
+decsep=,
+random=Tilfeldig rekkefølge
+grp_transition=Overgang
+animate=Ton lysbilder inn og ut
+crossfade=Overtoning direkte til neste lysbilde
+speedin=Hastighet for inntoning
+speedout=Hastighet for uttoning
+grp_display=Skjermer
+multimon=Flere skjermer
+mm0=Bare på hovedskjermen
+mm1=Samme lysbilde på alle skjermer
+mm2=Forskjellige lysbilder på skjermene
+mm3=Én skjerm om gangen, bytter med hvert lysbilde
+mm4=Lysbildet vandrer over skjermene
+stretch=Strekk lysbilder på skjermer som ikke er 16:9
+bordercolor=Kantfarge (skjermer som ikke er 16:9)
+choose=Velg...
+defaults=Standard
+ok=OK
+slow=sakte
+fast=raskt
+tip_nextspeed=Hvor lenge hvert lysbilde vises før\nneste lysbilde kommer (5 til 60 sekunder).\nBrukes ikke når lysbildet vandrer over skjermene - lysbildet byttes ved hvert vendepunkt.
+tip_random=På: lysbildene vises i tilfeldig rekkefølge -\nhvert lysbilde én gang per runde, aldri det samme to ganger på rad.\nAv: lysbildene vises i rekkefølgen 1, 2, 3, ...
+tip_animate=På: lysbildene tones mykt inn og ut.\nAv: lysbildene byttes umiddelbart.
+tip_crossfade=På: det nye lysbildet tones inn direkte over det gamle.\nAv: det gamle lysbildet tones først ut til svart, deretter tones det nye inn.\nBare tilgjengelig når inn- og uttoning er slått på.
+tip_speedin=Hvor raskt et nytt lysbilde tones inn:\nvenstre = sakte (2 sekunder), høyre = raskt (0,5 sekund).\nVed overtoning varer overgangen like lenge som uttoning og inntoning til sammen.
+tip_speedout=Hvor raskt det gamle lysbildet tones ut til svart:\nvenstre = sakte (2 sekunder), høyre = raskt (0,5 sekund).\nVed overtoning varer overgangen like lenge som uttoning og inntoning til sammen.
+tip_multimon=Hva som vises når flere skjermer er koblet til.\nBare hovedskjerm / samme lysbilde / forskjellige lysbilder: alle skjermer bytter samtidig.\nÉn skjerm om gangen: ved hvert bytte flyttes lysbildet til neste skjerm (fra venstre mot høyre);\nved overtoning tones det gamle ut mens det nye tones inn på neste skjerm.\nLysbildet vandrer: lysbildet beveger seg sakte fra venstre til høyre skjerm og tilbake,\nved hvert vendepunkt vises neste lysbilde (visningstiden brukes ikke).\nHvis skjermene ikke står side om side eller oppløsningene er svært forskjellige, brukes 'Én skjerm om gangen' i stedet.
+tip_bordercolor=Farge på kantene på skjermer som ikke har lysbildenes\n16:9-format (f.eks. 16:10, 4:3, 21:9).\nBrukes bare når lysbildene ikke strekkes.
+tip_stretch=For skjermer som ikke har lysbildenes 16:9-format (f.eks. 16:10, 4:3, 21:9).\nPå: lysbildet strekkes over hele skjermen - tekster og bilder blir litt forvrengt.\nAv: lysbildet beholder proporsjonene og sentreres, det ledige området får kantfargen.
+tip_defaults=Viser verdiene fra skjermsparerens innstillingsfil igjen.\nDe lagres med OK - dine egne innstillinger fjernes da.\nSpråket beholdes.
+tip_copyright=Klikk for å åpne prosjektsiden
+cancel=Avbryt
+grp_language=Språk
+lang_auto=Automatisk (Windows-språk)
+tip_language=Språk i dette innstillingsvinduet.\nTekstene på lysbildene oversettes ikke.

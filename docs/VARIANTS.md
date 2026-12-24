@@ -29,11 +29,28 @@ data_<name>/
         picture.jpg           default picture
         lines.txt             default text
         settings.ini          global settings [Global] and default slide settings [Slide]
-        name.ini              name in the Windows screensaver dialog (optional), e.g. "1=SlideShowScreenSaver"
+        name.ini              name in the Windows screensaver dialog (optional, see below)
     slide1/ ... slide20/      the slides: picture.jpg, lines.txt, optionally background.jpg and settings.ini
 ```
 
 See README.md, chapters 7 and 8, for the settings and the slide files.
+
+`name.ini` is embedded as a string table by AutoIt3Wrapper. It needs one section per language id; `[0]` (language
+neutral) is used for every Windows language:
+
+```
+[0]
+1=SlideShowScreenSaver
+```
+
+Without this file, or in another format (AutoIt3Wrapper then reports "string file did not contain valid input"),
+Windows shows the file name of the `.scr` in its screensaver dialog.
+
+## Included variants
+
+| Folder | Content |
+|---|---|
+| `data_solarsystem` | The Solar System - the Sun, the eight planets, the Moon and Pluto (12 slides, English) |
 
 ## Adding a new variant
 

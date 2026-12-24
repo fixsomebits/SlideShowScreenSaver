@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SlideShowScreenSaver - user interface language file (Čeština)
+# Format: key=value (UTF-8). \n = line break, %s = name of the screen saver.
+# English (en.txt) is the reference language: keys missing in other files fall back to the text there.
+
+LANGUAGE_NAME=Čeština
+version=Verze:
+grp_slides=Snímky
+nextspeed=Doba zobrazení snímku
+sec=s
+decsep=,
+random=Náhodné pořadí
+grp_transition=Přechod
+animate=Plynulé zobrazení a skrytí snímků
+crossfade=Prolnutí přímo do dalšího snímku
+speedin=Rychlost zobrazení
+speedout=Rychlost skrytí
+grp_display=Obrazovky
+multimon=Více monitorů
+mm0=Pouze hlavní monitor
+mm1=Stejný snímek na všech monitorech
+mm2=Různé snímky na monitorech
+mm3=Vždy jeden monitor, mění se s každým snímkem
+mm4=Snímek putuje přes monitory
+stretch=Roztáhnout snímky na obrazovkách jiných než 16:9
+bordercolor=Barva okrajů (obrazovky jiné než 16:9)
+choose=Vybrat...
+defaults=Výchozí
+ok=OK
+slow=pomalu
+fast=rychle
+tip_nextspeed=Jak dlouho se každý snímek zobrazuje, než\nse objeví další (5 až 60 sekund).\nNepoužívá se, když snímek putuje přes monitory - snímek se mění v každém bodě obratu.
+tip_random=Zapnuto: snímky se zobrazují v náhodném pořadí -\nkaždý jednou za kolo, nikdy stejný snímek dvakrát za sebou.\nVypnuto: snímky se zobrazují v pořadí 1, 2, 3, ...
+tip_animate=Zapnuto: snímky se plynule zobrazují a skrývají.\nVypnuto: snímky se mění okamžitě.
+tip_crossfade=Zapnuto: nový snímek se prolne přímo přes starý.\nVypnuto: starý snímek nejprve ztmavne do černé, pak se zobrazí nový.\nK dispozici, jen když je zapnuto plynulé zobrazení a skrytí.
+tip_speedin=Jak rychle se nový snímek zobrazí:\nvlevo = pomalu (2 sekundy), vpravo = rychle (0,5 sekundy).\nPři prolnutí trvá přechod tak dlouho jako skrytí a zobrazení dohromady.
+tip_speedout=Jak rychle starý snímek ztmavne do černé:\nvlevo = pomalu (2 sekundy), vpravo = rychle (0,5 sekundy).\nPři prolnutí trvá přechod tak dlouho jako skrytí a zobrazení dohromady.
+tip_multimon=Co se zobrazí, když je připojeno více monitorů.\nPouze hlavní monitor / stejný snímek / různé snímky: všechny monitory se mění současně.\nVždy jeden monitor: při každé změně se snímek přesune na další monitor (zleva doprava);\npři prolnutí starý snímek mizí, zatímco se nový zobrazuje na dalším monitoru.\nSnímek putuje přes monitory: snímek se pomalu pohybuje z levého monitoru na pravý a zpět,\nv každém bodě obratu se objeví další snímek (doba zobrazení se nepoužívá).\nPokud monitory nestojí vedle sebe nebo se jejich rozlišení hodně liší, použije se místo toho „Vždy jeden monitor“.
+tip_bordercolor=Barva okrajů na obrazovkách, které nemají formát 16:9\njako snímky (např. 16:10, 4:3, 21:9).\nPoužije se jen tehdy, když se snímky neroztahují.
+tip_stretch=Pro obrazovky, které nemají formát snímků 16:9 (např. 16:10, 4:3, 21:9).\nZapnuto: snímek se roztáhne na celou obrazovku - texty a obrázky se trochu zkreslí.\nVypnuto: snímek si zachová proporce a je vycentrován, volná plocha dostane barvu okrajů.
+tip_defaults=Znovu zobrazí hodnoty ze souboru nastavení spořiče obrazovky.\nUloží se tlačítkem OK - vaše vlastní nastavení se pak odstraní.\nJazyk zůstane zachován.
+tip_copyright=Kliknutím otevřete stránku projektu
+cancel=Zrušit
+grp_language=Jazyk
+lang_auto=Automaticky (jazyk Windows)
+tip_language=Jazyk tohoto okna nastavení.\nTexty na snímcích se nepřekládají.
